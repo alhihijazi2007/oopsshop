@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Plus,
@@ -7,6 +7,7 @@ import {
   X,
   ShoppingCart,
   MessageCircle,
+  ArrowRight,
 } from 'lucide-react';
 import { COPY, PRODUCT_CATEGORIES } from '../data/oopsExperience';
 import {
@@ -43,6 +44,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
     null
   );
   const [liveMsg, setLiveMsg] = useState('');
+  const shelfRef = useRef<HTMLDivElement | null>(null);
 
   const activeBrandList: BrandTab[] | null =
     activeCategory === 'care'
@@ -69,7 +71,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
   const countByCategory = (catId: ProductCategoryId) =>
     products.filter((p) => p.category === catId).length;
 
-  const handleSelectCategory = (catId: ProductCategoryId) => {
+  const handleSelectCategory = (catId: ProductCategoryId, shouldScroll = false) => {
     setActiveCategory(catId);
     setActiveSubType('all');
     if (catId === 'care') {
@@ -78,6 +80,19 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
       setActiveBrand(COSMETICS_BRANDS[0].id);
     } else {
       setActiveBrand(null);
+    }
+
+    if (shouldScroll) {
+      requestAnimationFrame(() => {
+        const el = shelfRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        // Gently bring the chosen department shelf into view if it sits low on screen
+        if (rect.top > window.innerHeight * 0.62 || rect.top < 0) {
+          const targetY = Math.max(0, window.scrollY + rect.top - 84);
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        }
+      });
     }
   };
 
@@ -125,8 +140,8 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
       </div>
 
       <div className="max-w-[1440px] mx-auto">
-        {/* Giant Condensed Headline + Category Tabs */}
-        <div className="flex flex-col gap-8">
+        {/* Giant Condensed Headline + Shop by Category Visual Selector */}
+        <div className="flex flex-col gap-6 sm:gap-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <h2
               className="font-anton text-[#C8296B] select-none"
@@ -137,43 +152,93 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
             </h2>
 
             <p className="font-luxury-body text-[15px] sm:text-[17px] text-[#7D1442]/90 max-w-[30em] pb-2">
-              Shop gold accessories, handcrafted homemade perfumes, signature OOPS gift boxes & curated beauty brands.
+              Choose a department below to explore gold accessories, handcrafted homemade perfumes, signature OOPS gift boxes & curated beauty brands.
             </p>
           </div>
 
-          {/* Main Department Filter Tabs — sleek horizontal swipe strip on mobile! */}
-          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-3 pb-4 sm:pb-5 border-b-2 border-[#C8296B] overflow-x-auto no-scrollbar -mx-[var(--pad)] px-[var(--pad)] sm:mx-0 sm:px-0">
+          {/* SHOP BY CATEGORY HEADER + ACCENT LINE */}
+          <div className="flex items-center gap-4 pt-1">
+            <span className="font-anton text-[26px] sm:text-[34px] text-[#C8296B] tracking-[0.02em] shrink-0">
+              SHOP BY CATEGORY
+            </span>
+            <span className="h-[2px] flex-1 bg-[#C8296B]/45 rounded-full" />
+          </div>
+
+          {/* 6 VISUAL PHOTO CATEGORY CARDS (2x3 on Mobile, 3x2 on Desktop) */}
+          <div
+            role="tablist"
+            aria-label="Shop by category"
+            className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 lg:gap-6 pb-4 sm:pb-6"
+          >
             {PRODUCT_CATEGORIES.map((cat) => {
               const active = activeCategory === cat.id;
               const badge = getTabBadge(cat.id);
               return (
-                <button
+                <motion.button
                   key={cat.id}
+                  role="tab"
+                  aria-selected={active}
                   type="button"
-                  onClick={() => handleSelectCategory(cat.id)}
-                  className={`font-anton-label text-[14px] sm:text-[17px] px-4 sm:px-5 py-2.5 sm:py-3 rounded-full border-2 transition-all cursor-pointer inline-flex items-center gap-2 shrink-0 ${
+                  whileHover={{ y: -4 }}
+                  whileTap={{ scale: 0.985 }}
+                  onClick={() => handleSelectCategory(cat.id, true)}
+                  className={`group relative rounded-[16px] sm:rounded-[22px] overflow-hidden border-2 text-left flex flex-col cursor-pointer transition-all duration-300 ${
                     active
-                      ? 'bg-[#C8296B] text-[#F5E6D3] border-[#C8296B] shadow-[0_8px_20px_rgba(200,41,107,0.24)]'
-                      : 'bg-transparent text-[#C8296B] border-[#C8296B]/45 hover:border-[#C8296B]'
+                      ? 'border-[#C8296B] shadow-[0_18px_38px_rgba(200,41,107,0.24)] ring-2 ring-[#C8296B]/20'
+                      : 'border-[#C8296B]/30 hover:border-[#C8296B]/75 shadow-[0_8px_22px_rgba(125,20,66,0.06)] hover:shadow-[0_16px_32px_rgba(200,41,107,0.16)]'
                   }`}
                 >
-                  <span>{cat.label}</span>
-                  {badge && (
-                    <span
-                      className={`text-[11px] sm:text-[12px] px-2 py-0.5 rounded-full ${
+                  {/* Studio Blush Flatlay Photo */}
+                  <div className="relative aspect-[2.05/1] w-full overflow-hidden bg-[#F9E3E9]">
+                    <img
+                      src={cat.image}
+                      alt={cat.label}
+                      loading="eager"
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+                    />
+                  </div>
+
+                  {/* Bold High-Contrast Label & Arrow Bar */}
+                  <div
+                    className={`px-3 py-2.5 sm:px-5 sm:py-3.5 flex items-center justify-between gap-2 transition-colors duration-250 ${
+                      active
+                        ? 'bg-[#C8296B] text-[#F5E6D3]'
+                        : 'bg-[#FDF7F2] text-[#C8296B] group-hover:bg-[#FFFBF8]'
+                    }`}
+                  >
+                    <div className="flex items-center flex-wrap gap-1.5 sm:gap-2.5 min-w-0">
+                      <span className="font-anton text-[15px] sm:text-[22px] lg:text-[25px] leading-none tracking-[0.015em]">
+                        {cat.label}
+                      </span>
+                      {badge && (
+                        <span
+                          className={`font-luxury-kicker text-[8px] sm:text-[10px] px-2 sm:px-2.5 py-1 rounded-full leading-none shrink-0 ${
+                            active
+                              ? 'bg-[#F5E6D3] text-[#C8296B]'
+                              : 'bg-[#F7DCE8] text-[#C8296B]'
+                          }`}
+                        >
+                          {badge}
+                        </span>
+                      )}
+                    </div>
+
+                    <ArrowRight
+                      className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-transform duration-300 ${
                         active
-                          ? 'bg-[#F5E6D3] text-[#C8296B]'
-                          : 'bg-[#C8296B]/15 text-[#7D1442]'
+                          ? 'translate-x-0.5 text-[#F5E6D3]'
+                          : 'text-[#C8296B] group-hover:translate-x-1'
                       }`}
-                    >
-                      {badge}
-                    </span>
-                  )}
-                </button>
+                    />
+                  </div>
+                </motion.button>
               );
             })}
           </div>
         </div>
+
+        {/* SELECTED CATEGORY SHELF ANCHOR */}
+        <div ref={shelfRef} className="pt-2 border-t-2 border-[#C8296B]/20">
 
         {/* CLEAN, BOLD BRAND CARDS FOR HAIR & CARE (4) & COSMETICS (2) */}
         {activeBrandList && selectedBrandObj && (
@@ -421,6 +486,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
             </div>
           </div>
         )}
+        </div>
       </div>
 
       {/* High-Res Product Quick-View Lightbox */}

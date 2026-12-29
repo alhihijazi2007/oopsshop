@@ -11,16 +11,17 @@ export const SHOP_META = {
 export interface ProductCategoryTab {
   id: ProductCategoryId;
   label: string;
+  image: string;
   live?: boolean;
 }
 
 export const PRODUCT_CATEGORIES: ProductCategoryTab[] = [
-  { id: 'accessories', label: 'Accessories', live: true },
-  { id: 'perfumes', label: 'Perfumes', live: true },
-  { id: 'gift-boxes', label: 'Gift Boxes', live: true },
-  { id: 'cosmetics', label: 'Cosmetics', live: true },
-  { id: 'care', label: 'Hair & Care', live: true },
-  { id: 'books-colors', label: 'Books & Colors' },
+  { id: 'accessories', label: 'Accessories', image: '/images/categories/accessories.jpg', live: true },
+  { id: 'perfumes', label: 'Perfumes', image: '/images/categories/perfumes.jpg', live: true },
+  { id: 'gift-boxes', label: 'Gift Boxes', image: '/images/categories/gift-boxes.jpg', live: true },
+  { id: 'cosmetics', label: 'Cosmetics', image: '/images/categories/cosmetics.jpg', live: true },
+  { id: 'care', label: 'Hair & Care', image: '/images/categories/care.jpg', live: true },
+  { id: 'books-colors', label: 'Books & Colors', image: '/images/categories/books-colors.jpg' },
 ];
 
 export const TIMELINE_STEPS = [
