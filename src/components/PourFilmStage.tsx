@@ -154,91 +154,230 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
       H: number,
       mobile: boolean,
       frame: number,
-      wyStart: number,
+      throatX: number,
+      throatY: number,
+      mouthX: number,
+      mouthY: number,
+      mouthDirX: number,
+      mouthDirY: number,
+      mouthWTarget: number,
+      wyJoin: number,
       wyEnd: number,
       streamX: (wy: number) => number,
       worldToScreenY: (wy: number) => number,
       splashWy: number,
       splashProgress: number
     ) => {
-      const steps = 170;
       const centerPts: [number, number][] = [];
       const halfWidths: number[] = [];
 
-      const baseW = mobile ? 14 : Math.min(W * 0.025, 34);
-      const spiralStart = mobile ? 1.02 : 1.15;
+      const baseW = mobile ? 13.5 : Math.min(W * 0.024, 30);
+      const joinX = streamX(wyJoin);
+      const joinY = worldToScreenY(wyJoin);
+      const mouthW = Math.max(baseW * 1.26, mouthWTarget);
+
+      // SEGMENT 1: True monotonic gravity parabola exiting TANGENT directly from the glass pouring lip!
+      // Clamp tangent length mathematically so cp1x NEVER overshoots joinX (zero unnatural hook-back).
+      const arcSteps = 44;
+      const dxReach = Math.max(12, mouthX - joinX);
+      const maxTanX = (dxReach * 0.72) / Math.max(0.2, Math.abs(mouthDirX));
+      const tanLen = Math.min(maxTanX, Math.max(24, (joinY - mouthY) * 0.44));
+      const cp1x = mouthX + mouthDirX * tanLen;
+      const cp1y = mouthY + mouthDirY * tanLen;
+      const cp2x = joinX;
+      const cp2y = mouthY + (joinY - mouthY) * 0.52;
+
+      for (let i = 0; i <= arcSteps; i++) {
+        const u = i / arcSteps;
+        const inv = 1 - u;
+        const cx =
+          inv * inv * inv * mouthX +
+          3 * inv * inv * u * cp1x +
+          3 * inv * u * u * cp2x +
+          u * u * u * joinX;
+        const cy =
+          inv * inv * inv * mouthY +
+          3 * inv * inv * u * cp1y +
+          3 * inv * u * u * cp2y +
+          u * u * u * joinY;
+
+        // Real fluid vena-contracta: fuller at the pouring lip, gracefully tapering as gravity accelerates!
+        const taper = mouthW * Math.pow(1 - u, 1.75) + baseW * (1 - Math.pow(1 - u, 1.75));
+        const subtleRipple = 1 + 0.035 * Math.sin(u * 10 - frame * 0.16);
+        centerPts.push([cx, cy]);
+        halfWidths.push(Math.max(5.5, taper * subtleRipple * 0.5));
+      }
+
+      // SEGMENT 2: Unbroken vertical + spiraling perfume stream from wyJoin down to wyEnd (Gift Box!)
+      const bodySteps = 140;
+      const spiralStart = mobile ? 1.04 : 1.15;
       const spiralEnd = mobile ? 2.12 : 2.55;
 
-      for (let i = 0; i <= steps; i++) {
-        const wy = wyStart + ((wyEnd - wyStart) * i) / steps;
-        const startPinch =
-          wy < wyStart + 0.22
-            ? 0.78 + ((wy - wyStart) / 0.22) * 0.34
-            : 1;
+      for (let i = 1; i <= bodySteps; i++) {
+        const wy = wyJoin + ((wyEnd - wyJoin) * i) / bodySteps;
         const spiralEnv =
           wy > spiralStart && wy < spiralEnd
             ? 1 + 0.36 * Math.sin(((wy - spiralStart) / (spiralEnd - spiralStart)) * Math.PI)
             : 1;
         const pulse = 1 + 0.08 * Math.sin(wy * 14 - frame * 0.16);
-        const width = Math.max(7, baseW * startPinch * spiralEnv * pulse);
+        const width = Math.max(7, baseW * spiralEnv * pulse);
         centerPts.push([streamX(wy), worldToScreenY(wy)]);
         halfWidths.push(width * 0.5);
       }
 
-      const traceRibbon = (scaleW: number, shiftX: number) => {
+      const totalPts = centerPts.length - 1;
+
+      // Smooth perpendicular normals along the entire ribbon so the curved mouth exit keeps full thickness
+      const normals: [number, number][] = [];
+      for (let i = 0; i <= totalPts; i++) {
+        const prev = centerPts[Math.max(0, i - 1)];
+        const next = centerPts[Math.min(totalPts, i + 1)];
+        const tx = next[0] - prev[0];
+        const ty = next[1] - prev[1];
+        const len = Math.hypot(tx, ty) || 1;
+        normals.push([-ty / len, tx / len]);
+      }
+
+      // Seamlessly prepend the translucent interior-neck points (throat -> mouth) into a SINGLE ribbon path!
+      const throatSteps = 12;
+      const fullPts: [number, number][] = [];
+      const fullHWs: number[] = [];
+      const fullNormals: [number, number][] = [];
+      const tdx = mouthX - throatX;
+      const tdy = mouthY - throatY;
+      const tLen = Math.hypot(tdx, tdy) || 1;
+      const tnx = -tdy / tLen;
+      const tny = tdx / tLen;
+
+      for (let i = 0; i < throatSteps; i++) {
+        const u = i / throatSteps;
+        fullPts.push([throatX + tdx * u, throatY + tdy * u]);
+        fullHWs.push(halfWidths[0] * (0.68 + 0.32 * u));
+        // Blend normal smoothly from neck normal into the exact arc entry normal
+        const bnx = tnx * (1 - u) + normals[0][0] * u;
+        const bny = tny * (1 - u) + normals[0][1] * u;
+        const bl = Math.hypot(bnx, bny) || 1;
+        fullNormals.push([bnx / bl, bny / bl]);
+      }
+      for (let i = 0; i <= totalPts; i++) {
+        fullPts.push(centerPts[i]);
+        fullHWs.push(halfWidths[i]);
+        fullNormals.push(normals[i]);
+      }
+
+      const traceExternalRibbon = (scaleW: number, normalShift: number, startIdx = 0) => {
         ctx.beginPath();
-        for (let i = 0; i <= steps; i++) {
+        for (let i = startIdx; i <= totalPts; i++) {
           const [cx, cy] = centerPts[i];
-          const px = cx - halfWidths[i] * scaleW + shiftX;
-          if (i === 0) ctx.moveTo(px, cy);
-          else ctx.lineTo(px, cy);
+          const [nx, ny] = normals[i];
+          const d = halfWidths[i] * scaleW + normalShift;
+          const px = cx - nx * d;
+          const py = cy - ny * d;
+          if (i === startIdx) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
         }
-        for (let i = steps; i >= 0; i--) {
+        for (let i = totalPts; i >= startIdx; i--) {
           const [cx, cy] = centerPts[i];
-          const px = cx + halfWidths[i] * scaleW + shiftX;
-          ctx.lineTo(px, cy);
+          const [nx, ny] = normals[i];
+          const d = halfWidths[i] * scaleW - normalShift;
+          ctx.lineTo(cx + nx * d, cy + ny * d);
         }
         ctx.closePath();
       };
 
-      // Warm luminous outer aura
-      traceRibbon(1.6, 0);
-      ctx.fillStyle = 'rgba(243, 199, 125, 0.25)';
+      const traceThroatStrip = () => {
+        // Exact polygon from deep inside neck (index 0) to 2 steps past mouth lip (overlap cleanly)
+        const endI = throatSteps + 2;
+        ctx.beginPath();
+        for (let i = 0; i <= endI; i++) {
+          const [cx, cy] = fullPts[i];
+          const [nx, ny] = fullNormals[i];
+          const d = fullHWs[i];
+          if (i === 0) ctx.moveTo(cx - nx * d, cy - ny * d);
+          else ctx.lineTo(cx - nx * d, cy - ny * d);
+        }
+        for (let i = endI; i >= 0; i--) {
+          const [cx, cy] = fullPts[i];
+          const [nx, ny] = fullNormals[i];
+          const d = fullHWs[i];
+          ctx.lineTo(cx + nx * d, cy + ny * d);
+        }
+        ctx.closePath();
+      };
+
+      // Warm translucent amber liquid emerging smoothly from INSIDE the crystal glass neck!
+      // Dissolves from alpha 0 inside the collar -> rich translucent amber at the open glass rim.
+      if (mouthY > -160 && mouthY < H + 160) {
+        const throatGrad = ctx.createLinearGradient(throatX, throatY, mouthX, mouthY);
+        throatGrad.addColorStop(0, 'rgba(202, 108, 44, 0)');
+        throatGrad.addColorStop(0.35, 'rgba(214, 120, 52, 0.56)');
+        throatGrad.addColorStop(0.85, 'rgba(224, 134, 62, 0.94)');
+        throatGrad.addColorStop(1, 'rgba(226, 138, 66, 1)');
+        traceThroatStrip();
+        ctx.fillStyle = throatGrad;
+        ctx.fill();
+      }
+
+      // Warm luminous outer aura (starts just outside the rim so the glass neck stays crisp!)
+      traceExternalRibbon(1.42, 0, 1);
+      ctx.fillStyle = 'rgba(243, 199, 125, 0.20)';
       ctx.fill();
 
-      // Main golden-rose sculpted perfume body
-      const grad = ctx.createLinearGradient(
-        0,
-        worldToScreenY(wyStart),
-        0,
-        worldToScreenY(wyEnd)
-      );
-      grad.addColorStop(0, '#F3B866');
-      grad.addColorStop(0.28, '#E48942');
-      grad.addColorStop(0.52, '#E86295');
-      grad.addColorStop(0.76, '#E89E4A');
+      // Main golden-rose sculpted perfume body — begins cleanly right at the glass mouth lip!
+      const grad = ctx.createLinearGradient(0, mouthY, 0, worldToScreenY(wyEnd));
+      grad.addColorStop(0, '#E28A42');
+      grad.addColorStop(0.12, '#F2AE60');
+      grad.addColorStop(0.32, '#E48942');
+      grad.addColorStop(0.55, '#E86295');
+      grad.addColorStop(0.78, '#E89E4A');
       grad.addColorStop(1, '#F5CB84');
-      traceRibbon(1.0, 0);
+      traceExternalRibbon(1.0, 0, 0);
       ctx.fillStyle = grad;
       ctx.fill();
 
-      // Inner honey core
-      traceRibbon(0.55, -1.2);
-      ctx.fillStyle = 'rgba(251, 232, 194, 0.74)';
+      // Inner honey core fading in smoothly right from the glass lip
+      const coreGrad = ctx.createLinearGradient(mouthX, mouthY, cp1x, cp1y + 60);
+      coreGrad.addColorStop(0, 'rgba(252, 232, 192, 0.18)');
+      coreGrad.addColorStop(0.55, 'rgba(252, 232, 192, 0.68)');
+      coreGrad.addColorStop(1, 'rgba(252, 232, 192, 0.74)');
+      traceExternalRibbon(0.52, -1.0, 0);
+      ctx.fillStyle = coreGrad;
       ctx.fill();
 
-      // Glossy specular liquid highlight edge
+      // Glossy specular liquid highlight catching the light right as it clears the glass rim!
       ctx.beginPath();
-      for (let i = 0; i <= steps; i++) {
+      for (let i = 1; i <= totalPts; i++) {
         const [cx, cy] = centerPts[i];
-        const px = cx - halfWidths[i] * 0.36;
-        if (i === 0) ctx.moveTo(px, cy);
-        else ctx.lineTo(px, cy);
+        const [nx, ny] = normals[i];
+        const d = halfWidths[i] * 0.36;
+        const px = cx - nx * d;
+        const py = cy - ny * d;
+        if (i === 1) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
       }
-      ctx.strokeStyle = 'rgba(255, 249, 236, 0.9)';
-      ctx.lineWidth = mobile ? 2.6 : 4.4;
+      const hlGrad = ctx.createLinearGradient(mouthX, mouthY, cp1x, cp1y + 40);
+      hlGrad.addColorStop(0, 'rgba(255, 250, 238, 0.25)');
+      hlGrad.addColorStop(0.45, 'rgba(255, 250, 238, 0.90)');
+      hlGrad.addColorStop(1, 'rgba(255, 250, 238, 0.92)');
+      ctx.strokeStyle = hlGrad;
+      ctx.lineWidth = mobile ? 2.4 : 4.0;
       ctx.lineCap = 'round';
       ctx.stroke();
+
+      // Tiny glistening amber droplet clinging just beneath the lower glass lip as it pours
+      if (mouthY > -80 && mouthY < H + 80) {
+        const dropOffset = Math.sin(frame * 0.14) * 2.2;
+        const d1x = mouthX + mouthDirX * (mouthW * 0.44) + 3;
+        const d1y = mouthY + mouthDirY * (mouthW * 0.44) + 12 + dropOffset;
+        ctx.beginPath();
+        ctx.arc(d1x, d1y, mobile ? 2.6 : 4.0, 0, Math.PI * 2);
+        ctx.fillStyle = '#F5C272';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(d1x - 1, d1y - 1, mobile ? 0.9 : 1.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFF9EC';
+        ctx.fill();
+      }
 
       // Landing Splash Crown inside the open OOPS Gift Box
       const splashY = worldToScreenY(splashWy);
@@ -370,22 +509,64 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
           mobileWorldRef.current.style.transform = `translate3d(0, ${(-camY * H).toFixed(1)}px, 0)`;
         }
 
-        // Continuous center liquid stream from wy = 0.72 (bottle mouth) -> wy = 2.74 (inside gift box!)
-        const streamCenterX = W * 0.50;
+        // Continuous mobile liquid stream: starts slightly left of center (0.45*W) beneath the tilted bottle
+        // so the full crystal bottle breathes on the right, then glides seamlessly to dead-center (0.50*W) into the Gift Box!
         const mobileStreamX = (wy: number) => {
+          const tShift = clamp((wy - 0.94) / 0.34, 0, 1);
+          const easeShift = tShift * tShift * (3 - 2 * tShift);
+          const centerX = W * (0.45 + 0.05 * easeShift);
           const amp = W * 0.14;
-          const neckCurve =
-            wy < 0.96
-              ? Math.pow(Math.max(0, (0.96 - wy) / 0.24), 1.7) * 16
-              : 0;
           const spiralEnv =
             wy > 1.28 && wy < 2.28
               ? Math.sin(((wy - 1.28) / 1.0) * Math.PI)
               : 0;
           const spiralWave = Math.sin((wy - 1.32) * 6.2) * amp * spiralEnv;
           const ripple = Math.sin(wy * 14 - frame * 0.12) * 2.4;
-          return streamCenterX + neckCurve + spiralWave + ripple;
+          return centerX + spiralWave + ripple;
         };
+
+        // Exact pixel-verified mouth & glass-throat coordinates in cutout-perfume.png (749 x 777)
+        const bottleW = bottleWrapRef.current?.offsetWidth || 158;
+        const bottleH = bottleW * (777 / 749);
+        const bottleRotDeg = -90 + (frame - 15) * -0.035;
+        const rad = (bottleRotDeg * Math.PI) / 180;
+        const cosR = Math.cos(rad);
+        const sinR = Math.sin(rad);
+
+        // Pouring lip center (142, 74) & deep clear glass throat interior (196, 128)
+        const dxM = -0.3104 * bottleW;
+        const dyM = -0.4048 * bottleH;
+        const mouthOffX = dxM * cosR - dyM * sinR;
+        const mouthOffY = dxM * sinR + dyM * cosR;
+
+        const dxT = -0.2383 * bottleW;
+        const dyT = -0.3353 * bottleH;
+        const throatOffX = dxT * cosR - dyT * sinR;
+        const throatOffY = dxT * sinR + dyT * cosR;
+
+        const arcReachMob = Math.min(bottleW * 0.28, 46);
+        const bottleCx = W * 0.45 + arcReachMob - mouthOffX;
+        const bottleCy = worldToScreenY(0.72) - mouthOffY;
+        const mouthX = bottleCx + mouthOffX;
+        const mouthY = bottleCy + mouthOffY;
+        const throatX = bottleCx + throatOffX;
+        const throatY = bottleCy + throatOffY;
+
+        // Exact measured unit neck exit vector (-0.517, -0.856) rotated by bottleRotDeg
+        const neckDirX = -0.517 * cosR - -0.856 * sinR;
+        const neckDirY = -0.517 * sinR + -0.856 * cosR;
+
+        if (bottleWrapRef.current) {
+          const vis = bottleCy > -H * 0.45 && bottleCy < H * 1.45;
+          bottleWrapRef.current.style.visibility = vis ? 'visible' : 'hidden';
+          if (vis) {
+            bottleWrapRef.current.style.transform = `translate3d(${bottleCx.toFixed(
+              1
+            )}px, ${bottleCy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${bottleRotDeg.toFixed(
+              2
+            )}deg)`;
+          }
+        }
 
         if (ctx) {
           drawLiquidAndBits(
@@ -394,7 +575,14 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
             H,
             true,
             frame,
-            0.73,
+            throatX,
+            throatY,
+            mouthX,
+            mouthY,
+            neckDirX,
+            neckDirY,
+            bottleW * 0.095,
+            0.94,
             2.74,
             mobileStreamX,
             worldToScreenY,
@@ -404,7 +592,7 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
           ctx.restore();
         }
 
-        // Place all 6 mobile cutouts in exact unified world coordinates!
+        // Place Scene 2 & Scene 3 mobile cutouts in exact unified world coordinates!
         const placeMob = (
           el: HTMLDivElement | null,
           wy: number,
@@ -423,10 +611,6 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
             )}px, 0) translate(-50%, -50%) rotate(${rot.toFixed(2)}deg)`;
           }
         };
-
-        const bottleW = bottleWrapRef.current?.offsetWidth || 152;
-        const pourOriginX = mobileStreamX(0.73);
-        placeMob(bottleWrapRef.current, 0.71, pourOriginX + bottleW * 0.37, -64, -0.06);
 
         // Scene 2 balanced 2×2 diagonal constellation below "IT PICKS BEAUTY UP."!
         placeMob(brushWrapRef.current, 1.54, W * 0.21, -14, 0.14);
@@ -470,18 +654,59 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
         band3BgRef.current.style.height = `${Math.max(0, H - top3 + 1).toFixed(1)}px`;
       }
 
-      const streamCenterX = W * 0.70;
+      const streamCenterX = W * 0.68;
       const worldToScreenY = (wy: number) => (wy - s) * H;
       const desktopStreamX = (wy: number) => {
         const amp = Math.min(W * 0.11, 162);
-        const neckCurve =
-          wy < 0.72 ? Math.pow(Math.max(0, (0.72 - wy) / 0.44), 1.8) * 56 : 0;
         const spiralEnv =
           wy > 1.0 && wy < 2.74 ? Math.sin(((wy - 1.0) / 1.74) * Math.PI) : 0;
         const spiralWave = Math.sin((wy - 1.04) * 4.5) * amp * spiralEnv;
         const ripple = Math.sin(wy * 11 - frame * 0.12) * 3.8;
-        return streamCenterX + neckCurve + spiralWave + ripple;
+        return streamCenterX + spiralWave + ripple;
       };
+
+      const mx = pointerRef.current.sx;
+      const my = pointerRef.current.sy;
+
+      // Exact pixel-verified crystal bottle mouth & glass-throat lock (0.0px drift even with parallax!)
+      const bottleW = bottleWrapRef.current?.offsetWidth || 400;
+      const bottleH = bottleW * (777 / 749);
+      const bottleRotDeg = -88 + (frame - 20) * -0.05 + mx * 1.4;
+      const rad = (bottleRotDeg * Math.PI) / 180;
+      const cosR = Math.cos(rad);
+      const sinR = Math.sin(rad);
+
+      const dxM = -0.3104 * bottleW;
+      const dyM = -0.4048 * bottleH;
+      const mouthOffX = dxM * cosR - dyM * sinR;
+      const mouthOffY = dxM * sinR + dyM * cosR;
+
+      const dxT = -0.2383 * bottleW;
+      const dyT = -0.3353 * bottleH;
+      const throatOffX = dxT * cosR - dyT * sinR;
+      const throatOffY = dxT * sinR + dyT * cosR;
+
+      const bottleCx = streamCenterX + bottleW * 0.24 - mouthOffX + mx * 8;
+      const bottleCy = worldToScreenY(0.35) - mouthOffY + my * 6;
+      const mouthX = bottleCx + mouthOffX;
+      const mouthY = bottleCy + mouthOffY;
+      const throatX = bottleCx + throatOffX;
+      const throatY = bottleCy + throatOffY;
+
+      const neckDirX = -0.517 * cosR - -0.856 * sinR;
+      const neckDirY = -0.517 * sinR + -0.856 * cosR;
+
+      if (bottleWrapRef.current) {
+        const vis = bottleCy > -H * 0.65 && bottleCy < H * 1.65;
+        bottleWrapRef.current.style.visibility = vis ? 'visible' : 'hidden';
+        if (vis) {
+          bottleWrapRef.current.style.transform = `translate3d(${bottleCx.toFixed(
+            1
+          )}px, ${bottleCy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${bottleRotDeg.toFixed(
+            2
+          )}deg)`;
+        }
+      }
 
       if (ctx) {
         drawLiquidAndBits(
@@ -490,7 +715,14 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
           H,
           false,
           frame,
-          0.28,
+          throatX,
+          throatY,
+          mouthX,
+          mouthY,
+          neckDirX,
+          neckDirY,
+          bottleW * 0.094,
+          0.68,
           3.16,
           desktopStreamX,
           worldToScreenY,
@@ -536,9 +768,6 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
         sEl.style.visibility = vis;
       });
 
-      const mx = pointerRef.current.sx;
-      const my = pointerRef.current.sy;
-
       const placeDesk = (
         el: HTMLDivElement | null,
         wy: number,
@@ -562,14 +791,11 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
         }
       };
 
-      const bottleW = bottleWrapRef.current?.offsetWidth || 340;
-      const pourStartX = desktopStreamX(0.30);
-      placeDesk(bottleWrapRef.current, 0.26, pourStartX + bottleW * 0.38, -64, -0.08, 1, 0.55);
       placeDesk(brushWrapRef.current, 1.52, W * 0.52, -12, 0.16, 1.04, 1.15);
       placeDesk(compactWrapRef.current, 1.88, W * 0.81, 10, -0.14, 1.06, 0.95);
       placeDesk(pencilsWrapRef.current, 2.22, W * 0.54, 14, -0.16, 1.02, 1.25);
       placeDesk(shampooWrapRef.current, 2.36, W * 0.84, -10, 0.11, 0.94, 0.85);
-      placeDesk(giftBoxWrapRef.current, 3.26, W * 0.70, 0, 0, 1.04, 0.5);
+      placeDesk(giftBoxWrapRef.current, 3.26, W * 0.68, 0, 0, 1.04, 0.5);
 
       if (navMiniLogoRef.current) {
         const miniOp = clamp((frame - 36) / 22, 0, 1);
@@ -902,6 +1128,17 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
           </>
         )}
 
+        {/* LAYER 2B (z-20): TILTED CRYSTAL PERFUME BOTTLE — RIGHT BEHIND THE POUR CANVAS
+            SO THE GOLDEN LIQUID VISIBLY WELLS UP AND ROLLS RIGHT OUT OF THE GLASS MOUTH! */}
+        <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 20 }}>
+          <div
+            ref={bottleWrapRef}
+            className="absolute top-0 left-0 w-[158px] sm:w-[270px] lg:w-[410px] will-change-transform"
+          >
+            <FloatingArt kind="perfume" className="w-full h-auto" />
+          </div>
+        </div>
+
         {/* LAYER 3 (z-22): CONTINUOUS SCULPTED LIQUID PERFUME POUR & PETALS CANVAS */}
         <canvas
           ref={canvasRef}
@@ -911,15 +1148,8 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
           style={{ zIndex: 22 }}
         />
 
-        {/* LAYER 4 (z-28): FRAMELESS FLOATING CUTOUT OBJECTS */}
+        {/* LAYER 4 (z-28): FRAMELESS FLOATING CUTOUT OBJECTS (FRONT OF GIFT BOX CATCHES STREAM!) */}
         <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 28 }}>
-          <div
-            ref={bottleWrapRef}
-            className="absolute top-0 left-0 w-[148px] sm:w-[270px] lg:w-[440px] will-change-transform"
-          >
-            <FloatingArt kind="perfume" className="w-full h-auto" />
-          </div>
-
           <div
             ref={brushWrapRef}
             className="absolute top-0 left-0 w-[108px] sm:w-[190px] lg:w-[270px] will-change-transform"
