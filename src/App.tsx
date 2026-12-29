@@ -144,27 +144,27 @@ export function App() {
         {COPY.skip}
       </a>
 
-      {/* ALWAYS-VISIBLE FLOATING TOP-RIGHT CART BUTTON */}
+      {/* ALWAYS-VISIBLE FLOATING TOP-RIGHT CART BUTTON (COMPACT ON MOBILE — ZERO OVERLAP!) */}
       <motion.button
         type="button"
         onClick={() => setCartOpen(true)}
         whileHover={{ y: -2 }}
         whileTap={{ scale: 0.95 }}
         aria-label={`Open shopping cart (${totalCount} items)`}
-        className={`fixed top-3.5 sm:top-5 right-[var(--pad)] z-50 inline-flex items-center gap-2.5 px-5 sm:px-6 py-3 rounded-full border-2 font-anton-label shadow-[0_14px_34px_rgba(125,20,66,0.28)] transition-colors duration-200 cursor-pointer ${
+        className={`fixed top-3 right-3.5 sm:top-5 sm:right-[var(--pad)] z-50 inline-flex items-center gap-1.5 sm:gap-2.5 px-3.5 sm:px-6 py-2 sm:py-3 rounded-full border-2 font-anton-label text-[14px] sm:text-[17px] shadow-[0_12px_30px_rgba(125,20,66,0.28)] transition-colors duration-200 cursor-pointer ${
           cartOnLightSurface
             ? 'bg-[#C8296B] text-[#F5E6D3] border-[#7D1442]/35 hover:bg-[#7D1442]'
             : 'bg-[#F5E6D3] text-[#C8296B] border-[#C8296B]/25 hover:bg-[#FBF2E6]'
         }`}
       >
-        <ShoppingCart className="w-[18px] h-[18px] stroke-[2.4]" />
-        <span>{COPY.nav.cart}</span>
+        <ShoppingCart className="w-4 h-4 sm:w-[18px] sm:h-[18px] stroke-[2.4]" />
+        <span className="hidden sm:inline">{COPY.nav.cart}</span>
         <motion.span
           key={totalCount}
           initial={{ scale: 0.65 }}
           animate={{ scale: 1 }}
           transition={{ type: 'spring', stiffness: 460, damping: 18 }}
-          className={`inline-flex items-center justify-center min-w-[24px] h-[24px] px-1.5 rounded-full text-[14px] leading-none ${
+          className={`inline-flex items-center justify-center min-w-[21px] h-[21px] sm:min-w-[24px] sm:h-[24px] px-1.5 rounded-full text-[12px] sm:text-[14px] leading-none ${
             cartOnLightSurface
               ? 'bg-[#F5E6D3] text-[#C8296B]'
               : 'bg-[#C8296B] text-[#F5E6D3]'

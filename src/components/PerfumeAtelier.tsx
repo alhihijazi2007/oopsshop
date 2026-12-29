@@ -74,7 +74,7 @@ export const PerfumeAtelier: React.FC<PerfumeAtelierProps> = ({
     <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
       {/* LEFT 5 COLS: LUXURY HOMEMADE BRAND SHOWCASE (GOLDEN WINGS + REAL SUNLIT BOTTLES) */}
       <div
-        className="lg:col-span-5 rounded-[30px] overflow-hidden relative flex flex-col justify-between p-7 sm:p-9 text-[#F5E6D3]"
+        className="lg:col-span-5 rounded-[24px] sm:rounded-[30px] overflow-hidden relative flex flex-col justify-between p-5 sm:p-9 text-[#F5E6D3]"
         style={{
           background:
             'linear-gradient(155deg, #630E35 0%, #9E1E57 52%, #741240 100%)',
@@ -99,20 +99,20 @@ export const PerfumeAtelier: React.FC<PerfumeAtelierProps> = ({
             transition={{ duration: 0.6 }}
             src="/images/perfume-wings-logo.png"
             alt="OOPS Handcrafted Perfumes Golden Wings Emblem"
-            className="w-44 sm:w-52 mx-auto h-auto object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.35)]"
+            className="w-32 sm:w-52 mx-auto h-auto object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.35)]"
           />
 
-          <p className="font-anton-label text-[13px] tracking-[0.22em] text-[#F3C97A]">
+          <p className="font-anton-label text-[12px] sm:text-[13px] tracking-[0.2em] text-[#F3C97A]">
             HANDCRAFTED IN-HOUSE · MADE TO ORDER
           </p>
 
-          <h3 className="font-anton text-[36px] sm:text-[44px] leading-[0.98] text-[#F5E6D3]">
+          <h3 className="font-anton text-[30px] sm:text-[44px] leading-[0.98] text-[#F5E6D3]">
             YOU NAME THE SCENT.
             <br />
             <span className="text-[#F3C97A]">WE CRAFT THE BOTTLE.</span>
           </h3>
 
-          <p className="font-serif-italic text-[17px] sm:text-[18px] leading-[1.4] text-[#F5E6D3]/90 max-w-md mx-auto">
+          <p className="font-serif-italic text-[15px] sm:text-[18px] leading-[1.4] text-[#F5E6D3]/90 max-w-md mx-auto">
             Give us the name of any perfume you love — designer, niche, oriental, or sweet — and we hand-blend it fresh for you in 30, 50, 100, or 125 ml.
           </p>
         </div>
@@ -144,7 +144,7 @@ export const PerfumeAtelier: React.FC<PerfumeAtelierProps> = ({
       </div>
 
       {/* RIGHT 7 COLS: INTERACTIVE BESPOKE PERFUME CUSTOMIZER */}
-      <div className="lg:col-span-7 rounded-[30px] bg-[#FBF3E8] border-2 border-[#C8296B]/25 p-6 sm:p-9 flex flex-col justify-between gap-7 shadow-[0_18px_46px_rgba(125,20,66,0.08)]">
+      <div className="lg:col-span-7 rounded-[24px] sm:rounded-[30px] bg-[#FBF3E8] border-2 border-[#C8296B]/25 p-5 sm:p-9 flex flex-col justify-between gap-6 sm:gap-7 shadow-[0_18px_46px_rgba(125,20,66,0.08)]">
         <div className="space-y-7">
           {/* STEP 1: ENTER ANY PERFUME NAME */}
           <div className="space-y-3">

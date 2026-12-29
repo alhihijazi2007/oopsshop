@@ -83,7 +83,7 @@ export const RequestBagDialog: React.FC<RequestBagDialogProps> = ({
       }}
       onClick={handleBackdropClick}
     >
-      <div className="p-7 flex flex-col h-full">
+      <div className="p-5 sm:p-7 flex flex-col h-full">
         <div className="flex items-baseline justify-between gap-4 pb-5 border-b-2 border-[#C8296B]">
           <h2 className="font-anton text-[44px] sm:text-[52px] text-[#C8296B] leading-none">
             {t.title}

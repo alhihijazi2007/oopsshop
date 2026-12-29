@@ -226,6 +226,15 @@ dialog.oops-dialog[open] {
   border: 2px solid var(--rose-deep);
 }
 
+/* Clean touch-scrollable mobile horizontal strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

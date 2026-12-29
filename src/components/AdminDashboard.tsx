@@ -888,7 +888,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <form
             onSubmit={handleSaveProduct}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl rounded-[28px] bg-[#F5E6D3] text-[#7D1442] p-6 sm:p-8 shadow-2xl space-y-5 my-auto"
+            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-[24px] sm:rounded-[28px] bg-[#F5E6D3] text-[#7D1442] p-5 sm:p-8 shadow-2xl space-y-5 my-auto"
           >
             <div className="flex items-center justify-between pb-3 border-b-2 border-[#C8296B]/30">
               <h2 className="font-anton text-[32px] text-[#C8296B] leading-none">

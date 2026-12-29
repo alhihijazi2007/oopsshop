@@ -141,8 +141,8 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
             </p>
           </div>
 
-          {/* Main Department Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pb-5 border-b-2 border-[#C8296B]">
+          {/* Main Department Filter Tabs — sleek horizontal swipe strip on mobile! */}
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-3 pb-4 sm:pb-5 border-b-2 border-[#C8296B] overflow-x-auto no-scrollbar -mx-[var(--pad)] px-[var(--pad)] sm:mx-0 sm:px-0">
             {PRODUCT_CATEGORIES.map((cat) => {
               const active = activeCategory === cat.id;
               const badge = getTabBadge(cat.id);
@@ -151,7 +151,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                   key={cat.id}
                   type="button"
                   onClick={() => handleSelectCategory(cat.id)}
-                  className={`font-anton-label px-5 py-3 rounded-full border-2 transition-all cursor-pointer inline-flex items-center gap-2 ${
+                  className={`font-anton-label text-[14px] sm:text-[17px] px-4 sm:px-5 py-2.5 sm:py-3 rounded-full border-2 transition-all cursor-pointer inline-flex items-center gap-2 shrink-0 ${
                     active
                       ? 'bg-[#C8296B] text-[#F5E6D3] border-[#C8296B] shadow-[0_8px_20px_rgba(200,41,107,0.24)]'
                       : 'bg-transparent text-[#C8296B] border-[#C8296B]/45 hover:border-[#C8296B]'
@@ -160,7 +160,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                   <span>{cat.label}</span>
                   {badge && (
                     <span
-                      className={`text-[12px] px-2.5 py-0.5 rounded-full ${
+                      className={`text-[11px] sm:text-[12px] px-2 py-0.5 rounded-full ${
                         active
                           ? 'bg-[#F5E6D3] text-[#C8296B]'
                           : 'bg-[#C8296B]/15 text-[#7D1442]'
@@ -196,7 +196,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                     whileHover={{ y: -3 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => setActiveBrand(brand.id)}
-                    className={`rounded-[24px] border-2 px-6 py-8 sm:py-10 flex flex-col items-center justify-center text-center gap-2 transition-all cursor-pointer ${
+                    className={`rounded-[20px] sm:rounded-[24px] border-2 px-4 sm:px-6 py-6 sm:py-10 flex flex-col items-center justify-center text-center gap-2 transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-[#C8296B] text-[#F5E6D3] border-[#7D1442] shadow-[0_18px_36px_rgba(125,20,66,0.28)]'
                         : 'bg-[#FBF3E8] text-[#C8296B] border-[#C8296B]/50 hover:border-[#C8296B] hover:shadow-[0_12px_28px_rgba(200,41,107,0.16)]'
@@ -205,8 +205,8 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                     <span
                       className={`font-anton block leading-none tracking-wide ${
                         activeBrandList.length === 2
-                          ? 'text-[40px] sm:text-[56px]'
-                          : 'text-[32px] sm:text-[44px]'
+                          ? 'text-[30px] sm:text-[56px]'
+                          : 'text-[26px] sm:text-[44px]'
                       }`}
                     >
                       {brand.name}
@@ -277,10 +277,10 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
         ) : categoryProducts.length > 0 ? (
           <motion.div
             layout
-            className={`mt-10 grid grid-cols-1 sm:grid-cols-2 ${
+            className={`mt-7 sm:mt-10 grid grid-cols-2 ${
               isPortraitGrid
-                ? 'lg:grid-cols-3 gap-x-8 gap-y-14'
-                : 'lg:grid-cols-3 xl:grid-cols-4 gap-x-7 gap-y-12'
+                ? 'lg:grid-cols-3 gap-x-3.5 gap-y-8 sm:gap-x-8 sm:gap-y-14'
+                : 'lg:grid-cols-3 xl:grid-cols-4 gap-x-3.5 gap-y-8 sm:gap-x-7 sm:gap-y-12'
             }`}
           >
             <AnimatePresence mode="popLayout">
@@ -301,7 +301,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                   >
                     <div
                       onClick={() => setLightboxProduct(product)}
-                      className={`relative overflow-hidden rounded-[24px] bg-[#EFE3D5] cursor-zoom-in ${
+                      className={`relative overflow-hidden rounded-[16px] sm:rounded-[24px] bg-[#EFE3D5] cursor-zoom-in ${
                         isPortraitGrid ? 'aspect-[4/5]' : 'aspect-square'
                       }`}
                     >
@@ -319,32 +319,32 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                           setLightboxProduct(product);
                         }}
                         aria-label={`View ${product.name}`}
-                        className="absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-[#F5E6D3]/92 text-[#C8296B] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-md hover:bg-[#C8296B] hover:text-[#F5E6D3]"
+                        className="hidden sm:flex absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-[#F5E6D3]/92 text-[#C8296B] items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-md hover:bg-[#C8296B] hover:text-[#F5E6D3]"
                       >
                         <Maximize2 className="w-4 h-4" />
                       </button>
 
-                      <span className="absolute bottom-3.5 left-3.5 px-3 py-1.5 rounded-full bg-[#F5E6D3]/92 text-[#7D1442] font-anton-label text-[12px] tracking-wider shadow-sm">
+                      <span className="absolute bottom-2 left-2 sm:bottom-3.5 sm:left-3.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full bg-[#F5E6D3]/92 text-[#7D1442] font-anton-label text-[10px] sm:text-[12px] tracking-wider shadow-sm">
                         {product.tag}
                       </span>
                     </div>
 
-                    <div className="mt-4 flex-1 flex flex-col">
-                      <div className="pb-2.5 border-b-2 border-[#C8296B] flex items-baseline justify-between gap-2">
+                    <div className="mt-2.5 sm:mt-4 flex-1 flex flex-col">
+                      <div className="pb-1.5 sm:pb-2.5 border-b-2 border-[#C8296B] flex items-baseline justify-between gap-1.5">
                         <h4
                           onClick={() => setLightboxProduct(product)}
-                          className="font-anton text-[22px] sm:text-[25px] text-[#C8296B] leading-[1.08] cursor-pointer hover:text-[#7D1442] transition-colors"
+                          className="font-anton text-[16px] sm:text-[24px] text-[#C8296B] leading-[1.08] cursor-pointer hover:text-[#7D1442] transition-colors"
                         >
                           {product.name}
                         </h4>
                         {product.price !== undefined && (
-                          <span className="font-anton text-[22px] text-[#7D1442] shrink-0">
+                          <span className="font-anton text-[15px] sm:text-[22px] text-[#7D1442] shrink-0">
                             ${product.price.toFixed(2)}
                           </span>
                         )}
                       </div>
 
-                      <p className="font-serif-italic text-[16px] leading-[1.38] text-[#7D1442] mt-2.5 mb-5 flex-1">
+                      <p className="font-serif-italic text-[13px] sm:text-[16px] leading-[1.34] text-[#7D1442] mt-1.5 sm:mt-2.5 mb-3 sm:mb-5 line-clamp-2 sm:line-clamp-none flex-1">
                         {product.description}
                       </p>
 
@@ -352,18 +352,18 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                         <button
                           type="button"
                           onClick={() => handleAdd(product)}
-                          className={`oops-btn rose w-full !min-h-[46px] !text-[15px] transition-colors ${
+                          className={`oops-btn rose w-full !min-h-[38px] sm:!min-h-[46px] !px-3 sm:!px-6 !text-[13px] sm:!text-[15px] transition-colors ${
                             added ? '!bg-[#7D1442]' : ''
                           }`}
                         >
                           {added ? (
                             <>
-                              <Check className="w-4 h-4" />
+                              <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                               <span>{t.addedToCart}</span>
                             </>
                           ) : (
                             <>
-                              <Plus className="w-4 h-4" />
+                              <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                               <span>{t.addToCart}</span>
                             </>
                           )}
@@ -439,7 +439,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
               exit={{ opacity: 0, scale: 0.94, y: 16 }}
               transition={{ type: 'spring', stiffness: 320, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl rounded-[28px] overflow-hidden bg-[#F5E6D3] text-[#C8296B] shadow-2xl grid grid-cols-1 md:grid-cols-2"
+              className="relative w-full max-w-3xl max-h-[90dvh] overflow-y-auto rounded-[24px] sm:rounded-[28px] bg-[#F5E6D3] text-[#C8296B] shadow-2xl grid grid-cols-1 md:grid-cols-2"
             >
               <button
                 type="button"

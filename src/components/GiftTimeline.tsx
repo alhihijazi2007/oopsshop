@@ -36,19 +36,19 @@ export const GiftTimeline: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.5, delay: idx * 0.06 }}
-              className="grid grid-cols-[88px_1fr] sm:grid-cols-[clamp(110px,13vw,200px)_1fr] gap-4 sm:gap-6 items-start py-8 sm:py-10 border-t-2 border-[#F5E6D3]/85 last:border-b-2"
+              className="grid grid-cols-[62px_1fr] sm:grid-cols-[clamp(110px,13vw,200px)_1fr] gap-3 sm:gap-6 items-start py-6 sm:py-10 border-t-2 border-[#F5E6D3]/85 last:border-b-2"
             >
               <span
                 className="font-anton text-[#F5E6D3] leading-none"
-                style={{ fontSize: 'clamp(42px, 5vw, 80px)' }}
+                style={{ fontSize: 'clamp(34px, 5vw, 80px)' }}
               >
                 {step.code}
               </span>
-              <div className="pt-1">
-                <h3 className="font-anton text-[24px] sm:text-[28px] text-[#F5E6D3] tracking-wide">
+              <div className="pt-0.5 sm:pt-1">
+                <h3 className="font-anton text-[22px] sm:text-[28px] text-[#F5E6D3] tracking-wide">
                   {step.title}
                 </h3>
-                <p className="font-serif-italic text-[19px] sm:text-[21px] leading-[1.35] text-[#F5E6D3]/95 mt-2 max-w-[24em]">
+                <p className="font-serif-italic text-[17px] sm:text-[21px] leading-[1.35] text-[#F5E6D3]/95 mt-1.5 sm:mt-2 max-w-[24em]">
                   {step.line}
                 </p>
               </div>
