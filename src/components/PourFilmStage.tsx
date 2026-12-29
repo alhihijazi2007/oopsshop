@@ -612,11 +612,11 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
           }
         };
 
-        // Scene 2 balanced 2×2 diagonal constellation below "IT PICKS BEAUTY UP."!
-        placeMob(brushWrapRef.current, 1.54, W * 0.21, -14, 0.14);
-        placeMob(compactWrapRef.current, 1.62, W * 0.79, 10, -0.12);
-        placeMob(pencilsWrapRef.current, 1.83, W * 0.22, 14, -0.14);
-        placeMob(shampooWrapRef.current, 1.85, W * 0.79, -10, 0.10);
+        // Scene 2 balanced 2×2 diagonal constellation strictly BELOW "IT PICKS BEAUTY UP." (zero text overlap!)
+        placeMob(brushWrapRef.current, 1.59, W * 0.19, -14, 0.14);
+        placeMob(compactWrapRef.current, 1.64, W * 0.81, 10, -0.12);
+        placeMob(pencilsWrapRef.current, 1.84, W * 0.20, 14, -0.14);
+        placeMob(shampooWrapRef.current, 1.86, W * 0.81, -10, 0.10);
 
         // Scene 3 centered open OOPS Gift Box catching the pour!
         placeMob(giftBoxWrapRef.current, 2.79, W * 0.50, 0, 0);
@@ -654,14 +654,14 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
         band3BgRef.current.style.height = `${Math.max(0, H - top3 + 1).toFixed(1)}px`;
       }
 
-      const streamCenterX = W * 0.68;
+      const streamCenterX = W * 0.63;
       const worldToScreenY = (wy: number) => (wy - s) * H;
       const desktopStreamX = (wy: number) => {
-        const amp = Math.min(W * 0.11, 162);
+        const amp = Math.min(W * 0.068, 98);
         const spiralEnv =
           wy > 1.0 && wy < 2.74 ? Math.sin(((wy - 1.0) / 1.74) * Math.PI) : 0;
         const spiralWave = Math.sin((wy - 1.04) * 4.5) * amp * spiralEnv;
-        const ripple = Math.sin(wy * 11 - frame * 0.12) * 3.8;
+        const ripple = Math.sin(wy * 11 - frame * 0.12) * 3.4;
         return streamCenterX + spiralWave + ripple;
       };
 
@@ -791,11 +791,13 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
         }
       };
 
-      placeDesk(brushWrapRef.current, 1.52, W * 0.52, -12, 0.16, 1.04, 1.15);
-      placeDesk(compactWrapRef.current, 1.88, W * 0.81, 10, -0.14, 1.06, 0.95);
-      placeDesk(pencilsWrapRef.current, 2.22, W * 0.54, 14, -0.16, 1.02, 1.25);
-      placeDesk(shampooWrapRef.current, 2.36, W * 0.84, -10, 0.11, 0.94, 0.85);
-      placeDesk(giftBoxWrapRef.current, 3.26, W * 0.68, 0, 0, 1.04, 0.5);
+      // Scene 2 cutouts strictly inside the central visual lane (x = 46%..77%):
+      // completely clear of left headline (x <= 37%) AND right pointer labels (x >= 80%) at every desktop width!
+      placeDesk(brushWrapRef.current, 1.68, W * 0.53, -12, 0.15, 0.96, 1.1);
+      placeDesk(compactWrapRef.current, 1.90, W * 0.705, 10, -0.13, 0.96, 0.95);
+      placeDesk(pencilsWrapRef.current, 2.13, W * 0.535, 14, -0.15, 0.94, 1.2);
+      placeDesk(shampooWrapRef.current, 2.30, W * 0.705, -10, 0.10, 0.90, 0.85);
+      placeDesk(giftBoxWrapRef.current, 3.26, W * 0.63, 0, 0, 1.04, 0.5);
 
       if (navMiniLogoRef.current) {
         const miniOp = clamp((frame - 36) / 22, 0, 1);
@@ -805,6 +807,7 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
 
       if (tagsRef.current) {
         const tagShift = (S[96] - s) * H;
+        tagsRef.current.style.clipPath = clip2;
         tagsRef.current.style.transform = `translate3d(0, ${tagShift.toFixed(1)}px, 0)`;
         tagsRef.current.style.opacity = '1';
         tagsRef.current.classList.toggle('tags-active', frame >= 76 && frame <= 136);
@@ -901,10 +904,10 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
   }
 
   const pointerTags = [
-    { label: t.film.tags.scent, left: '75%', top: '18%', lineW: 'clamp(46px, 6.5vw, 98px)' },
-    { label: t.film.tags.brush, left: '77%', top: '38%', lineW: 'clamp(42px, 5.5vw, 84px)' },
-    { label: t.film.tags.compact, left: '81%', top: '57%', lineW: 'clamp(40px, 5.2vw, 80px)' },
-    { label: t.film.tags.colors, left: '75%', top: '78%', lineW: 'clamp(46px, 6.2vw, 94px)' },
+    { label: t.film.tags.scent, left: '80%', top: '16%', lineW: 'clamp(24px, 3vw, 48px)' },
+    { label: t.film.tags.brush, left: '80%', top: '36%', lineW: 'clamp(24px, 3vw, 48px)' },
+    { label: t.film.tags.compact, left: '80%', top: '57%', lineW: 'clamp(24px, 3vw, 48px)' },
+    { label: t.film.tags.colors, left: '80%', top: '78%', lineW: 'clamp(24px, 3vw, 48px)' },
   ];
 
   const giantTitleClass = 'font-anton leading-[0.95]';
@@ -936,13 +939,15 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
 
         {/* ============================================================
             MOBILE: UNIFIED 3-SCREEN VERTICAL EDITORIAL WORLD
-            Sweeping Top Silk Beige Dome + Centered OOPS Logo + Perfectly Aligned Beats!
+            zIndex: 35 puts ALL mobile headlines, subtitles & CTA cleanly IN FRONT
+            of the pouring liquid stream (z-22) and floating cutouts (z-26) so the
+            stream glides gracefully BEHIND the words and never covers them!
            ============================================================ */}
         {isMobile ? (
           <div
             ref={mobileWorldRef}
             className="absolute inset-x-0 top-0 will-change-transform pointer-events-none"
-            style={{ zIndex: 15, height: '300svh' }}
+            style={{ zIndex: 35, height: '300svh' }}
           >
             {/* MOBILE SCENE 1 (0 -> 100svh) */}
             <div className="relative w-full h-[100svh]">
@@ -969,58 +974,92 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
               >
                 <h1
                   className="font-anton leading-[0.94] text-[#F5E6D3]"
-                  style={{ fontSize: 'clamp(40px, 12.2vw, 56px)' }}
+                  style={{
+                    fontSize: 'clamp(40px, 12.2vw, 56px)',
+                    textShadow: '0 4px 18px rgba(125, 20, 66, 0.35)',
+                  }}
                 >
                   <span className="block">{t.film.b1Line1}</span>
                   <span className="block">{t.film.b1Line2}</span>
                 </h1>
-                <p className="font-serif-italic text-[15px] sm:text-[17px] leading-[1.32] text-[#F5E6D3]/95 mt-2.5 max-w-[270px] mx-auto">
+                <p
+                  className="font-serif-italic text-[15px] sm:text-[17px] leading-[1.32] text-[#F5E6D3]/95 mt-2.5 max-w-[270px] mx-auto"
+                  style={{ textShadow: '0 2px 12px rgba(125, 20, 66, 0.35)' }}
+                >
                   {heroSubcopy || t.film.b1Sub}
                 </p>
               </div>
             </div>
 
-            {/* MOBILE SCENE 2 (100svh -> 200svh) */}
+            {/* MOBILE SCENE 2 (100svh -> 200svh) — Text floats cleanly ABOVE the pouring stream */}
             <div className="relative w-full h-[100svh]">
               <div
-                className="absolute inset-x-0 px-6 text-center"
-                style={{ top: '10.5svh' }}
+                className="absolute inset-x-0 px-6 py-4 text-center"
+                style={{
+                  top: '9svh',
+                  background:
+                    'radial-gradient(ellipse 72% 68% at 50% 52%, rgba(245, 230, 211, 0.84) 0%, rgba(245, 230, 211, 0.42) 56%, rgba(245, 230, 211, 0) 100%)',
+                }}
               >
                 <h2
                   className="font-anton leading-[0.94] text-[#C8296B]"
-                  style={{ fontSize: 'clamp(40px, 12vw, 56px)' }}
+                  style={{
+                    fontSize: 'clamp(40px, 12vw, 56px)',
+                    textShadow:
+                      '0 0 18px rgba(245, 230, 211, 0.96), 0 0 6px rgba(245, 230, 211, 0.96)',
+                  }}
                 >
                   <span className="block">{t.film.b2Line1}</span>
                   <span className="block">
                     {t.film.b2Line2} {t.film.b2Line3}
                   </span>
                 </h2>
-                <p className="font-serif-italic text-[15px] sm:text-[17px] leading-[1.34] text-[#7D1442] mt-2.5 max-w-[280px] mx-auto">
+                <p
+                  className="font-serif-italic text-[15px] sm:text-[17px] leading-[1.34] text-[#7D1442] mt-2.5 max-w-[280px] mx-auto"
+                  style={{
+                    textShadow:
+                      '0 0 14px rgba(245, 230, 211, 0.98), 0 0 5px rgba(245, 230, 211, 0.98)',
+                  }}
+                >
                   {t.film.b2Sub}
                 </p>
               </div>
             </div>
 
-            {/* MOBILE SCENE 3 (200svh -> 300svh) */}
+            {/* MOBILE SCENE 3 (200svh -> 300svh) — Text & CTA float cleanly ABOVE the pouring stream */}
             <div className="relative w-full h-[100svh]">
               <div
-                className="absolute inset-x-0 px-6 text-center pointer-events-auto"
-                style={{ top: '10.5svh' }}
+                className="absolute inset-x-0 px-6 py-4 text-center pointer-events-auto"
+                style={{
+                  top: '9svh',
+                  background:
+                    'radial-gradient(ellipse 74% 68% at 50% 48%, rgba(169, 30, 90, 0.82) 0%, rgba(169, 30, 90, 0.4) 58%, rgba(169, 30, 90, 0) 100%)',
+                }}
               >
                 <h2
                   className="font-anton leading-[0.94] text-[#F5E6D3]"
-                  style={{ fontSize: 'clamp(42px, 12.5vw, 58px)' }}
+                  style={{
+                    fontSize: 'clamp(42px, 12.5vw, 58px)',
+                    textShadow:
+                      '0 0 20px rgba(169, 30, 90, 0.95), 0 2px 8px rgba(125, 20, 66, 0.65)',
+                  }}
                 >
                   <span className="block">{t.film.b3Line1}</span>
                   <span className="block">{t.film.b3Line2}</span>
                 </h2>
-                <p className="font-serif-italic text-[15px] sm:text-[17px] leading-[1.34] text-[#F5E6D3]/95 mt-2.5 max-w-[270px] mx-auto">
+                <p
+                  className="font-serif-italic text-[15px] sm:text-[17px] leading-[1.34] text-[#F5E6D3]/95 mt-2.5 max-w-[270px] mx-auto"
+                  style={{
+                    textShadow:
+                      '0 0 16px rgba(169, 30, 90, 0.95), 0 1px 6px rgba(125, 20, 66, 0.65)',
+                  }}
+                >
                   {t.film.b3Sub}
                 </p>
                 <div className="mt-4">
                   <a
                     href="#products"
-                    className="oops-btn !min-h-[44px] !px-7 !text-[15px]"
+                    className="oops-btn !min-h-[44px] !px-7 !text-[15px] shadow-[0_8px_22px_rgba(125,20,66,0.35)]"
                   >
                     {t.film.b3Cta}
                   </a>
@@ -1100,11 +1139,14 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
             <div
               ref={beat2HeadRef}
               className="absolute inset-0 flex items-center pointer-events-none will-change-transform"
-              style={{ zIndex: 15, paddingInline: 'var(--pad)' }}
+              style={{ zIndex: 30, paddingInline: 'var(--pad)' }}
             >
               <h2
-                className={`${giantTitleClass} text-[#C8296B] max-w-[96vw]`}
-                style={{ fontSize: 'min(13.8vw, 24vh)' }}
+                className={`${giantTitleClass} text-[#C8296B] max-w-[37vw]`}
+                style={{
+                  fontSize: 'min(9.8vw, 19vh)',
+                  textShadow: '0 0 18px rgba(245, 230, 211, 0.88)',
+                }}
               >
                 <span className="block">{t.film.b2Line1}</span>
                 <span className="block">{t.film.b2Line2}</span>
@@ -1115,11 +1157,11 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
             <div
               ref={beat3HeadRef}
               className="absolute inset-0 flex items-center pointer-events-none will-change-transform"
-              style={{ zIndex: 15, paddingInline: 'var(--pad)' }}
+              style={{ zIndex: 30, paddingInline: 'var(--pad)' }}
             >
               <h2
-                className={`${giantTitleClass} text-[#F5E6D3] max-w-[96vw]`}
-                style={{ fontSize: 'min(14.6vw, 26vh)' }}
+                className={`${giantTitleClass} text-[#F5E6D3] max-w-[44vw]`}
+                style={{ fontSize: 'min(12.8vw, 23vh)' }}
               >
                 <span className="block">{t.film.b3Line1}</span>
                 <span className="block">{t.film.b3Line2}</span>
@@ -1148,32 +1190,32 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
           style={{ zIndex: 22 }}
         />
 
-        {/* LAYER 4 (z-28): FRAMELESS FLOATING CUTOUT OBJECTS (FRONT OF GIFT BOX CATCHES STREAM!) */}
-        <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 28 }}>
+        {/* LAYER 4 (z-26): FRAMELESS FLOATING CUTOUT OBJECTS (FRONT OF GIFT BOX CATCHES STREAM, BEHIND TEXT!) */}
+        <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 26 }}>
           <div
             ref={brushWrapRef}
-            className="absolute top-0 left-0 w-[108px] sm:w-[190px] lg:w-[270px] will-change-transform"
+            className="absolute top-0 left-0 w-[96px] md:w-[clamp(140px,13vw,200px)] will-change-transform"
           >
             <FloatingArt kind="brush" className="w-full h-auto" />
           </div>
 
           <div
             ref={compactWrapRef}
-            className="absolute top-0 left-0 w-[114px] sm:w-[200px] lg:w-[280px] will-change-transform"
+            className="absolute top-0 left-0 w-[104px] md:w-[clamp(145px,13.2vw,205px)] will-change-transform"
           >
             <FloatingArt kind="compact" className="w-full h-auto" />
           </div>
 
           <div
             ref={pencilsWrapRef}
-            className="absolute top-0 left-0 w-[102px] sm:w-[180px] lg:w-[255px] will-change-transform"
+            className="absolute top-0 left-0 w-[92px] md:w-[clamp(132px,12.4vw,190px)] will-change-transform"
           >
             <FloatingArt kind="pencils" className="w-full h-auto" />
           </div>
 
           <div
             ref={shampooWrapRef}
-            className="absolute top-0 left-0 w-[94px] sm:w-[155px] lg:w-[215px] will-change-transform"
+            className="absolute top-0 left-0 w-[84px] md:w-[clamp(118px,10.8vw,168px)] will-change-transform"
           >
             <FloatingArt kind="shampoo" className="w-full h-auto" />
           </div>
@@ -1218,11 +1260,15 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
             >
               <div
                 className="absolute left-[var(--pad)] right-[var(--pad)]"
-                style={{ top: 'calc(50% + min(20.2vw, 35.5vh))' }}
+                style={{ top: 'calc(50% + min(15.2vw, 29vh))' }}
               >
                 <p
                   className="font-serif-italic text-[#7D1442] leading-[1.26]"
-                  style={{ fontSize: 'clamp(18px, 1.6vw, 25px)', maxWidth: '13.5em' }}
+                  style={{
+                    fontSize: 'clamp(17px, 1.5vw, 23px)',
+                    maxWidth: '13.5em',
+                    textShadow: '0 0 14px rgba(245, 230, 211, 0.92)',
+                  }}
                 >
                   {t.film.b2Sub}
                 </p>
@@ -1236,11 +1282,11 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
             >
               <div
                 className="absolute left-[var(--pad)] right-[var(--pad)] pointer-events-auto"
-                style={{ top: 'calc(50% + min(14.5vw, 26vh))' }}
+                style={{ top: 'calc(50% + min(13.2vw, 23.5vh))' }}
               >
                 <p
                   className="font-serif-italic text-[#F5E6D3] leading-[1.26]"
-                  style={{ fontSize: 'clamp(18px, 1.6vw, 25px)', maxWidth: '15.5em' }}
+                  style={{ fontSize: 'clamp(18px, 1.55vw, 24px)', maxWidth: '15.5em' }}
                 >
                   {t.film.b3Sub}
                 </p>
@@ -1261,13 +1307,17 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
               {pointerTags.map((tag, i) => (
                 <li
                   key={i}
-                  className="absolute flex items-center gap-3"
+                  className="absolute flex items-center gap-2.5"
                   style={{ left: tag.left, top: tag.top }}
                 >
-                  <span className="tag-line block" style={{ width: tag.lineW }} />
+                  <span className="tag-line block shrink-0" style={{ width: tag.lineW }} />
                   <span
-                    className="tag-text font-anton leading-[1.02] block"
-                    style={{ fontSize: 'clamp(15px, 1.25vw, 21px)' }}
+                    className="tag-text font-anton leading-[1.02] block whitespace-nowrap"
+                    style={{
+                      fontSize: 'clamp(15px, 1.2vw, 20px)',
+                      textShadow:
+                        '0 0 14px rgba(245, 230, 211, 0.98), 0 0 5px rgba(245, 230, 211, 0.98)',
+                    }}
                   >
                     <span className="block">{tag.label[0]}</span>
                     <span className="block">{tag.label[1]}</span>
