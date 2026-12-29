@@ -1,0 +1,985 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { COPY } from '../data/oopsExperience';
+import { FloatingArt } from './FloatingObjects';
+
+interface PourFilmStageProps {
+  heroSubcopy?: string;
+  onNavToneChange?: (isLightBg: boolean) => void;
+}
+
+const S = [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.002,0.003,0.005,0.008,0.011,0.015,0.019,0.024,0.03,0.036,0.042,0.049,0.057,0.067,0.077,0.087,0.099,0.11,0.122,0.135,0.146,0.158,0.171,0.184,0.197,0.211,0.225,0.24,0.255,0.269,0.284,0.298,0.313,0.327,0.34,0.354,0.368,0.384,0.402,0.419,0.438,0.457,0.478,0.499,0.518,0.538,0.559,0.58,0.602,0.625,0.649,0.674,0.699,0.726,0.753,0.781,0.809,0.838,0.867,0.896,0.925,0.958,0.99,1.022,1.054,1.084,1.114,1.142,1.165,1.187,1.208,1.228,1.246,1.264,1.281,1.297,1.312,1.326,1.34,1.353,1.366,1.378,1.39,1.402,1.414,1.427,1.441,1.454,1.467,1.479,1.492,1.505,1.516,1.526,1.537,1.548,1.559,1.57,1.582,1.593,1.605,1.616,1.628,1.64,1.653,1.665,1.678,1.69,1.704,1.719,1.735,1.752,1.769,1.787,1.806,1.826,1.844,1.863,1.883,1.904,1.926,1.948,1.972,1.996,2.02,2.045,2.07,2.095,2.12,2.145,2.171,2.197,2.222,2.252,2.281,2.31,2.339,2.367,2.395,2.422,2.444,2.465,2.485,2.504,2.522,2.538,2.553,2.567,2.581,2.593,2.605,2.616,2.626,2.635,2.644,2.653,2.661,2.668,2.676,2.682,2.688,2.693,2.698,2.702,2.705,2.708,2.71,2.712,2.714,2.715,2.716,2.717,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718];
+const E1 = [1.341,1.341,1.341,1.341,1.341,1.341,1.341,1.34,1.339,1.338,1.335,1.333,1.329,1.326,1.321,1.317,1.311,1.305,1.299,1.291,1.284,1.274,1.264,1.253,1.242,1.231,1.218,1.206,1.194,1.182,1.17,1.157,1.144,1.13,1.115,1.101,1.086,1.071,1.056,1.042,1.028,1.014,1.0,0.987,0.973,0.959,0.946,0.931,0.898,0.879,0.862,0.843,0.824,0.803,0.783,0.762,0.74,0.717,0.694,0.669,0.643,0.616,0.589,0.561,0.532,0.502,0.474,0.446,0.416,0.386,0.358,0.33,0.272,0.244,0.221,0.197,0.173,0.15,0.131,0.111,0.093,0.073,0.058,0.042,0.028,0.012,-0.001,-0.015,-0.027,-0.04,-0.052,-0.064,-0.076,-0.089,-0.102,-0.115,-0.128,-0.141,-0.154,-0.166,-0.177,-0.188,-0.199,-0.21,-0.221,-0.232,-0.243,-0.255,-0.266,-0.278,-0.29,-0.302,-0.314,-0.327,-0.339,-0.352,-0.365,-0.381,-0.397,-0.413,-0.431,-0.449,-0.468,-0.488,-0.506,-0.525,-0.545,-0.566,-0.588,-0.61,-0.633,-0.657,-0.682,-0.706,-0.731,-0.756,-0.782,-0.807,-0.833,-0.858,-0.884,-0.913,-0.943,-0.972,-1.001,-1.029,-1.057,-1.084,-1.106,-1.127,-1.147,-1.166,-1.183,-1.2,-1.215,-1.229,-1.242,-1.255,-1.266,-1.277,-1.287,-1.297,-1.306,-1.314,-1.322,-1.33,-1.337,-1.344,-1.35,-1.355,-1.359,-1.363,-1.367,-1.369,-1.372,-1.374,-1.376,-1.377,-1.378,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379];
+const E2 = [2.709,2.709,2.709,2.709,2.709,2.709,2.709,2.709,2.708,2.706,2.704,2.701,2.698,2.694,2.69,2.685,2.68,2.674,2.667,2.66,2.652,2.643,2.633,2.622,2.611,2.599,2.587,2.575,2.563,2.551,2.538,2.526,2.512,2.498,2.484,2.469,2.454,2.44,2.425,2.411,2.397,2.383,2.369,2.355,2.341,2.325,2.308,2.29,2.271,2.252,2.232,2.211,2.191,2.171,2.151,2.129,2.107,2.084,2.06,2.035,2.01,1.984,1.956,1.928,1.9,1.872,1.842,1.813,1.785,1.752,1.719,1.687,1.655,1.625,1.595,1.567,1.544,1.522,1.501,1.482,1.463,1.445,1.428,1.412,1.397,1.383,1.369,1.356,1.343,1.331,1.319,1.307,1.295,1.282,1.269,1.255,1.242,1.23,1.217,1.205,1.194,1.183,1.172,1.161,1.15,1.139,1.128,1.116,1.105,1.093,1.081,1.069,1.056,1.044,1.032,1.019,1.006,0.99,0.977,0.962,0.931,0.914,0.9,0.882,0.863,0.843,0.824,0.804,0.782,0.758,0.736,0.711,0.687,0.66,0.638,0.612,0.586,0.56,0.536,0.51,0.483,0.457,0.432,0.407,0.354,0.329,0.306,0.282,0.26,0.238,0.218,0.2,0.182,0.166,0.15,0.137,0.123,0.111,0.1,0.089,0.079,0.069,0.06,0.052,0.044,0.037,0.03,0.024,0.014,0.01,0.007,0.003,0.0,-0.002,-0.005,-0.007,-0.009,-0.01,-0.011,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012];
+
+const TALL_KNOTS: [number, number][] = [
+  [0, 0],
+  [0.1, 14],
+  [0.36, 98],
+  [0.6, 117],
+  [0.74, 148],
+  [0.85, 182],
+  [1, 192],
+];
+
+function lerpArr(arr: number[], f: number): number {
+  const clamped = Math.max(0, Math.min(arr.length - 1, f));
+  const i = Math.floor(clamped);
+  const t = clamped - i;
+  if (i >= arr.length - 1) return arr[arr.length - 1];
+  return arr[i] + (arr[i + 1] - arr[i]) * t;
+}
+
+function mapTallProgress(p: number): number {
+  const cp = Math.max(0, Math.min(1, p));
+  for (let i = 0; i < TALL_KNOTS.length - 1; i++) {
+    const [p0, f0] = TALL_KNOTS[i];
+    const [p1, f1] = TALL_KNOTS[i + 1];
+    if (cp <= p1) {
+      const t = (cp - p0) / (p1 - p0);
+      return f0 + (f1 - f0) * t;
+    }
+  }
+  return 192;
+}
+
+function clamp(v: number, min: number, max: number) {
+  return Math.max(min, Math.min(max, v));
+}
+
+interface FloatingBit {
+  wy: number;
+  wxOffset: number;
+  size: number;
+  rot: number;
+  kind: 'petal' | 'droplet' | 'sparkle';
+  color: string;
+  phase: number;
+}
+
+const FLOATING_BITS: FloatingBit[] = [
+  { wy: 0.44, wxOffset: -0.09, size: 12, rot: 0.4, kind: 'droplet', color: '#F3C77D', phase: 0.2 },
+  { wy: 0.58, wxOffset: 0.085, size: 11, rot: -0.3, kind: 'sparkle', color: '#F5E6D3', phase: 1.1 },
+  { wy: 0.74, wxOffset: -0.08, size: 17, rot: 0.9, kind: 'petal', color: '#F79AC0', phase: 2.0 },
+  { wy: 0.92, wxOffset: 0.095, size: 13, rot: -0.6, kind: 'droplet', color: '#E8A855', phase: 2.8 },
+  { wy: 1.38, wxOffset: -0.14, size: 21, rot: 0.7, kind: 'petal', color: '#C8296B', phase: 0.6 },
+  { wy: 1.48, wxOffset: 0.13, size: 14, rot: -0.5, kind: 'droplet', color: '#D88D38', phase: 1.4 },
+  { wy: 1.62, wxOffset: -0.17, size: 14, rot: 0.2, kind: 'sparkle', color: '#C8296B', phase: 2.2 },
+  { wy: 1.74, wxOffset: 0.16, size: 23, rot: 1.1, kind: 'petal', color: '#E65B93', phase: 0.9 },
+  { wy: 1.88, wxOffset: -0.12, size: 17, rot: -0.9, kind: 'petal', color: '#8F194C', phase: 1.9 },
+  { wy: 2.02, wxOffset: 0.17, size: 15, rot: 0.4, kind: 'droplet', color: '#DF943E', phase: 2.5 },
+  { wy: 2.15, wxOffset: -0.16, size: 20, rot: -1.1, kind: 'petal', color: '#B44B89', phase: 0.4 },
+  { wy: 2.28, wxOffset: 0.12, size: 14, rot: 0.3, kind: 'sparkle', color: '#C8296B', phase: 1.7 },
+  { wy: 2.42, wxOffset: -0.11, size: 22, rot: 0.8, kind: 'petal', color: '#C8296B', phase: 2.9 },
+  { wy: 2.86, wxOffset: -0.13, size: 15, rot: -0.4, kind: 'droplet', color: '#F5E6D3', phase: 0.5 },
+  { wy: 2.94, wxOffset: 0.14, size: 18, rot: 0.8, kind: 'petal', color: '#F7A5C8', phase: 1.6 },
+  { wy: 3.04, wxOffset: -0.18, size: 15, rot: 0.1, kind: 'sparkle', color: '#F5E6D3', phase: 2.3 },
+  { wy: 3.10, wxOffset: 0.18, size: 13, rot: -0.2, kind: 'droplet', color: '#F3C77D', phase: 0.8 },
+];
+
+export const PourFilmStage: React.FC<PourFilmStageProps> = ({
+  heroSubcopy,
+  onNavToneChange,
+}) => {
+  const t = COPY;
+  const trackRef = useRef<HTMLElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  const band2BgRef = useRef<HTMLDivElement | null>(null);
+  const band3BgRef = useRef<HTMLDivElement | null>(null);
+
+  // Outer fixed Band-1 clip wrapper so Beat 1's taller 128svh rounded half-circle NEVER gets flat-chopped!
+  const band1ClipRef = useRef<HTMLDivElement | null>(null);
+  const beat1HeadRef = useRef<HTMLDivElement | null>(null);
+  const beat2HeadRef = useRef<HTMLDivElement | null>(null);
+  const beat3HeadRef = useRef<HTMLDivElement | null>(null);
+
+  const beat1SubRef = useRef<HTMLDivElement | null>(null);
+  const beat2SubRef = useRef<HTMLDivElement | null>(null);
+  const beat3SubRef = useRef<HTMLDivElement | null>(null);
+
+  const bottleWrapRef = useRef<HTMLDivElement | null>(null);
+  const brushWrapRef = useRef<HTMLDivElement | null>(null);
+  const compactWrapRef = useRef<HTMLDivElement | null>(null);
+  const pencilsWrapRef = useRef<HTMLDivElement | null>(null);
+  const shampooWrapRef = useRef<HTMLDivElement | null>(null);
+  const giftBoxWrapRef = useRef<HTMLDivElement | null>(null);
+
+  const tagsRef = useRef<HTMLUListElement | null>(null);
+  const navMiniLogoRef = useRef<HTMLAnchorElement | null>(null);
+  const pointerRef = useRef({ x: 0, y: 0, sx: 0, sy: 0 });
+
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [isTall, setIsTall] = useState(false);
+  const [navOnBeige, setNavOnBeige] = useState(false);
+  const navOnBeigeRef = useRef(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mq.matches);
+    const onMq = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener('change', onMq);
+
+    const checkAspect = () => {
+      setIsTall(window.innerWidth / Math.max(1, window.innerHeight) <= 1.15);
+    };
+    checkAspect();
+    window.addEventListener('resize', checkAspect);
+
+    return () => {
+      mq.removeEventListener('change', onMq);
+      window.removeEventListener('resize', checkAspect);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+
+    const onPointerMove = (e: MouseEvent) => {
+      pointerRef.current.x = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      pointerRef.current.y = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+    };
+    window.addEventListener('mousemove', onPointerMove, { passive: true });
+
+    let rafId = 0;
+    let cur = 0;
+    let lastTime = performance.now();
+
+    const drawFrame = (frame: number, W: number, H: number, tall: boolean) => {
+      const s = lerpArr(S, frame);
+      const e1Frac = lerpArr(E1, frame);
+      const e2Frac = lerpArr(E2, frame);
+
+      const edge1Y = tall ? H * 0.36 + e1Frac * H * 0.64 : e1Frac * H;
+      const edge2Y = tall ? H * 0.36 + e2Frac * H * 0.64 : e2Frac * H;
+
+      // 1. FULL-BLEED COLOR BANDS (Velvet Rose -> Warm Silk Beige -> Deep Plum Rose)
+      if (band2BgRef.current) {
+        const top2 = clamp(edge1Y, 0, H);
+        const bot2 = clamp(edge2Y, 0, H);
+        band2BgRef.current.style.transform = `translate3d(0, ${top2.toFixed(1)}px, 0)`;
+        band2BgRef.current.style.height = `${Math.max(0, bot2 - top2 + 1).toFixed(1)}px`;
+      }
+      if (band3BgRef.current) {
+        const top3 = clamp(edge2Y, 0, H);
+        band3BgRef.current.style.transform = `translate3d(0, ${top3.toFixed(1)}px, 0)`;
+        band3BgRef.current.style.height = `${Math.max(0, H - top3 + 1).toFixed(1)}px`;
+      }
+
+      // 2. CONTINUOUS SCULPTED LIQUID PERFUME POUR & PETALS CANVAS (z-22)
+      const canvas = canvasRef.current;
+      const frameH = tall ? H * 0.68 : H;
+      const frameTop = tall ? H * 0.32 : 0;
+      const streamCenterX = tall ? W * 0.62 : W * 0.70;
+      const worldToScreenY = (wy: number) => frameTop + (wy - s) * frameH;
+
+      const streamX = (wy: number) => {
+        const amp = tall ? W * 0.14 : Math.min(W * 0.11, 162);
+        const neckCurve =
+          wy < 0.72
+            ? Math.pow(Math.max(0, (0.72 - wy) / 0.44), 1.8) * (tall ? 26 : 56)
+            : 0;
+        const spiralEnv =
+          wy > 1.0 && wy < 2.74
+            ? Math.sin(((wy - 1.0) / 1.74) * Math.PI)
+            : 0;
+        const spiralWave = Math.sin((wy - 1.04) * 4.5) * amp * spiralEnv;
+        const ripple = Math.sin(wy * 11 - frame * 0.12) * 3.8;
+        return streamCenterX + neckCurve + spiralWave + ripple;
+      };
+
+      const streamWidth = (wy: number) => {
+        const base = tall ? 19 : Math.min(W * 0.025, 34);
+        const startPinch = wy < 0.5 ? 0.78 + ((wy - 0.28) / 0.22) * 0.36 : 1;
+        const spiralRibbon =
+          wy > 1.15 && wy < 2.55
+            ? 1 + 0.42 * Math.sin(((wy - 1.15) / 1.4) * Math.PI)
+            : 1;
+        const pulse = 1 + 0.09 * Math.sin(wy * 13 - frame * 0.16);
+        return Math.max(9, base * startPinch * spiralRibbon * pulse);
+      };
+
+      if (canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const cw = Math.round(W * dpr);
+        const ch = Math.round(H * dpr);
+        if (canvas.width !== cw || canvas.height !== ch) {
+          canvas.width = cw;
+          canvas.height = ch;
+        }
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          ctx.clearRect(0, 0, W, H);
+
+          const wyStart = 0.28;
+          const wyEnd = 3.16;
+          const steps = 190;
+          const centerPts: [number, number][] = [];
+          const halfWidths: number[] = [];
+
+          for (let i = 0; i <= steps; i++) {
+            const wy = wyStart + ((wyEnd - wyStart) * i) / steps;
+            centerPts.push([streamX(wy), worldToScreenY(wy)]);
+            halfWidths.push(streamWidth(wy) * 0.5);
+          }
+
+          const traceRibbon = (scaleW: number, shiftX: number) => {
+            ctx.beginPath();
+            for (let i = 0; i <= steps; i++) {
+              const [cx, cy] = centerPts[i];
+              const px = cx - halfWidths[i] * scaleW + shiftX;
+              if (i === 0) ctx.moveTo(px, cy);
+              else ctx.lineTo(px, cy);
+            }
+            for (let i = steps; i >= 0; i--) {
+              const [cx, cy] = centerPts[i];
+              const px = cx + halfWidths[i] * scaleW + shiftX;
+              ctx.lineTo(px, cy);
+            }
+            ctx.closePath();
+          };
+
+          traceRibbon(1.62, 0);
+          ctx.fillStyle = 'rgba(243, 199, 125, 0.24)';
+          ctx.fill();
+
+          const grad = ctx.createLinearGradient(0, worldToScreenY(0.28), 0, worldToScreenY(3.16));
+          grad.addColorStop(0, '#F3B866');
+          grad.addColorStop(0.28, '#E48942');
+          grad.addColorStop(0.52, '#E86295');
+          grad.addColorStop(0.76, '#E89E4A');
+          grad.addColorStop(1, '#F5CB84');
+          traceRibbon(1.0, 0);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          traceRibbon(0.56, -1.5);
+          ctx.fillStyle = 'rgba(251, 232, 194, 0.72)';
+          ctx.fill();
+
+          ctx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const [cx, cy] = centerPts[i];
+            const px = cx - halfWidths[i] * 0.36;
+            if (i === 0) ctx.moveTo(px, cy);
+            else ctx.lineTo(px, cy);
+          }
+          ctx.strokeStyle = 'rgba(255, 249, 236, 0.9)';
+          ctx.lineWidth = tall ? 3 : 4.4;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          // Landing Splash Crown inside the open OOPS gift box
+          const splashY = worldToScreenY(3.14);
+          const splashX = streamX(3.14);
+          const splashProgress = clamp((frame - 135) / 52, 0, 1);
+          if (splashY > -120 && splashY < H + 140) {
+            ctx.save();
+            ctx.translate(splashX, splashY);
+            const sc = 0.72 + splashProgress * 0.48;
+            ctx.scale(sc, sc);
+
+            const glow = ctx.createRadialGradient(0, 0, 8, 0, 0, 86);
+            glow.addColorStop(0, 'rgba(245, 230, 211, 0.95)');
+            glow.addColorStop(0.5, 'rgba(242, 146, 186, 0.5)');
+            glow.addColorStop(1, 'rgba(242, 146, 186, 0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 88, 30, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            for (let k = 0; k < 10; k++) {
+              const ang = -Math.PI * 0.12 - (k / 9) * Math.PI * 0.76;
+              const dist = 36 + (k % 3) * 22 + splashProgress * 20;
+              const dx = Math.cos(ang) * dist * 1.18;
+              const dy = Math.sin(ang) * dist * 0.88;
+              const r = 4.6 + (k % 3) * 2.5;
+
+              ctx.beginPath();
+              ctx.arc(dx, dy, r, 0, Math.PI * 2);
+              ctx.fillStyle = k % 2 === 0 ? '#F5E6D3' : '#F48EB8';
+              ctx.fill();
+
+              ctx.beginPath();
+              ctx.arc(dx - r * 0.28, dy - r * 0.28, r * 0.34, 0, Math.PI * 2);
+              ctx.fillStyle = '#FFF9F0';
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+
+          // Floating rose petals, scent droplets & 4-point sparkles
+          for (const bit of FLOATING_BITS) {
+            const sy = worldToScreenY(bit.wy);
+            if (sy < -80 || sy > H + 80) continue;
+            const driftX = Math.sin(frame * 0.045 + bit.phase) * 16;
+            const driftY = Math.cos(frame * 0.035 + bit.phase) * 10;
+            const sx = streamX(bit.wy) + bit.wxOffset * W + driftX;
+
+            ctx.save();
+            ctx.translate(sx, sy + driftY);
+            ctx.rotate(bit.rot + frame * 0.012 * (bit.phase > 1.5 ? 1 : -1));
+
+            if (bit.kind === 'petal') {
+              ctx.fillStyle = bit.color;
+              ctx.beginPath();
+              ctx.moveTo(0, -bit.size);
+              ctx.bezierCurveTo(bit.size * 0.9, -bit.size * 0.4, bit.size * 0.8, bit.size * 0.7, 0, bit.size);
+              ctx.bezierCurveTo(-bit.size * 0.8, bit.size * 0.7, -bit.size * 0.9, -bit.size * 0.4, 0, -bit.size);
+              ctx.fill();
+              ctx.fillStyle = 'rgba(255, 245, 232, 0.35)';
+              ctx.beginPath();
+              ctx.ellipse(-bit.size * 0.16, -bit.size * 0.12, bit.size * 0.24, bit.size * 0.48, -0.2, 0, Math.PI * 2);
+              ctx.fill();
+            } else if (bit.kind === 'droplet') {
+              ctx.fillStyle = bit.color;
+              ctx.beginPath();
+              ctx.arc(0, 0, bit.size * 0.65, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = 'rgba(255, 250, 240, 0.88)';
+              ctx.beginPath();
+              ctx.arc(-bit.size * 0.2, -bit.size * 0.2, bit.size * 0.22, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              const r = bit.size;
+              ctx.fillStyle = bit.color;
+              ctx.beginPath();
+              ctx.moveTo(0, -r);
+              ctx.quadraticCurveTo(0, 0, r, 0);
+              ctx.quadraticCurveTo(0, 0, 0, r);
+              ctx.quadraticCurveTo(0, 0, -r, 0);
+              ctx.quadraticCurveTo(0, 0, 0, -r);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+
+          ctx.restore();
+        }
+      }
+
+      // 3. SYNCHRONIZE GIANT HEADLINES & BAND CLIPPING
+      // Beat 1 is clipped by its NON-TRANSLATING outer wrapper (band1ClipRef) so its tall 132svh
+      // rounded half-circle glides cleanly upward with ZERO flat bottom cut!
+      const clip1 = `inset(0px 0px ${Math.max(0, H - edge1Y).toFixed(1)}px 0px)`;
+      const clip2 = `inset(${Math.max(0, edge1Y).toFixed(1)}px 0px ${Math.max(0, H - edge2Y).toFixed(1)}px 0px)`;
+      const clip3 = `inset(${Math.max(0, edge2Y).toFixed(1)}px 0px 0px 0px)`;
+
+      if (band1ClipRef.current) {
+        band1ClipRef.current.style.clipPath = clip1;
+      }
+
+      const beatCenters = [0.5, 1.92, S[192] + 0.46];
+      const headRefs = [beat1HeadRef.current, beat2HeadRef.current, beat3HeadRef.current];
+      const subRefs = [beat1SubRef.current, beat2SubRef.current, beat3SubRef.current];
+      const subClips = [clip1, clip2, clip3];
+
+      beatCenters.forEach((center, idx) => {
+        const hEl = headRefs[idx];
+        const sEl = subRefs[idx];
+        if (!hEl || !sEl) return;
+
+        if (idx > 0) {
+          hEl.style.clipPath = subClips[idx];
+        }
+        sEl.style.clipPath = subClips[idx];
+
+        if (tall) {
+          hEl.style.transform = 'translate3d(0, 0, 0)';
+          sEl.style.transform = 'translate3d(0, 0, 0)';
+          hEl.style.opacity = '1';
+          sEl.style.opacity = '1';
+          hEl.style.visibility = 'visible';
+          sEl.style.visibility = 'visible';
+        } else {
+          const y = (center - s) * H;
+          const op = idx === 0
+            ? clamp((y / H + 0.25) / 0.22, 0, 1)
+            : clamp((y / H - 0.14) / 0.16, 0, 1);
+          const ty = y - H * 0.5;
+          hEl.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
+          sEl.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
+          hEl.style.opacity = op.toFixed(3);
+          sEl.style.opacity = clamp((y / H - 0.14) / 0.16, 0, 1).toFixed(3);
+          const vis = op <= 0.01 ? 'hidden' : 'visible';
+          hEl.style.visibility = vis;
+          sEl.style.visibility = vis;
+        }
+      });
+
+      // 4. POSITION FRAMELESS FLOATING CUTOUTS (z-28 — OVER GIANT HEADLINES!)
+      const mx = pointerRef.current.sx;
+      const my = pointerRef.current.sy;
+
+      const placeCutout = (
+        el: HTMLDivElement | null,
+        wy: number,
+        wx: number,
+        rotBase: number,
+        rotScroll: number,
+        scaleVal = 1,
+        depth = 1
+      ) => {
+        if (!el) return;
+        const sy = worldToScreenY(wy);
+        const visible = sy > -H * 0.65 && sy < H * 1.65;
+        el.style.visibility = visible ? 'visible' : 'hidden';
+        if (visible) {
+          const rot = rotBase + (frame - 60) * rotScroll + mx * 2.4 * depth;
+          const px = wx + mx * 14 * depth;
+          const py = sy + my * 10 * depth;
+          el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(
+            1
+          )}px, 0) translate(-50%, -50%) rotate(${rot.toFixed(2)}deg) scale(${scaleVal})`;
+        }
+      };
+
+      const bottleW = bottleWrapRef.current?.offsetWidth || 340;
+      const pourStartX = streamX(0.30);
+      placeCutout(
+        bottleWrapRef.current,
+        0.26,
+        pourStartX + bottleW * 0.38,
+        -64,
+        -0.08,
+        tall ? 0.8 : 1,
+        0.55
+      );
+
+      placeCutout(
+        brushWrapRef.current,
+        1.52,
+        tall ? W * 0.22 : W * 0.52,
+        -12,
+        0.16,
+        tall ? 0.72 : 1.04,
+        1.15
+      );
+      placeCutout(
+        compactWrapRef.current,
+        1.88,
+        tall ? W * 0.79 : W * 0.81,
+        10,
+        -0.14,
+        tall ? 0.72 : 1.06,
+        0.95
+      );
+      placeCutout(
+        pencilsWrapRef.current,
+        2.22,
+        tall ? W * 0.24 : W * 0.54,
+        14,
+        -0.16,
+        tall ? 0.72 : 1.02,
+        1.25
+      );
+      placeCutout(
+        shampooWrapRef.current,
+        2.36,
+        tall ? W * 0.82 : W * 0.84,
+        -10,
+        0.11,
+        tall ? 0.66 : 0.94,
+        0.85
+      );
+
+      placeCutout(
+        giftBoxWrapRef.current,
+        3.26,
+        tall ? W * 0.60 : W * 0.70,
+        0,
+        0,
+        tall ? 0.82 : 1.04,
+        0.5
+      );
+
+      // Show a crisp circular mini-logo in the top-left ONLY after Beat 1's big left half-circle scrolls up
+      if (navMiniLogoRef.current) {
+        const miniOp = clamp((frame - 36) / 22, 0, 1);
+        navMiniLogoRef.current.style.opacity = miniOp.toFixed(3);
+        navMiniLogoRef.current.style.pointerEvents = miniOp > 0.2 ? 'auto' : 'none';
+      }
+
+      // Pointer tags in Band 2
+      if (tagsRef.current) {
+        if (tall) {
+          tagsRef.current.style.opacity = '0';
+          tagsRef.current.classList.remove('tags-active');
+        } else {
+          const tagShift = (S[96] - s) * H;
+          tagsRef.current.style.transform = `translate3d(0, ${tagShift.toFixed(1)}px, 0)`;
+          tagsRef.current.style.opacity = '1';
+          tagsRef.current.classList.toggle('tags-active', frame >= 76 && frame <= 136);
+        }
+      }
+
+      // Nav automatic color flip at exact band edge
+      const isBeigeUnderNav = edge1Y < 46 && edge2Y > 46;
+      if (isBeigeUnderNav !== navOnBeigeRef.current) {
+        navOnBeigeRef.current = isBeigeUnderNav;
+        setNavOnBeige(isBeigeUnderNav);
+        onNavToneChange?.(isBeigeUnderNav);
+      }
+    };
+
+    const tick = (now: number) => {
+      const dt = Math.min(64, Math.max(1, now - lastTime));
+      lastTime = now;
+
+      const track = trackRef.current;
+      const stage = stageRef.current;
+      if (track && stage) {
+        const rect = track.getBoundingClientRect();
+        const W = stage.clientWidth;
+        const H = stage.clientHeight;
+        const tall = W / Math.max(1, H) <= 1.15;
+
+        const maxScroll = Math.max(1, rect.height - H);
+        const progress = clamp(-rect.top / maxScroll, 0, 1);
+        const goal = tall ? mapTallProgress(progress) : progress * 192;
+
+        const alpha = 1 - Math.exp(-dt / 85);
+        cur += (goal - cur) * alpha;
+        if (Math.abs(goal - cur) < 0.04) cur = goal;
+
+        pointerRef.current.sx += (pointerRef.current.x - pointerRef.current.sx) * 0.08;
+        pointerRef.current.sy += (pointerRef.current.y - pointerRef.current.sy) * 0.08;
+
+        drawFrame(cur, W, H, tall);
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('mousemove', onPointerMove);
+    };
+  }, [reducedMotion]);
+
+  if (reducedMotion) {
+    return (
+      <header id="top" className="relative">
+        <div className="bg-[#C8296B] text-[#F5E6D3] min-h-screen flex flex-col justify-between p-[var(--pad)]">
+          <div className="flex items-center justify-center">
+            <nav className="flex items-center gap-8 px-7 py-3 rounded-full bg-[#F5E6D3] text-[#C8296B] font-anton-label shadow-lg">
+              <a href="#products" className="nav-link">{t.nav.products}</a>
+              <a href="#gifts" className="nav-link">{t.nav.gifts}</a>
+              <a href="#contact" className="nav-link">{t.nav.contact}</a>
+            </nav>
+          </div>
+          <div className="my-auto py-16 grid grid-cols-1 md:grid-cols-2 items-center gap-8">
+            <div>
+              <h1 className="font-anton text-[clamp(56px,10vw,150px)]">{t.film.b1Line1}<br />{t.film.b1Line2}</h1>
+              <p className="font-serif-italic text-2xl mt-4 max-w-[16em]">{t.film.b1Sub}</p>
+            </div>
+            <FloatingArt kind="perfume" className="w-72 mx-auto" />
+          </div>
+        </div>
+        <div className="bg-[#F5E6D3] text-[#C8296B] min-h-screen flex items-center p-[var(--pad)]">
+          <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8 w-full">
+            <div>
+              <h2 className="font-anton text-[clamp(52px,9vw,140px)]">{t.film.b2Line1}<br />{t.film.b2Line2}<br />{t.film.b2Line3}</h2>
+              <p className="font-serif-italic text-2xl mt-5 max-w-[15em]">{t.film.b2Sub}</p>
+            </div>
+            <div className="flex items-center justify-center gap-4">
+              <FloatingArt kind="brush" className="w-40" />
+              <FloatingArt kind="compact" className="w-44" />
+            </div>
+          </div>
+        </div>
+        <div className="bg-[#A91E5A] text-[#F5E6D3] min-h-screen flex items-center p-[var(--pad)]">
+          <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8 w-full">
+            <div>
+              <h2 className="font-anton text-[clamp(52px,9vw,140px)]">{t.film.b3Line1}<br />{t.film.b3Line2}</h2>
+              <p className="font-serif-italic text-2xl mt-5 max-w-[16em]">{t.film.b3Sub}</p>
+              <a href="#products" className="oops-btn mt-7">{t.film.b3Cta}</a>
+            </div>
+            <FloatingArt kind="giftbox" className="w-72 mx-auto" />
+          </div>
+        </div>
+      </header>
+    );
+  }
+
+  const pointerTags = [
+    { label: t.film.tags.scent, left: '75%', top: '18%', lineW: 'clamp(46px, 6.5vw, 98px)' },
+    { label: t.film.tags.brush, left: '77%', top: '38%', lineW: 'clamp(42px, 5.5vw, 84px)' },
+    { label: t.film.tags.compact, left: '81%', top: '57%', lineW: 'clamp(40px, 5.2vw, 80px)' },
+    { label: t.film.tags.colors, left: '75%', top: '78%', lineW: 'clamp(46px, 6.2vw, 94px)' },
+  ];
+
+  const giantTitleClass = 'font-anton leading-[0.95]';
+
+  return (
+    <header
+      id="top"
+      ref={trackRef}
+      className="relative"
+      style={{ height: isTall ? '460vh' : '520vh' }}
+    >
+      <div
+        ref={stageRef}
+        className="sticky top-0 h-[100svh] w-full overflow-hidden select-none bg-[#C8296B]"
+      >
+        {/* LAYER 1 (z-10): FULL-BLEED COLOR BANDS (Velvet Rose -> Warm Silk Beige -> Deep Plum Rose) */}
+        <div
+          ref={band2BgRef}
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 bg-[#F5E6D3] pointer-events-none will-change-transform"
+          style={{ zIndex: 10, height: 0 }}
+        />
+        <div
+          ref={band3BgRef}
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 bg-[#A91E5A] pointer-events-none will-change-transform"
+          style={{ zIndex: 11, height: 0 }}
+        />
+
+        {/* LAYER 2 (z-15): FULL-BODIED TALL HALF-CIRCLE LOGO CURVE BLENDED WITH FOLLOW THE SCENT. */}
+        {/* Outer fixed Band-1 mask ensures ZERO flat cut on the tall 136svh rounded semi-circle while scrolling! */}
+        <div
+          ref={band1ClipRef}
+          className="absolute inset-0 pointer-events-none"
+          style={{ zIndex: 15 }}
+        >
+          <div
+            ref={beat1HeadRef}
+            className="absolute inset-x-0 pointer-events-none will-change-transform"
+            style={{
+              top: isTall ? '0px' : '-18svh',
+              height: isTall ? '100svh' : '136svh',
+            }}
+          >
+            {/* A. Outside the half-circle (on Velvet Rose #C8296B): Warm Silk Beige FOLLOW THE SCENT. */}
+            <div
+              className="absolute inset-0 flex items-center"
+              style={{
+                paddingLeft: isTall ? '33vw' : '31vw',
+                alignItems: isTall ? 'flex-start' : 'center',
+                paddingTop: isTall ? '14svh' : 0,
+              }}
+            >
+              <h1
+                className={`${giantTitleClass} text-[#F5E6D3]`}
+                style={{
+                  fontSize: isTall ? 'min(15.5vw, 8.6svh)' : 'min(14.2vw, 26.5vh)',
+                }}
+              >
+                <span className="block">{t.film.b1Line1}</span>
+                <span className="block">{t.film.b1Line2}</span>
+              </h1>
+            </div>
+
+            {/* B. Full-Bodied Tall Half-Circle sweeping generously from top to bottom (radius 64svh vertically,
+                44vw horizontally — tall, round, ZERO pinch, ZERO flat bottom cut when scrolling!) */}
+            <div
+              className="absolute inset-0"
+              style={{
+                clipPath: isTall
+                  ? 'ellipse(54vw 26svh at 0px 27svh)'
+                  : 'ellipse(44vw 64svh at 0px 68svh)',
+                background:
+                  'radial-gradient(ellipse 98% 96% at 0% 50%, #FBF3E8 0%, #F5E6D3 74%, #ECD4BA 100%)',
+              }}
+            >
+              {/* HUGE, Crystal-Clear OOPS Logo centered comfortably inside the tall Beige half-circle */}
+              <div
+                className="absolute flex items-center justify-center"
+                style={{
+                  left: isTall ? '2.5vw' : 'clamp(14px, 2.8vw, 44px)',
+                  top: isTall ? '14svh' : '50%',
+                  transform: isTall ? 'none' : 'translateY(-50%)',
+                  width: isTall ? 'clamp(104px, 29vw, 152px)' : 'clamp(200px, 25.5vw, 370px)',
+                }}
+              >
+                <img
+                  src="/images/oops-logo-sticker.png"
+                  alt="OOPS — Every gift has a story"
+                  className="w-full h-auto object-contain drop-shadow-[0_18px_32px_rgba(200,41,107,0.2)]"
+                />
+              </div>
+
+              {/* Exact Mirrored Twin of FOLLOW THE SCENT. in Velvet Rose (#C8296B)
+                  — blends cleanly right along the sweeping tall curve! */}
+              <div
+                className="absolute inset-0 flex items-center"
+                style={{
+                  paddingLeft: isTall ? '33vw' : '31vw',
+                  alignItems: isTall ? 'flex-start' : 'center',
+                  paddingTop: isTall ? '14svh' : 0,
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`${giantTitleClass} text-[#C8296B] block`}
+                  style={{
+                    fontSize: isTall ? 'min(15.5vw, 8.6svh)' : 'min(14.2vw, 26.5vh)',
+                  }}
+                >
+                  <span className="block">{t.film.b1Line1}</span>
+                  <span className="block">{t.film.b1Line2}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Beat 2 Giant Headline (Velvet Rose on Warm Silk Beige) */}
+        <div
+          ref={beat2HeadRef}
+          className={`absolute inset-0 flex pointer-events-none will-change-transform ${
+            isTall ? 'items-start pt-[84px]' : 'items-center'
+          }`}
+          style={{ zIndex: 15, paddingInline: 'var(--pad)' }}
+        >
+          <h2
+            className={`${giantTitleClass} text-[#C8296B] max-w-[96vw]`}
+            style={{
+              fontSize: isTall ? 'min(17.5vw, 8.2svh)' : 'min(13.8vw, 24vh)',
+            }}
+          >
+            <span className="block">{t.film.b2Line1}</span>
+            <span className="block">
+              {t.film.b2Line2} {isTall ? t.film.b2Line3 : ''}
+            </span>
+            {!isTall && <span className="block">{t.film.b2Line3}</span>}
+          </h2>
+        </div>
+
+        {/* Beat 3 Giant Headline (Warm Silk Beige on Plum Rose) */}
+        <div
+          ref={beat3HeadRef}
+          className={`absolute inset-0 flex pointer-events-none will-change-transform ${
+            isTall ? 'items-start pt-[84px]' : 'items-center'
+          }`}
+          style={{ zIndex: 15, paddingInline: 'var(--pad)' }}
+        >
+          <h2
+            className={`${giantTitleClass} text-[#F5E6D3] max-w-[96vw]`}
+            style={{
+              fontSize: isTall ? 'min(18.5vw, 9.2svh)' : 'min(14.6vw, 26vh)',
+            }}
+          >
+            <span className="block">{t.film.b3Line1}</span>
+            <span className="block">{t.film.b3Line2}</span>
+          </h2>
+        </div>
+
+        {/* LAYER 3 (z-22): CONTINUOUS SCULPTED LIQUID PERFUME POUR & PETALS CANVAS */}
+        <canvas
+          ref={canvasRef}
+          role="img"
+          aria-label="Continuous golden-rose perfume pour cascading from a tilted crystal bottle through floating makeup brushes, velvet blush, scent petals and colored pencils into an open OOPS gift box"
+          className="absolute inset-0 w-full h-full pointer-events-none"
+          style={{ zIndex: 22 }}
+        />
+
+        {/* LAYER 4 (z-28): FRAMELESS FLOATING CUTOUT OBJECTS OVER GIANT HEADLINES */}
+        <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 28 }}>
+          <div
+            ref={bottleWrapRef}
+            className="absolute top-0 left-0 w-[280px] sm:w-[360px] lg:w-[440px] will-change-transform"
+          >
+            <FloatingArt kind="perfume" className="w-full h-auto" />
+          </div>
+
+          <div
+            ref={brushWrapRef}
+            className="absolute top-0 left-0 w-[180px] sm:w-[230px] lg:w-[270px] will-change-transform"
+          >
+            <FloatingArt kind="brush" className="w-full h-auto" />
+          </div>
+
+          <div
+            ref={compactWrapRef}
+            className="absolute top-0 left-0 w-[185px] sm:w-[235px] lg:w-[280px] will-change-transform"
+          >
+            <FloatingArt kind="compact" className="w-full h-auto" />
+          </div>
+
+          <div
+            ref={pencilsWrapRef}
+            className="absolute top-0 left-0 w-[170px] sm:w-[215px] lg:w-[255px] will-change-transform"
+          >
+            <FloatingArt kind="pencils" className="w-full h-auto" />
+          </div>
+
+          <div
+            ref={shampooWrapRef}
+            className="absolute top-0 left-0 w-[145px] sm:w-[185px] lg:w-[215px] will-change-transform"
+          >
+            <FloatingArt kind="shampoo" className="w-full h-auto" />
+          </div>
+
+          <div
+            ref={giftBoxWrapRef}
+            className="absolute top-0 left-0 w-[260px] sm:w-[330px] lg:w-[410px] will-change-transform"
+          >
+            <FloatingArt kind="giftbox" className="w-full h-auto" />
+          </div>
+        </div>
+
+        {/* LAYER 5 (z-34): FOREGROUND ITALIC COPY, CTA & POINTER TAGS */}
+        <div
+          ref={beat1SubRef}
+          className="absolute inset-0 pointer-events-none will-change-transform"
+          style={{ zIndex: 34 }}
+        >
+          <div
+            className="absolute"
+            style={{
+              left: isTall ? 'var(--pad)' : '43.5vw',
+              right: 'var(--pad)',
+              top: isTall ? '34svh' : 'calc(50% + min(14.8vw, 27.5vh))',
+            }}
+          >
+            <p
+              className="font-serif-italic text-[#F5E6D3] leading-[1.26]"
+              style={{
+                fontSize: 'clamp(17px, 1.55vw, 24px)',
+                maxWidth: '17em',
+              }}
+            >
+              {heroSubcopy || t.film.b1Sub}
+            </p>
+          </div>
+        </div>
+
+        <div
+          ref={beat2SubRef}
+          className="absolute inset-0 pointer-events-none will-change-transform"
+          style={{ zIndex: 34, paddingInline: 'var(--pad)' }}
+        >
+          <div
+            className="absolute left-[var(--pad)] right-[var(--pad)]"
+            style={{
+              top: isTall ? '28svh' : 'calc(50% + min(20.2vw, 35.5vh))',
+            }}
+          >
+            <p
+              className="font-serif-italic text-[#7D1442] leading-[1.26]"
+              style={{
+                fontSize: 'clamp(18px, 1.6vw, 25px)',
+                maxWidth: '13.5em',
+              }}
+            >
+              {t.film.b2Sub}
+            </p>
+          </div>
+        </div>
+
+        <div
+          ref={beat3SubRef}
+          className="absolute inset-0 pointer-events-none will-change-transform"
+          style={{ zIndex: 34, paddingInline: 'var(--pad)' }}
+        >
+          <div
+            className="absolute left-[var(--pad)] right-[var(--pad)] pointer-events-auto"
+            style={{
+              top: isTall ? '29svh' : 'calc(50% + min(14.5vw, 26vh))',
+            }}
+          >
+            <p
+              className="font-serif-italic text-[#F5E6D3] leading-[1.26]"
+              style={{
+                fontSize: 'clamp(18px, 1.6vw, 25px)',
+                maxWidth: '15.5em',
+              }}
+            >
+              {t.film.b3Sub}
+            </p>
+            <div className="mt-6">
+              <a href="#products" className="oops-btn">
+                {t.film.b3Cta}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Animated Pointer Tags in Band 2 */}
+        <ul
+          ref={tagsRef}
+          aria-hidden="true"
+          className="hidden lg:block absolute inset-0 list-none m-0 p-0 pointer-events-none will-change-transform text-[#C8296B]"
+          style={{ zIndex: 36 }}
+        >
+          {pointerTags.map((tag, i) => (
+            <li
+              key={i}
+              className="absolute flex items-center gap-3"
+              style={{ left: tag.left, top: tag.top }}
+            >
+              <span className="tag-line block" style={{ width: tag.lineW }} />
+              <span
+                className="tag-text font-anton leading-[1.02] block"
+                style={{ fontSize: 'clamp(15px, 1.25vw, 21px)' }}
+              >
+                <span className="block">{tag.label[0]}</span>
+                <span className="block">{tag.label[1]}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        {/* LAYER 6 (z-45): PROMINENT CENTERED NAV PILL (CART IS NOW ALWAYS-FIXED AT TOP-RIGHT!) */}
+        <div
+          className="absolute top-0 inset-x-0 flex items-center justify-between pointer-events-none"
+          style={{
+            zIndex: 45,
+            padding: isTall ? '14px var(--pad)' : '20px var(--pad)',
+          }}
+        >
+          {/* Left: Circular mini-logo fades in only after scrolling past Beat 1 */}
+          <a
+            ref={navMiniLogoRef}
+            href="#top"
+            aria-label="Back to top"
+            style={{ opacity: 0, pointerEvents: 'none' }}
+            className="w-11 h-11 rounded-full bg-[#F5E6D3] p-0.5 shadow-md shrink-0 transition-opacity duration-200 hidden sm:block"
+          >
+            <img
+              src="/images/oops-logo-circle.png"
+              alt="OOPS"
+              className="w-full h-full rounded-full object-cover"
+            />
+          </a>
+
+          {/* CENTER: Stylish, Prominent Floating Pill Bar for Products · Gifts · Contact */}
+          <nav
+            aria-label="Primary navigation"
+            className={`pointer-events-auto sm:absolute sm:left-1/2 sm:-translate-x-1/2 inline-flex items-center gap-1 sm:gap-2 p-1.5 rounded-full border-2 shadow-[0_12px_32px_rgba(125,20,66,0.22)] transition-colors duration-200 ${
+              navOnBeige
+                ? 'bg-[#C8296B] text-[#F5E6D3] border-[#7D1442]/30'
+                : 'bg-[#F5E6D3] text-[#C8296B] border-[#C8296B]/25'
+            }`}
+          >
+            {[
+              { href: '#products', label: t.nav.products },
+              { href: '#gifts', label: t.nav.gifts },
+              { href: '#contact', label: t.nav.contact },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`font-anton-label px-4 sm:px-6 py-2.5 rounded-full no-underline transition-colors duration-200 ${
+                  navOnBeige
+                    ? 'hover:bg-[#F5E6D3] hover:text-[#C8296B]'
+                    : 'hover:bg-[#C8296B] hover:text-[#F5E6D3]'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Right spacer balanced with fixed top-right Cart button */}
+          <div className="w-24 sm:w-28" aria-hidden="true" />
+        </div>
+      </div>
+    </header>
+  );
+};

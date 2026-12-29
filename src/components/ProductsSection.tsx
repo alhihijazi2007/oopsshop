@@ -1,0 +1,511 @@
+import React, { useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Plus,
+  Check,
+  Maximize2,
+  X,
+  ShoppingCart,
+  MessageCircle,
+} from 'lucide-react';
+import { COPY, PRODUCT_CATEGORIES } from '../data/oopsExperience';
+import {
+  ACCESSORY_SUBTYPES,
+  BrandId,
+  BrandTab,
+  COSMETICS_BRANDS,
+  GIFTBOX_SUBTYPES,
+  HAIR_CARE_BRANDS,
+  ProductCategoryId,
+  ShopProduct,
+} from '../data/products';
+import { StoreSettings } from '../store/shopStore';
+import { PerfumeAtelier } from './PerfumeAtelier';
+
+interface ProductsSectionProps {
+  products: ShopProduct[];
+  settings: StoreSettings;
+  onAddProduct: (product: ShopProduct) => void;
+}
+
+export const ProductsSection: React.FC<ProductsSectionProps> = ({
+  products,
+  settings,
+  onAddProduct,
+}) => {
+  const t = COPY.products;
+  const [activeCategory, setActiveCategory] =
+    useState<ProductCategoryId>('accessories');
+  const [activeSubType, setActiveSubType] = useState<string>('all');
+  const [activeBrand, setActiveBrand] = useState<BrandId | null>(null);
+  const [justAddedId, setJustAddedId] = useState<string | null>(null);
+  const [lightboxProduct, setLightboxProduct] = useState<ShopProduct | null>(
+    null
+  );
+  const [liveMsg, setLiveMsg] = useState('');
+
+  const activeBrandList: BrandTab[] | null =
+    activeCategory === 'care'
+      ? HAIR_CARE_BRANDS
+      : activeCategory === 'cosmetics'
+      ? COSMETICS_BRANDS
+      : null;
+
+  const selectedBrandObj = activeBrandList
+    ? activeBrandList.find((b) => b.id === activeBrand) ?? activeBrandList[0]
+    : null;
+
+  const categoryProducts = useMemo(() => {
+    const byCat = products.filter((p) => p.category === activeCategory);
+    if (selectedBrandObj) {
+      return byCat.filter((p) => p.brand === selectedBrandObj.id);
+    }
+    if (activeSubType !== 'all') {
+      return byCat.filter((p) => p.subType === activeSubType);
+    }
+    return byCat;
+  }, [products, activeCategory, activeSubType, selectedBrandObj]);
+
+  const countByCategory = (catId: ProductCategoryId) =>
+    products.filter((p) => p.category === catId).length;
+
+  const handleSelectCategory = (catId: ProductCategoryId) => {
+    setActiveCategory(catId);
+    setActiveSubType('all');
+    if (catId === 'care') {
+      setActiveBrand(HAIR_CARE_BRANDS[0].id);
+    } else if (catId === 'cosmetics') {
+      setActiveBrand(COSMETICS_BRANDS[0].id);
+    } else {
+      setActiveBrand(null);
+    }
+  };
+
+  const handleAdd = (product: ShopProduct) => {
+    onAddProduct(product);
+    setJustAddedId(product.id);
+    setLiveMsg(`${product.name} ${t.addedToCart}`);
+    setTimeout(() => {
+      setJustAddedId((curr) => (curr === product.id ? null : curr));
+    }, 1300);
+  };
+
+  const activeCategoryLabel =
+    PRODUCT_CATEGORIES.find((c) => c.id === activeCategory)?.label ?? '';
+
+  const activeSubFilters =
+    activeCategory === 'accessories'
+      ? ACCESSORY_SUBTYPES
+      : activeCategory === 'gift-boxes'
+      ? GIFTBOX_SUBTYPES
+      : null;
+
+  const isPortraitGrid = activeCategory === 'gift-boxes';
+
+  const getTabBadge = (catId: ProductCategoryId): string | null => {
+    const count = countByCategory(catId);
+    if (count > 0) return String(count);
+    if (catId === 'perfumes') return 'Custom';
+    if (catId === 'care') return `${HAIR_CARE_BRANDS.length} Brands`;
+    if (catId === 'cosmetics') return `${COSMETICS_BRANDS.length} Brands`;
+    return null;
+  };
+
+  return (
+    <section
+      id="products"
+      className="relative bg-[#F5E6D3] text-[#C8296B] overflow-x-clip"
+      style={{
+        padding:
+          'clamp(72px, 10vw, 148px) var(--pad) clamp(84px, 9vw, 136px)',
+      }}
+    >
+      <div className="sr-only" aria-live="polite">
+        {liveMsg}
+      </div>
+
+      <div className="max-w-[1440px] mx-auto">
+        {/* Giant Condensed Headline + Category Tabs */}
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <h2
+              className="font-anton text-[#C8296B] select-none"
+              style={{ fontSize: 'clamp(50px, 9vw, 148px)' }}
+            >
+              <span className="block">{t.headline1}</span>
+              <span className="block">{t.headline2}</span>
+            </h2>
+
+            <p className="font-serif-italic text-[20px] sm:text-[23px] text-[#7D1442] max-w-[22em] pb-2">
+              Shop gold accessories, handcrafted homemade perfumes, signature OOPS gift boxes & curated beauty brands.
+            </p>
+          </div>
+
+          {/* Main Department Filter Tabs */}
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pb-5 border-b-2 border-[#C8296B]">
+            {PRODUCT_CATEGORIES.map((cat) => {
+              const active = activeCategory === cat.id;
+              const badge = getTabBadge(cat.id);
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => handleSelectCategory(cat.id)}
+                  className={`font-anton-label px-5 py-3 rounded-full border-2 transition-all cursor-pointer inline-flex items-center gap-2 ${
+                    active
+                      ? 'bg-[#C8296B] text-[#F5E6D3] border-[#C8296B] shadow-[0_8px_20px_rgba(200,41,107,0.24)]'
+                      : 'bg-transparent text-[#C8296B] border-[#C8296B]/45 hover:border-[#C8296B]'
+                  }`}
+                >
+                  <span>{cat.label}</span>
+                  {badge && (
+                    <span
+                      className={`text-[12px] px-2.5 py-0.5 rounded-full ${
+                        active
+                          ? 'bg-[#F5E6D3] text-[#C8296B]'
+                          : 'bg-[#C8296B]/15 text-[#7D1442]'
+                      }`}
+                    >
+                      {badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* CLEAN, BOLD BRAND CARDS FOR HAIR & CARE (4) & COSMETICS (2) */}
+        {activeBrandList && selectedBrandObj && (
+          <div className="mt-9">
+            <div
+              className={`grid grid-cols-2 ${
+                activeBrandList.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-2'
+              } gap-4 sm:gap-5`}
+            >
+              {activeBrandList.map((brand) => {
+                const isSelected = selectedBrandObj.id === brand.id;
+                const brandCount = products.filter(
+                  (p) => p.brand === brand.id
+                ).length;
+
+                return (
+                  <motion.button
+                    key={brand.id}
+                    type="button"
+                    whileHover={{ y: -3 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => setActiveBrand(brand.id)}
+                    className={`rounded-[24px] border-2 px-6 py-8 sm:py-10 flex flex-col items-center justify-center text-center gap-2 transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#C8296B] text-[#F5E6D3] border-[#7D1442] shadow-[0_18px_36px_rgba(125,20,66,0.28)]'
+                        : 'bg-[#FBF3E8] text-[#C8296B] border-[#C8296B]/50 hover:border-[#C8296B] hover:shadow-[0_12px_28px_rgba(200,41,107,0.16)]'
+                    }`}
+                  >
+                    <span
+                      className={`font-anton block leading-none tracking-wide ${
+                        activeBrandList.length === 2
+                          ? 'text-[40px] sm:text-[56px]'
+                          : 'text-[32px] sm:text-[44px]'
+                      }`}
+                    >
+                      {brand.name}
+                    </span>
+                    {brandCount > 0 && (
+                      <span
+                        className={`font-anton-label text-[13px] px-3 py-1 rounded-full ${
+                          isSelected
+                            ? 'bg-[#F5E6D3] text-[#C8296B]'
+                            : 'bg-[#C8296B]/15 text-[#7D1442]'
+                        }`}
+                      >
+                        {brandCount}
+                      </span>
+                    )}
+                  </motion.button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Sub-Header + Sub-Filters for Accessories & Gift Boxes */}
+        {activeSubFilters && (
+          <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div className="flex items-baseline gap-3">
+                <h3 className="font-anton text-[34px] sm:text-[44px] text-[#7D1442] leading-none">
+                  {activeCategoryLabel.toUpperCase()}
+                </h3>
+                <span className="font-serif-italic text-lg text-[#C8296B]">
+                  {categoryProducts.length}{' '}
+                  {activeCategory === 'gift-boxes' ? 'curated sets' : 'pieces'}
+                </span>
+              </div>
+              {activeCategory === 'gift-boxes' && (
+                <p className="font-serif-italic text-[16px] text-[#7D1442]/90 mt-1">
+                  Every box is hand-packed with our OOPS seal — and you can adjust any item inside via WhatsApp!
+                </p>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {activeSubFilters.map((sub) => {
+                const active = activeSubType === sub.id;
+                return (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    onClick={() => setActiveSubType(sub.id)}
+                    className={`font-anton-label text-[14px] px-4 py-2 rounded-full transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#7D1442] text-[#F5E6D3]'
+                        : 'bg-[#EBD5BE] text-[#7D1442] hover:bg-[#DFC2A3]'
+                    }`}
+                  >
+                    {sub.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* CONTENT AREA: PERFUME ATELIER / PRODUCT GRID / BRAND SHELF / COMING SOON */}
+        {activeCategory === 'perfumes' ? (
+          <PerfumeAtelier settings={settings} onAddPerfume={handleAdd} />
+        ) : categoryProducts.length > 0 ? (
+          <motion.div
+            layout
+            className={`mt-10 grid grid-cols-1 sm:grid-cols-2 ${
+              isPortraitGrid
+                ? 'lg:grid-cols-3 gap-x-8 gap-y-14'
+                : 'lg:grid-cols-3 xl:grid-cols-4 gap-x-7 gap-y-12'
+            }`}
+          >
+            <AnimatePresence mode="popLayout">
+              {categoryProducts.map((product, idx) => {
+                const added = justAddedId === product.id;
+                return (
+                  <motion.article
+                    layout
+                    key={product.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{
+                      duration: 0.35,
+                      delay: Math.min(idx * 0.025, 0.25),
+                    }}
+                    className="group flex flex-col"
+                  >
+                    <div
+                      onClick={() => setLightboxProduct(product)}
+                      className={`relative overflow-hidden rounded-[24px] bg-[#EFE3D5] cursor-zoom-in ${
+                        isPortraitGrid ? 'aspect-[4/5]' : 'aspect-square'
+                      }`}
+                    >
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                      />
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setLightboxProduct(product);
+                        }}
+                        aria-label={`View ${product.name}`}
+                        className="absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-[#F5E6D3]/92 text-[#C8296B] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-md hover:bg-[#C8296B] hover:text-[#F5E6D3]"
+                      >
+                        <Maximize2 className="w-4 h-4" />
+                      </button>
+
+                      <span className="absolute bottom-3.5 left-3.5 px-3 py-1.5 rounded-full bg-[#F5E6D3]/92 text-[#7D1442] font-anton-label text-[12px] tracking-wider shadow-sm">
+                        {product.tag}
+                      </span>
+                    </div>
+
+                    <div className="mt-4 flex-1 flex flex-col">
+                      <div className="pb-2.5 border-b-2 border-[#C8296B] flex items-baseline justify-between gap-2">
+                        <h4
+                          onClick={() => setLightboxProduct(product)}
+                          className="font-anton text-[22px] sm:text-[25px] text-[#C8296B] leading-[1.08] cursor-pointer hover:text-[#7D1442] transition-colors"
+                        >
+                          {product.name}
+                        </h4>
+                        {product.price !== undefined && (
+                          <span className="font-anton text-[22px] text-[#7D1442] shrink-0">
+                            ${product.price.toFixed(2)}
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="font-serif-italic text-[16px] leading-[1.38] text-[#7D1442] mt-2.5 mb-5 flex-1">
+                        {product.description}
+                      </p>
+
+                      <div>
+                        <button
+                          type="button"
+                          onClick={() => handleAdd(product)}
+                          className={`oops-btn rose w-full !min-h-[46px] !text-[15px] transition-colors ${
+                            added ? '!bg-[#7D1442]' : ''
+                          }`}
+                        >
+                          {added ? (
+                            <>
+                              <Check className="w-4 h-4" />
+                              <span>{t.addedToCart}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Plus className="w-4 h-4" />
+                              <span>{t.addToCart}</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  </motion.article>
+                );
+              })}
+            </AnimatePresence>
+          </motion.div>
+        ) : selectedBrandObj ? (
+          /* Minimal Clean Brand Shelf Ready for Products */
+          <motion.div
+            key={selectedBrandObj.id}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+            className="mt-8 rounded-[28px] bg-[#FBF3E8] border-2 border-[#C8296B]/20 p-10 sm:p-12 text-center space-y-5"
+          >
+            <h4 className="font-anton text-[40px] sm:text-[56px] text-[#C8296B] leading-none">
+              {selectedBrandObj.name.toUpperCase()}
+            </h4>
+            <div>
+              <a
+                href={`https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(
+                  `Hi OOPS Shop! What ${selectedBrandObj.name} products do you currently have in stock?`
+                )}`}
+                target="_blank"
+                rel="noreferrer"
+                className="oops-btn rose"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Order {selectedBrandObj.name} on WhatsApp</span>
+              </a>
+            </div>
+          </motion.div>
+        ) : (
+          <div className="mt-10 rounded-[28px] bg-[#FBF3E8] border-2 border-[#C8296B]/20 p-10 sm:p-12 text-center space-y-5">
+            <h3 className="font-anton text-[40px] sm:text-[56px] text-[#C8296B] leading-none">
+              {activeCategoryLabel.toUpperCase()}
+            </h3>
+            <div>
+              <a
+                href={`https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(
+                  `Hi OOPS Shop! What ${activeCategoryLabel} items do you currently have in stock?`
+                )}`}
+                target="_blank"
+                rel="noreferrer"
+                className="oops-btn rose"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Ask on WhatsApp · {settings.phoneDisplay}</span>
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* High-Res Product Quick-View Lightbox */}
+      <AnimatePresence>
+        {lightboxProduct && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLightboxProduct(null)}
+            className="fixed inset-0 z-50 bg-[#660F36]/75 backdrop-blur-sm flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 16 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-3xl rounded-[28px] overflow-hidden bg-[#F5E6D3] text-[#C8296B] shadow-2xl grid grid-cols-1 md:grid-cols-2"
+            >
+              <button
+                type="button"
+                onClick={() => setLightboxProduct(null)}
+                aria-label="Close preview"
+                className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#C8296B] text-[#F5E6D3] flex items-center justify-center hover:bg-[#7D1442] transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div
+                className={`bg-[#EFE3D5] ${
+                  lightboxProduct.category === 'gift-boxes'
+                    ? 'aspect-[4/5] md:aspect-auto'
+                    : 'aspect-square'
+                }`}
+              >
+                <img
+                  src={lightboxProduct.image}
+                  alt={lightboxProduct.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <div className="p-7 sm:p-9 flex flex-col justify-between gap-6">
+                <div className="space-y-4">
+                  <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#C8296B]/12 text-[#7D1442] font-anton-label text-[13px]">
+                    {lightboxProduct.category === 'gift-boxes'
+                      ? 'GIFT BOXES'
+                      : 'ACCESSORIES'}{' '}
+                    · {lightboxProduct.tag}
+                  </span>
+                  <h3 className="font-anton text-[34px] sm:text-[42px] text-[#C8296B] leading-[1.02]">
+                    {lightboxProduct.name}
+                  </h3>
+                  {lightboxProduct.price !== undefined && (
+                    <p className="font-anton text-[28px] text-[#7D1442] leading-none">
+                      ${lightboxProduct.price.toFixed(2)}
+                    </p>
+                  )}
+                  <p className="font-serif-italic text-[19px] leading-[1.38] text-[#7D1442]">
+                    {lightboxProduct.description}
+                  </p>
+                  <p className="font-serif-italic text-[15px] text-[#7D1442]/85 pt-2 border-t border-[#C8296B]/25">
+                    {lightboxProduct.category === 'gift-boxes'
+                      ? 'Every OOPS gift box can be adjusted to swap items or match your budget — delivery available all over Lebanon.'
+                      : 'Available individually or gift-wrapped inside any custom OOPS box with delivery all over Lebanon.'}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleAdd(lightboxProduct);
+                    setLightboxProduct(null);
+                  }}
+                  className="oops-btn rose w-full"
+                >
+                  <ShoppingCart className="w-4 h-4" />
+                  <span>{t.addToCart}</span>
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+};
