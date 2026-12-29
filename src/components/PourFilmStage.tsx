@@ -7,6 +7,7 @@ interface PourFilmStageProps {
   onNavToneChange?: (isLightBg: boolean) => void;
 }
 
+// Desktop measured camera-travel & horizontal color-band curves (193 frames)
 const S = [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.002,0.003,0.005,0.008,0.011,0.015,0.019,0.024,0.03,0.036,0.042,0.049,0.057,0.067,0.077,0.087,0.099,0.11,0.122,0.135,0.146,0.158,0.171,0.184,0.197,0.211,0.225,0.24,0.255,0.269,0.284,0.298,0.313,0.327,0.34,0.354,0.368,0.384,0.402,0.419,0.438,0.457,0.478,0.499,0.518,0.538,0.559,0.58,0.602,0.625,0.649,0.674,0.699,0.726,0.753,0.781,0.809,0.838,0.867,0.896,0.925,0.958,0.99,1.022,1.054,1.084,1.114,1.142,1.165,1.187,1.208,1.228,1.246,1.264,1.281,1.297,1.312,1.326,1.34,1.353,1.366,1.378,1.39,1.402,1.414,1.427,1.441,1.454,1.467,1.479,1.492,1.505,1.516,1.526,1.537,1.548,1.559,1.57,1.582,1.593,1.605,1.616,1.628,1.64,1.653,1.665,1.678,1.69,1.704,1.719,1.735,1.752,1.769,1.787,1.806,1.826,1.844,1.863,1.883,1.904,1.926,1.948,1.972,1.996,2.02,2.045,2.07,2.095,2.12,2.145,2.171,2.197,2.222,2.252,2.281,2.31,2.339,2.367,2.395,2.422,2.444,2.465,2.485,2.504,2.522,2.538,2.553,2.567,2.581,2.593,2.605,2.616,2.626,2.635,2.644,2.653,2.661,2.668,2.676,2.682,2.688,2.693,2.698,2.702,2.705,2.708,2.71,2.712,2.714,2.715,2.716,2.717,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718];
 const E1 = [1.341,1.341,1.341,1.341,1.341,1.341,1.341,1.34,1.339,1.338,1.335,1.333,1.329,1.326,1.321,1.317,1.311,1.305,1.299,1.291,1.284,1.274,1.264,1.253,1.242,1.231,1.218,1.206,1.194,1.182,1.17,1.157,1.144,1.13,1.115,1.101,1.086,1.071,1.056,1.042,1.028,1.014,1.0,0.987,0.973,0.959,0.946,0.931,0.898,0.879,0.862,0.843,0.824,0.803,0.783,0.762,0.74,0.717,0.694,0.669,0.643,0.616,0.589,0.561,0.532,0.502,0.474,0.446,0.416,0.386,0.358,0.33,0.272,0.244,0.221,0.197,0.173,0.15,0.131,0.111,0.093,0.073,0.058,0.042,0.028,0.012,-0.001,-0.015,-0.027,-0.04,-0.052,-0.064,-0.076,-0.089,-0.102,-0.115,-0.128,-0.141,-0.154,-0.166,-0.177,-0.188,-0.199,-0.21,-0.221,-0.232,-0.243,-0.255,-0.266,-0.278,-0.29,-0.302,-0.314,-0.327,-0.339,-0.352,-0.365,-0.381,-0.397,-0.413,-0.431,-0.449,-0.468,-0.488,-0.506,-0.525,-0.545,-0.566,-0.588,-0.61,-0.633,-0.657,-0.682,-0.706,-0.731,-0.756,-0.782,-0.807,-0.833,-0.858,-0.884,-0.913,-0.943,-0.972,-1.001,-1.029,-1.057,-1.084,-1.106,-1.127,-1.147,-1.166,-1.183,-1.2,-1.215,-1.229,-1.242,-1.255,-1.266,-1.277,-1.287,-1.297,-1.306,-1.314,-1.322,-1.33,-1.337,-1.344,-1.35,-1.355,-1.359,-1.363,-1.367,-1.369,-1.372,-1.374,-1.376,-1.377,-1.378,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379];
 const E2 = [2.709,2.709,2.709,2.709,2.709,2.709,2.709,2.709,2.708,2.706,2.704,2.701,2.698,2.694,2.69,2.685,2.68,2.674,2.667,2.66,2.652,2.643,2.633,2.622,2.611,2.599,2.587,2.575,2.563,2.551,2.538,2.526,2.512,2.498,2.484,2.469,2.454,2.44,2.425,2.411,2.397,2.383,2.369,2.355,2.341,2.325,2.308,2.29,2.271,2.252,2.232,2.211,2.191,2.171,2.151,2.129,2.107,2.084,2.06,2.035,2.01,1.984,1.956,1.928,1.9,1.872,1.842,1.813,1.785,1.752,1.719,1.687,1.655,1.625,1.595,1.567,1.544,1.522,1.501,1.482,1.463,1.445,1.428,1.412,1.397,1.383,1.369,1.356,1.343,1.331,1.319,1.307,1.295,1.282,1.269,1.255,1.242,1.23,1.217,1.205,1.194,1.183,1.172,1.161,1.15,1.139,1.128,1.116,1.105,1.093,1.081,1.069,1.056,1.044,1.032,1.019,1.006,0.99,0.977,0.962,0.931,0.914,0.9,0.882,0.863,0.843,0.824,0.804,0.782,0.758,0.736,0.711,0.687,0.66,0.638,0.612,0.586,0.56,0.536,0.51,0.483,0.457,0.432,0.407,0.354,0.329,0.306,0.282,0.26,0.238,0.218,0.2,0.182,0.166,0.15,0.137,0.123,0.111,0.1,0.089,0.079,0.069,0.06,0.052,0.044,0.037,0.03,0.024,0.014,0.01,0.007,0.003,0.0,-0.002,-0.005,-0.007,-0.009,-0.01,-0.011,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012];
@@ -23,11 +24,6 @@ function clamp(v: number, min: number, max: number) {
   return Math.max(min, Math.min(max, v));
 }
 
-function smoothStep(edge0: number, edge1: number, x: number) {
-  const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
-  return t * t * (3 - 2 * t);
-}
-
 interface FloatingBit {
   wy: number;
   wxOffset: number;
@@ -38,7 +34,7 @@ interface FloatingBit {
   phase: number;
 }
 
-const FLOATING_BITS: FloatingBit[] = [
+const DESKTOP_BITS: FloatingBit[] = [
   { wy: 0.44, wxOffset: -0.09, size: 12, rot: 0.4, kind: 'droplet', color: '#F3C77D', phase: 0.2 },
   { wy: 0.58, wxOffset: 0.085, size: 11, rot: -0.3, kind: 'sparkle', color: '#F5E6D3', phase: 1.1 },
   { wy: 0.74, wxOffset: -0.08, size: 17, rot: 0.9, kind: 'petal', color: '#F79AC0', phase: 2.0 },
@@ -58,6 +54,22 @@ const FLOATING_BITS: FloatingBit[] = [
   { wy: 3.10, wxOffset: 0.18, size: 13, rot: -0.2, kind: 'droplet', color: '#F3C77D', phase: 0.8 },
 ];
 
+// Mobile petals & droplets mapped directly into the unified 0..3.0 mobile world!
+const MOBILE_BITS: FloatingBit[] = [
+  { wy: 0.80, wxOffset: -0.14, size: 9, rot: 0.4, kind: 'droplet', color: '#F3C77D', phase: 0.2 },
+  { wy: 0.88, wxOffset: 0.16, size: 10, rot: -0.3, kind: 'sparkle', color: '#F5E6D3', phase: 1.1 },
+  { wy: 0.94, wxOffset: -0.12, size: 13, rot: 0.8, kind: 'petal', color: '#F79AC0', phase: 2.0 },
+  { wy: 1.44, wxOffset: -0.20, size: 14, rot: 0.6, kind: 'petal', color: '#C8296B', phase: 0.6 },
+  { wy: 1.52, wxOffset: 0.20, size: 11, rot: -0.5, kind: 'droplet', color: '#D88D38', phase: 1.4 },
+  { wy: 1.66, wxOffset: -0.24, size: 11, rot: 0.2, kind: 'sparkle', color: '#C8296B', phase: 2.2 },
+  { wy: 1.72, wxOffset: 0.22, size: 15, rot: 1.0, kind: 'petal', color: '#E65B93', phase: 0.9 },
+  { wy: 1.88, wxOffset: -0.18, size: 13, rot: -0.8, kind: 'petal', color: '#8F194C', phase: 1.9 },
+  { wy: 1.94, wxOffset: 0.16, size: 11, rot: 0.4, kind: 'droplet', color: '#DF943E', phase: 2.5 },
+  { wy: 2.54, wxOffset: -0.18, size: 11, rot: -0.4, kind: 'droplet', color: '#F5E6D3', phase: 0.5 },
+  { wy: 2.60, wxOffset: 0.20, size: 13, rot: 0.8, kind: 'petal', color: '#F7A5C8', phase: 1.6 },
+  { wy: 2.66, wxOffset: -0.22, size: 11, rot: 0.1, kind: 'sparkle', color: '#F5E6D3', phase: 2.3 },
+];
+
 export const PourFilmStage: React.FC<PourFilmStageProps> = ({
   heroSubcopy,
   onNavToneChange,
@@ -70,15 +82,21 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
   const band2BgRef = useRef<HTMLDivElement | null>(null);
   const band3BgRef = useRef<HTMLDivElement | null>(null);
 
+  // Mobile unified scrolling editorial world (all 3 mobile scenes scroll cleanly together!)
+  const mobileWorldRef = useRef<HTMLDivElement | null>(null);
+
+  // Desktop refs
   const band1ClipRef = useRef<HTMLDivElement | null>(null);
   const beat1HeadRef = useRef<HTMLDivElement | null>(null);
   const beat2HeadRef = useRef<HTMLDivElement | null>(null);
   const beat3HeadRef = useRef<HTMLDivElement | null>(null);
-
   const beat1SubRef = useRef<HTMLDivElement | null>(null);
   const beat2SubRef = useRef<HTMLDivElement | null>(null);
   const beat3SubRef = useRef<HTMLDivElement | null>(null);
+  const tagsRef = useRef<HTMLUListElement | null>(null);
+  const navMiniLogoRef = useRef<HTMLAnchorElement | null>(null);
 
+  // Shared floating cutout refs
   const bottleWrapRef = useRef<HTMLDivElement | null>(null);
   const brushWrapRef = useRef<HTMLDivElement | null>(null);
   const compactWrapRef = useRef<HTMLDivElement | null>(null);
@@ -86,14 +104,15 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
   const shampooWrapRef = useRef<HTMLDivElement | null>(null);
   const giftBoxWrapRef = useRef<HTMLDivElement | null>(null);
 
-  const tagsRef = useRef<HTMLUListElement | null>(null);
-  const navMiniLogoRef = useRef<HTMLAnchorElement | null>(null);
   const pointerRef = useRef({ x: 0, y: 0, sx: 0, sy: 0 });
-
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-  const [navOnBeige, setNavOnBeige] = useState(false);
-  const navOnBeigeRef = useRef(false);
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== 'undefined'
+      ? window.innerWidth < 768 || window.innerWidth / Math.max(1, window.innerHeight) <= 0.95
+      : false
+  );
+  const [navOnBeige, setNavOnBeige] = useState<boolean>(() => isMobile);
+  const navOnBeigeRef = useRef<boolean>(isMobile);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -102,7 +121,10 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
     mq.addEventListener('change', onMq);
 
     const checkViewport = () => {
-      setIsMobile(window.innerWidth < 768 || window.innerWidth / Math.max(1, window.innerHeight) <= 0.95);
+      setIsMobile(
+        window.innerWidth < 768 ||
+          window.innerWidth / Math.max(1, window.innerHeight) <= 0.95
+      );
     };
     checkViewport();
     window.addEventListener('resize', checkViewport);
@@ -126,30 +148,316 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
     let cur = 0;
     let lastTime = performance.now();
 
-    const drawFrame = (frame: number, W: number, H: number, mobile: boolean) => {
-      const p = clamp(frame / 192, 0, 1);
+    const drawLiquidAndBits = (
+      ctx: CanvasRenderingContext2D,
+      W: number,
+      H: number,
+      mobile: boolean,
+      frame: number,
+      wyStart: number,
+      wyEnd: number,
+      streamX: (wy: number) => number,
+      worldToScreenY: (wy: number) => number,
+      splashWy: number,
+      splashProgress: number
+    ) => {
+      const steps = 170;
+      const centerPts: [number, number][] = [];
+      const halfWidths: number[] = [];
 
-      // Compute band transition edges (mobile gets clean full-screen wipes with resting pauses on each scene!)
-      let s: number;
-      let edge1Y: number;
-      let edge2Y: number;
+      const baseW = mobile ? 14 : Math.min(W * 0.025, 34);
+      const spiralStart = mobile ? 1.02 : 1.15;
+      const spiralEnd = mobile ? 2.12 : 2.55;
 
-      if (mobile) {
-        // Mobile camera travel: smooth 0 -> 2.718 mapped directly to scroll progress
-        s = lerpArr(S, frame);
-        // Band 2 (Silk Beige) wipes cleanly bottom -> top between p = 0.20 .. 0.40
-        const w1 = smoothStep(0.20, 0.40, p);
-        // Band 3 (Deep Plum Rose) wipes cleanly bottom -> top between p = 0.60 .. 0.80
-        const w2 = smoothStep(0.60, 0.80, p);
-        edge1Y = (1.06 - w1 * 1.12) * H;
-        edge2Y = (1.06 - w2 * 1.12) * H;
-      } else {
-        s = lerpArr(S, frame);
-        edge1Y = lerpArr(E1, frame) * H;
-        edge2Y = lerpArr(E2, frame) * H;
+      for (let i = 0; i <= steps; i++) {
+        const wy = wyStart + ((wyEnd - wyStart) * i) / steps;
+        const startPinch =
+          wy < wyStart + 0.22
+            ? 0.78 + ((wy - wyStart) / 0.22) * 0.34
+            : 1;
+        const spiralEnv =
+          wy > spiralStart && wy < spiralEnd
+            ? 1 + 0.36 * Math.sin(((wy - spiralStart) / (spiralEnd - spiralStart)) * Math.PI)
+            : 1;
+        const pulse = 1 + 0.08 * Math.sin(wy * 14 - frame * 0.16);
+        const width = Math.max(7, baseW * startPinch * spiralEnv * pulse);
+        centerPts.push([streamX(wy), worldToScreenY(wy)]);
+        halfWidths.push(width * 0.5);
       }
 
-      // 1. FULL-BLEED COLOR BANDS
+      const traceRibbon = (scaleW: number, shiftX: number) => {
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const [cx, cy] = centerPts[i];
+          const px = cx - halfWidths[i] * scaleW + shiftX;
+          if (i === 0) ctx.moveTo(px, cy);
+          else ctx.lineTo(px, cy);
+        }
+        for (let i = steps; i >= 0; i--) {
+          const [cx, cy] = centerPts[i];
+          const px = cx + halfWidths[i] * scaleW + shiftX;
+          ctx.lineTo(px, cy);
+        }
+        ctx.closePath();
+      };
+
+      // Warm luminous outer aura
+      traceRibbon(1.6, 0);
+      ctx.fillStyle = 'rgba(243, 199, 125, 0.25)';
+      ctx.fill();
+
+      // Main golden-rose sculpted perfume body
+      const grad = ctx.createLinearGradient(
+        0,
+        worldToScreenY(wyStart),
+        0,
+        worldToScreenY(wyEnd)
+      );
+      grad.addColorStop(0, '#F3B866');
+      grad.addColorStop(0.28, '#E48942');
+      grad.addColorStop(0.52, '#E86295');
+      grad.addColorStop(0.76, '#E89E4A');
+      grad.addColorStop(1, '#F5CB84');
+      traceRibbon(1.0, 0);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Inner honey core
+      traceRibbon(0.55, -1.2);
+      ctx.fillStyle = 'rgba(251, 232, 194, 0.74)';
+      ctx.fill();
+
+      // Glossy specular liquid highlight edge
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const [cx, cy] = centerPts[i];
+        const px = cx - halfWidths[i] * 0.36;
+        if (i === 0) ctx.moveTo(px, cy);
+        else ctx.lineTo(px, cy);
+      }
+      ctx.strokeStyle = 'rgba(255, 249, 236, 0.9)';
+      ctx.lineWidth = mobile ? 2.6 : 4.4;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      // Landing Splash Crown inside the open OOPS Gift Box
+      const splashY = worldToScreenY(splashWy);
+      const splashX = streamX(splashWy);
+      if (splashY > -100 && splashY < H + 120) {
+        ctx.save();
+        ctx.translate(splashX, splashY);
+        const sc = (mobile ? 0.58 : 0.72) + splashProgress * (mobile ? 0.34 : 0.48);
+        ctx.scale(sc, sc);
+
+        const glow = ctx.createRadialGradient(0, 0, 8, 0, 0, 86);
+        glow.addColorStop(0, 'rgba(245, 230, 211, 0.95)');
+        glow.addColorStop(0.5, 'rgba(242, 146, 186, 0.5)');
+        glow.addColorStop(1, 'rgba(242, 146, 186, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 88, 30, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (let k = 0; k < 10; k++) {
+          const ang = -Math.PI * 0.12 - (k / 9) * Math.PI * 0.76;
+          const dist = 36 + (k % 3) * 22 + splashProgress * 20;
+          const dx = Math.cos(ang) * dist * 1.18;
+          const dy = Math.sin(ang) * dist * 0.88;
+          const r = 4.6 + (k % 3) * 2.5;
+
+          ctx.beginPath();
+          ctx.arc(dx, dy, r, 0, Math.PI * 2);
+          ctx.fillStyle = k % 2 === 0 ? '#F5E6D3' : '#F48EB8';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(dx - r * 0.28, dy - r * 0.28, r * 0.34, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFF9F0';
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Floating rose petals, scent droplets & sparkles
+      const bits = mobile ? MOBILE_BITS : DESKTOP_BITS;
+      for (const bit of bits) {
+        const sy = worldToScreenY(bit.wy);
+        if (sy < -60 || sy > H + 60) continue;
+        const driftX = Math.sin(frame * 0.045 + bit.phase) * (mobile ? 8 : 16);
+        const driftY = Math.cos(frame * 0.035 + bit.phase) * (mobile ? 6 : 10);
+        const sx = streamX(bit.wy) + bit.wxOffset * W + driftX;
+
+        ctx.save();
+        ctx.translate(sx, sy + driftY);
+        ctx.rotate(bit.rot + frame * 0.012 * (bit.phase > 1.5 ? 1 : -1));
+
+        if (bit.kind === 'petal') {
+          ctx.fillStyle = bit.color;
+          ctx.beginPath();
+          ctx.moveTo(0, -bit.size);
+          ctx.bezierCurveTo(bit.size * 0.9, -bit.size * 0.4, bit.size * 0.8, bit.size * 0.7, 0, bit.size);
+          ctx.bezierCurveTo(-bit.size * 0.8, bit.size * 0.7, -bit.size * 0.9, -bit.size * 0.4, 0, -bit.size);
+          ctx.fill();
+        } else if (bit.kind === 'droplet') {
+          ctx.fillStyle = bit.color;
+          ctx.beginPath();
+          ctx.arc(0, 0, bit.size * 0.65, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(255, 250, 240, 0.88)';
+          ctx.beginPath();
+          ctx.arc(-bit.size * 0.2, -bit.size * 0.2, bit.size * 0.22, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = bit.color;
+          ctx.beginPath();
+          ctx.moveTo(0, -bit.size);
+          ctx.quadraticCurveTo(0, 0, bit.size, 0);
+          ctx.quadraticCurveTo(0, 0, 0, bit.size);
+          ctx.quadraticCurveTo(0, 0, -bit.size, 0);
+          ctx.quadraticCurveTo(0, 0, 0, -bit.size);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    };
+
+    const drawFrame = (frame: number, W: number, H: number, mobile: boolean) => {
+      const canvas = canvasRef.current;
+      let ctx: CanvasRenderingContext2D | null = null;
+      if (canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const cw = Math.round(W * dpr);
+        const ch = Math.round(H * dpr);
+        if (canvas.width !== cw || canvas.height !== ch) {
+          canvas.width = cw;
+          canvas.height = ch;
+        }
+        ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          ctx.clearRect(0, 0, W, H);
+        }
+      }
+
+      if (mobile) {
+        /* ==============================================================
+           UNIFIED MOBILE WORLD CAMERA (camY: 0.0 -> 2.0 screen heights)
+           EVERYTHING (bands, curved dome, text, liquid pour & cutouts)
+           shares ONE exact coordinate system — ZERO sync drift, ZERO collisions!
+           ============================================================== */
+        const camY = clamp(frame / 192, 0, 1) * 2.0;
+        const worldToScreenY = (wy: number) => (wy - camY) * H;
+
+        // Band 2 (Silk Beige) spans wy = 1.00 .. 2.00; Band 3 (Plum Rose) spans wy = 2.00 .. 3.00
+        const edge1Y = worldToScreenY(1.0);
+        const edge2Y = worldToScreenY(2.0);
+
+        if (band2BgRef.current) {
+          const top2 = clamp(edge1Y, 0, H);
+          const bot2 = clamp(edge2Y, 0, H);
+          band2BgRef.current.style.transform = `translate3d(0, ${top2.toFixed(1)}px, 0)`;
+          band2BgRef.current.style.height = `${Math.max(0, bot2 - top2 + 1).toFixed(1)}px`;
+        }
+        if (band3BgRef.current) {
+          const top3 = clamp(edge2Y, 0, H);
+          band3BgRef.current.style.transform = `translate3d(0, ${top3.toFixed(1)}px, 0)`;
+          band3BgRef.current.style.height = `${Math.max(0, H - top3 + 1).toFixed(1)}px`;
+        }
+
+        // Scroll the 3-screen mobile editorial world cleanly with camY!
+        if (mobileWorldRef.current) {
+          mobileWorldRef.current.style.transform = `translate3d(0, ${(-camY * H).toFixed(1)}px, 0)`;
+        }
+
+        // Continuous center liquid stream from wy = 0.72 (bottle mouth) -> wy = 2.74 (inside gift box!)
+        const streamCenterX = W * 0.50;
+        const mobileStreamX = (wy: number) => {
+          const amp = W * 0.14;
+          const neckCurve =
+            wy < 0.96
+              ? Math.pow(Math.max(0, (0.96 - wy) / 0.24), 1.7) * 16
+              : 0;
+          const spiralEnv =
+            wy > 1.28 && wy < 2.28
+              ? Math.sin(((wy - 1.28) / 1.0) * Math.PI)
+              : 0;
+          const spiralWave = Math.sin((wy - 1.32) * 6.2) * amp * spiralEnv;
+          const ripple = Math.sin(wy * 14 - frame * 0.12) * 2.4;
+          return streamCenterX + neckCurve + spiralWave + ripple;
+        };
+
+        if (ctx) {
+          drawLiquidAndBits(
+            ctx,
+            W,
+            H,
+            true,
+            frame,
+            0.73,
+            2.74,
+            mobileStreamX,
+            worldToScreenY,
+            2.72,
+            clamp((camY - 1.55) / 0.45, 0, 1)
+          );
+          ctx.restore();
+        }
+
+        // Place all 6 mobile cutouts in exact unified world coordinates!
+        const placeMob = (
+          el: HTMLDivElement | null,
+          wy: number,
+          wx: number,
+          rotBase: number,
+          rotScroll: number
+        ) => {
+          if (!el) return;
+          const sy = worldToScreenY(wy);
+          const vis = sy > -H * 0.45 && sy < H * 1.45;
+          el.style.visibility = vis ? 'visible' : 'hidden';
+          if (vis) {
+            const rot = rotBase + (frame - 60) * rotScroll;
+            el.style.transform = `translate3d(${wx.toFixed(1)}px, ${sy.toFixed(
+              1
+            )}px, 0) translate(-50%, -50%) rotate(${rot.toFixed(2)}deg)`;
+          }
+        };
+
+        const bottleW = bottleWrapRef.current?.offsetWidth || 152;
+        const pourOriginX = mobileStreamX(0.73);
+        placeMob(bottleWrapRef.current, 0.71, pourOriginX + bottleW * 0.37, -64, -0.06);
+
+        // Scene 2 balanced 2×2 diagonal constellation below "IT PICKS BEAUTY UP."!
+        placeMob(brushWrapRef.current, 1.54, W * 0.21, -14, 0.14);
+        placeMob(compactWrapRef.current, 1.62, W * 0.79, 10, -0.12);
+        placeMob(pencilsWrapRef.current, 1.83, W * 0.22, 14, -0.14);
+        placeMob(shampooWrapRef.current, 1.85, W * 0.79, -10, 0.10);
+
+        // Scene 3 centered open OOPS Gift Box catching the pour!
+        placeMob(giftBoxWrapRef.current, 2.79, W * 0.50, 0, 0);
+
+        // Smart Mobile Nav/Cart Contrast:
+        // Light Silk Beige is behind y = 32px during:
+        //  (a) Top curved dome of Scene 1 (camY < 0.29)
+        //  (b) Scene 2 Silk Beige band (edge1Y < 36 && edge2Y > 36)
+        const isLightBehindTop =
+          camY < 0.29 || (edge1Y < 36 && edge2Y > 36);
+        if (isLightBehindTop !== navOnBeigeRef.current) {
+          navOnBeigeRef.current = isLightBehindTop;
+          setNavOnBeige(isLightBehindTop);
+          onNavToneChange?.(isLightBehindTop);
+        }
+        return;
+      }
+
+      /* ==============================================================
+         DESKTOP CINEMATIC SCROLL-SCRUBBED STAGE (PRESERVED!)
+         ============================================================== */
+      const s = lerpArr(S, frame);
+      const edge1Y = lerpArr(E1, frame) * H;
+      const edge2Y = lerpArr(E2, frame) * H;
+
       if (band2BgRef.current) {
         const top2 = clamp(edge1Y, 0, H);
         const bot2 = clamp(edge2Y, 0, H);
@@ -162,206 +470,36 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
         band3BgRef.current.style.height = `${Math.max(0, H - top3 + 1).toFixed(1)}px`;
       }
 
-      // 2. CONTINUOUS SCULPTED PERFUME POUR & PETALS CANVAS (z-22)
-      const canvas = canvasRef.current;
-      // On mobile: the visual pour theater lives cleanly in the LOWER 54% of the screen (46svh..100svh)
-      // so the bottle, stream, beauty items, and gift box NEVER collide with headlines above!
-      const frameH = mobile ? H * 0.50 : H;
-      const frameTop = mobile ? H * 0.47 : 0;
-      const streamCenterX = mobile ? W * 0.50 : W * 0.70;
-      const worldToScreenY = (wy: number) => frameTop + (wy - s) * frameH;
-
-      const streamX = (wy: number) => {
-        const amp = mobile ? W * 0.14 : Math.min(W * 0.11, 162);
+      const streamCenterX = W * 0.70;
+      const worldToScreenY = (wy: number) => (wy - s) * H;
+      const desktopStreamX = (wy: number) => {
+        const amp = Math.min(W * 0.11, 162);
         const neckCurve =
-          wy < 0.72
-            ? Math.pow(Math.max(0, (0.72 - wy) / 0.44), 1.8) * (mobile ? 18 : 56)
-            : 0;
+          wy < 0.72 ? Math.pow(Math.max(0, (0.72 - wy) / 0.44), 1.8) * 56 : 0;
         const spiralEnv =
-          wy > 1.0 && wy < 2.74
-            ? Math.sin(((wy - 1.0) / 1.74) * Math.PI)
-            : 0;
+          wy > 1.0 && wy < 2.74 ? Math.sin(((wy - 1.0) / 1.74) * Math.PI) : 0;
         const spiralWave = Math.sin((wy - 1.04) * 4.5) * amp * spiralEnv;
-        const ripple = Math.sin(wy * 11 - frame * 0.12) * (mobile ? 2.5 : 3.8);
+        const ripple = Math.sin(wy * 11 - frame * 0.12) * 3.8;
         return streamCenterX + neckCurve + spiralWave + ripple;
       };
 
-      const streamWidth = (wy: number) => {
-        const base = mobile ? 14 : Math.min(W * 0.025, 34);
-        const startPinch = wy < 0.5 ? 0.78 + ((wy - 0.28) / 0.22) * 0.36 : 1;
-        const spiralRibbon =
-          wy > 1.15 && wy < 2.55
-            ? 1 + 0.38 * Math.sin(((wy - 1.15) / 1.4) * Math.PI)
-            : 1;
-        const pulse = 1 + 0.09 * Math.sin(wy * 13 - frame * 0.16);
-        return Math.max(7, base * startPinch * spiralRibbon * pulse);
-      };
-
-      if (canvas) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const cw = Math.round(W * dpr);
-        const ch = Math.round(H * dpr);
-        if (canvas.width !== cw || canvas.height !== ch) {
-          canvas.width = cw;
-          canvas.height = ch;
-        }
-        const ctx = canvas.getContext('2d');
-        if (ctx) {
-          ctx.save();
-          ctx.scale(dpr, dpr);
-          ctx.clearRect(0, 0, W, H);
-
-          // On mobile, clip the liquid pour softly below the upper text zone so text stays 100% spotless!
-          if (mobile) {
-            ctx.beginPath();
-            ctx.rect(0, H * 0.43, W, H * 0.57);
-            ctx.clip();
-          }
-
-          const wyStart = 0.28;
-          const wyEnd = 3.16;
-          const steps = 170;
-          const centerPts: [number, number][] = [];
-          const halfWidths: number[] = [];
-
-          for (let i = 0; i <= steps; i++) {
-            const wy = wyStart + ((wyEnd - wyStart) * i) / steps;
-            centerPts.push([streamX(wy), worldToScreenY(wy)]);
-            halfWidths.push(streamWidth(wy) * 0.5);
-          }
-
-          const traceRibbon = (scaleW: number, shiftX: number) => {
-            ctx.beginPath();
-            for (let i = 0; i <= steps; i++) {
-              const [cx, cy] = centerPts[i];
-              const px = cx - halfWidths[i] * scaleW + shiftX;
-              if (i === 0) ctx.moveTo(px, cy);
-              else ctx.lineTo(px, cy);
-            }
-            for (let i = steps; i >= 0; i--) {
-              const [cx, cy] = centerPts[i];
-              const px = cx + halfWidths[i] * scaleW + shiftX;
-              ctx.lineTo(px, cy);
-            }
-            ctx.closePath();
-          };
-
-          traceRibbon(1.6, 0);
-          ctx.fillStyle = 'rgba(243, 199, 125, 0.24)';
-          ctx.fill();
-
-          const grad = ctx.createLinearGradient(0, worldToScreenY(0.28), 0, worldToScreenY(3.16));
-          grad.addColorStop(0, '#F3B866');
-          grad.addColorStop(0.28, '#E48942');
-          grad.addColorStop(0.52, '#E86295');
-          grad.addColorStop(0.76, '#E89E4A');
-          grad.addColorStop(1, '#F5CB84');
-          traceRibbon(1.0, 0);
-          ctx.fillStyle = grad;
-          ctx.fill();
-
-          traceRibbon(0.56, -1.2);
-          ctx.fillStyle = 'rgba(251, 232, 194, 0.72)';
-          ctx.fill();
-
-          ctx.beginPath();
-          for (let i = 0; i <= steps; i++) {
-            const [cx, cy] = centerPts[i];
-            const px = cx - halfWidths[i] * 0.36;
-            if (i === 0) ctx.moveTo(px, cy);
-            else ctx.lineTo(px, cy);
-          }
-          ctx.strokeStyle = 'rgba(255, 249, 236, 0.9)';
-          ctx.lineWidth = mobile ? 2.4 : 4.4;
-          ctx.lineCap = 'round';
-          ctx.stroke();
-
-          // Landing Splash Crown inside the open OOPS gift box
-          const splashY = worldToScreenY(3.14);
-          const splashX = streamX(3.14);
-          const splashProgress = clamp((frame - 135) / 52, 0, 1);
-          if (splashY > -100 && splashY < H + 120) {
-            ctx.save();
-            ctx.translate(splashX, splashY);
-            const sc = (mobile ? 0.56 : 0.72) + splashProgress * (mobile ? 0.32 : 0.48);
-            ctx.scale(sc, sc);
-
-            const glow = ctx.createRadialGradient(0, 0, 8, 0, 0, 86);
-            glow.addColorStop(0, 'rgba(245, 230, 211, 0.95)');
-            glow.addColorStop(0.5, 'rgba(242, 146, 186, 0.5)');
-            glow.addColorStop(1, 'rgba(242, 146, 186, 0)');
-            ctx.fillStyle = glow;
-            ctx.beginPath();
-            ctx.ellipse(0, 0, 88, 30, 0, 0, Math.PI * 2);
-            ctx.fill();
-
-            for (let k = 0; k < 10; k++) {
-              const ang = -Math.PI * 0.12 - (k / 9) * Math.PI * 0.76;
-              const dist = 36 + (k % 3) * 22 + splashProgress * 20;
-              const dx = Math.cos(ang) * dist * 1.18;
-              const dy = Math.sin(ang) * dist * 0.88;
-              const r = 4.6 + (k % 3) * 2.5;
-
-              ctx.beginPath();
-              ctx.arc(dx, dy, r, 0, Math.PI * 2);
-              ctx.fillStyle = k % 2 === 0 ? '#F5E6D3' : '#F48EB8';
-              ctx.fill();
-
-              ctx.beginPath();
-              ctx.arc(dx - r * 0.28, dy - r * 0.28, r * 0.34, 0, Math.PI * 2);
-              ctx.fillStyle = '#FFF9F0';
-              ctx.fill();
-            }
-            ctx.restore();
-          }
-
-          // Floating rose petals, scent droplets & sparkles
-          for (const bit of FLOATING_BITS) {
-            const sy = worldToScreenY(bit.wy);
-            if (sy < -60 || sy > H + 60) continue;
-            const driftX = Math.sin(frame * 0.045 + bit.phase) * (mobile ? 10 : 16);
-            const driftY = Math.cos(frame * 0.035 + bit.phase) * (mobile ? 7 : 10);
-            const sx = streamX(bit.wy) + bit.wxOffset * (mobile ? W * 1.15 : W) + driftX;
-            const sz = mobile ? bit.size * 0.72 : bit.size;
-
-            ctx.save();
-            ctx.translate(sx, sy + driftY);
-            ctx.rotate(bit.rot + frame * 0.012 * (bit.phase > 1.5 ? 1 : -1));
-
-            if (bit.kind === 'petal') {
-              ctx.fillStyle = bit.color;
-              ctx.beginPath();
-              ctx.moveTo(0, -sz);
-              ctx.bezierCurveTo(sz * 0.9, -sz * 0.4, sz * 0.8, sz * 0.7, 0, sz);
-              ctx.bezierCurveTo(-sz * 0.8, sz * 0.7, -sz * 0.9, -sz * 0.4, 0, -sz);
-              ctx.fill();
-            } else if (bit.kind === 'droplet') {
-              ctx.fillStyle = bit.color;
-              ctx.beginPath();
-              ctx.arc(0, 0, sz * 0.65, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.fillStyle = 'rgba(255, 250, 240, 0.88)';
-              ctx.beginPath();
-              ctx.arc(-sz * 0.2, -sz * 0.2, sz * 0.22, 0, Math.PI * 2);
-              ctx.fill();
-            } else {
-              ctx.fillStyle = bit.color;
-              ctx.beginPath();
-              ctx.moveTo(0, -sz);
-              ctx.quadraticCurveTo(0, 0, sz, 0);
-              ctx.quadraticCurveTo(0, 0, 0, sz);
-              ctx.quadraticCurveTo(0, 0, -sz, 0);
-              ctx.quadraticCurveTo(0, 0, 0, -sz);
-              ctx.fill();
-            }
-            ctx.restore();
-          }
-
-          ctx.restore();
-        }
+      if (ctx) {
+        drawLiquidAndBits(
+          ctx,
+          W,
+          H,
+          false,
+          frame,
+          0.28,
+          3.16,
+          desktopStreamX,
+          worldToScreenY,
+          3.14,
+          clamp((frame - 135) / 52, 0, 1)
+        );
+        ctx.restore();
       }
 
-      // 3. SYNCHRONIZE HEADLINES & BAND CLIPPING
       const clip1 = `inset(0px 0px ${Math.max(0, H - edge1Y).toFixed(1)}px 0px)`;
       const clip2 = `inset(${Math.max(0, edge1Y).toFixed(1)}px 0px ${Math.max(0, H - edge2Y).toFixed(1)}px 0px)`;
       const clip3 = `inset(${Math.max(0, edge2Y).toFixed(1)}px 0px 0px 0px)`;
@@ -380,62 +518,39 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
         const sEl = subRefs[idx];
         if (!hEl || !sEl) return;
 
-        if (idx > 0) {
-          hEl.style.clipPath = subClips[idx];
-        }
+        if (idx > 0) hEl.style.clipPath = subClips[idx];
         sEl.style.clipPath = subClips[idx];
 
-        if (mobile) {
-          // On mobile: each beat rests cleanly in the upper text theater and gets crisply wiped by the rising color band!
-          hEl.style.transform = 'translate3d(0, 0, 0)';
-          sEl.style.transform = 'translate3d(0, 0, 0)';
-          const isBandVisible =
-            idx === 0
-              ? edge1Y > 2
-              : idx === 1
-              ? edge1Y < H - 2 && edge2Y > 2
-              : edge2Y < H - 2;
-          hEl.style.opacity = '1';
-          sEl.style.opacity = '1';
-          hEl.style.visibility = isBandVisible ? 'visible' : 'hidden';
-          sEl.style.visibility = isBandVisible ? 'visible' : 'hidden';
-          if (idx === 2) {
-            sEl.style.pointerEvents = edge2Y < H * 0.5 ? 'auto' : 'none';
-          }
-        } else {
-          const y = (center - s) * H;
-          const op =
-            idx === 0
-              ? clamp((y / H + 0.25) / 0.22, 0, 1)
-              : clamp((y / H - 0.14) / 0.16, 0, 1);
-          const ty = y - H * 0.5;
-          hEl.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
-          sEl.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
-          hEl.style.opacity = op.toFixed(3);
-          sEl.style.opacity = clamp((y / H - 0.14) / 0.16, 0, 1).toFixed(3);
-          const vis = op <= 0.01 ? 'hidden' : 'visible';
-          hEl.style.visibility = vis;
-          sEl.style.visibility = vis;
-        }
+        const y = (center - s) * H;
+        const op =
+          idx === 0
+            ? clamp((y / H + 0.25) / 0.22, 0, 1)
+            : clamp((y / H - 0.14) / 0.16, 0, 1);
+        const ty = y - H * 0.5;
+        hEl.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
+        sEl.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
+        hEl.style.opacity = op.toFixed(3);
+        sEl.style.opacity = clamp((y / H - 0.14) / 0.16, 0, 1).toFixed(3);
+        const vis = op <= 0.01 ? 'hidden' : 'visible';
+        hEl.style.visibility = vis;
+        sEl.style.visibility = vis;
       });
 
-      // 4. POSITION FRAMELESS FLOATING CUTOUTS
-      const mx = mobile ? 0 : pointerRef.current.sx;
-      const my = mobile ? 0 : pointerRef.current.sy;
+      const mx = pointerRef.current.sx;
+      const my = pointerRef.current.sy;
 
-      const placeCutout = (
+      const placeDesk = (
         el: HTMLDivElement | null,
         wy: number,
         wx: number,
         rotBase: number,
         rotScroll: number,
         scaleVal = 1,
-        depth = 1,
-        minScreenY = -H * 0.65
+        depth = 1
       ) => {
         if (!el) return;
         const sy = worldToScreenY(wy);
-        const visible = sy > minScreenY && sy < H * 1.4;
+        const visible = sy > -H * 0.65 && sy < H * 1.65;
         el.style.visibility = visible ? 'visible' : 'hidden';
         if (visible) {
           const rot = rotBase + (frame - 60) * rotScroll + mx * 2.4 * depth;
@@ -447,94 +562,28 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
         }
       };
 
-      const bottleW = bottleWrapRef.current?.offsetWidth || (mobile ? 175 : 340);
-      const pourStartX = streamX(0.30);
-      const mobileMinY = mobile ? H * 0.40 : -H * 0.65;
+      const bottleW = bottleWrapRef.current?.offsetWidth || 340;
+      const pourStartX = desktopStreamX(0.30);
+      placeDesk(bottleWrapRef.current, 0.26, pourStartX + bottleW * 0.38, -64, -0.08, 1, 0.55);
+      placeDesk(brushWrapRef.current, 1.52, W * 0.52, -12, 0.16, 1.04, 1.15);
+      placeDesk(compactWrapRef.current, 1.88, W * 0.81, 10, -0.14, 1.06, 0.95);
+      placeDesk(pencilsWrapRef.current, 2.22, W * 0.54, 14, -0.16, 1.02, 1.25);
+      placeDesk(shampooWrapRef.current, 2.36, W * 0.84, -10, 0.11, 0.94, 0.85);
+      placeDesk(giftBoxWrapRef.current, 3.26, W * 0.70, 0, 0, 1.04, 0.5);
 
-      placeCutout(
-        bottleWrapRef.current,
-        0.26,
-        pourStartX + bottleW * 0.38,
-        -64,
-        -0.08,
-        1,
-        0.55,
-        mobile ? H * 0.34 : -H * 0.65
-      );
-
-      placeCutout(
-        brushWrapRef.current,
-        1.52,
-        mobile ? W * 0.24 : W * 0.52,
-        -12,
-        0.16,
-        mobile ? 1 : 1.04,
-        1.15,
-        mobileMinY
-      );
-      placeCutout(
-        compactWrapRef.current,
-        1.88,
-        mobile ? W * 0.78 : W * 0.81,
-        10,
-        -0.14,
-        mobile ? 1 : 1.06,
-        0.95,
-        mobileMinY
-      );
-      placeCutout(
-        pencilsWrapRef.current,
-        2.22,
-        mobile ? W * 0.24 : W * 0.54,
-        14,
-        -0.16,
-        mobile ? 1 : 1.02,
-        1.25,
-        mobileMinY
-      );
-      placeCutout(
-        shampooWrapRef.current,
-        2.36,
-        mobile ? W * 0.78 : W * 0.84,
-        -10,
-        0.11,
-        mobile ? 1 : 0.94,
-        0.85,
-        mobileMinY
-      );
-
-      placeCutout(
-        giftBoxWrapRef.current,
-        3.26,
-        mobile ? W * 0.50 : W * 0.70,
-        0,
-        0,
-        mobile ? 1 : 1.04,
-        0.5,
-        mobileMinY
-      );
-
-      // Show circular mini-logo in top-left desktop nav only after Beat 1 scrolls up
       if (navMiniLogoRef.current) {
-        const miniOp = mobile ? 0 : clamp((frame - 36) / 22, 0, 1);
+        const miniOp = clamp((frame - 36) / 22, 0, 1);
         navMiniLogoRef.current.style.opacity = miniOp.toFixed(3);
         navMiniLogoRef.current.style.pointerEvents = miniOp > 0.2 ? 'auto' : 'none';
       }
 
-      // Pointer tags in Band 2 (desktop only)
       if (tagsRef.current) {
-        if (mobile) {
-          tagsRef.current.style.opacity = '0';
-          tagsRef.current.classList.remove('tags-active');
-        } else {
-          const tagShift = (S[96] - s) * H;
-          tagsRef.current.style.transform = `translate3d(0, ${tagShift.toFixed(1)}px, 0)`;
-          tagsRef.current.style.opacity = '1';
-          tagsRef.current.classList.toggle('tags-active', frame >= 76 && frame <= 136);
-        }
+        const tagShift = (S[96] - s) * H;
+        tagsRef.current.style.transform = `translate3d(0, ${tagShift.toFixed(1)}px, 0)`;
+        tagsRef.current.style.opacity = '1';
+        tagsRef.current.classList.toggle('tags-active', frame >= 76 && frame <= 136);
       }
 
-      // Auto-flip Nav color when Warm Silk Beige band is behind y = 46px
       const isBeigeUnderNav = edge1Y < 46 && edge2Y > 46;
       if (isBeigeUnderNav !== navOnBeigeRef.current) {
         navOnBeigeRef.current = isBeigeUnderNav;
@@ -590,20 +639,20 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
               <a href="#contact" className="nav-link">{t.nav.contact}</a>
             </nav>
           </div>
-          <div className="my-auto py-12 grid grid-cols-1 md:grid-cols-2 items-center gap-8">
+          <div className="my-auto py-12 grid grid-cols-1 md:grid-cols-2 items-center gap-8 text-center md:text-left">
             <div>
-              <img src="/images/oops-logo-sticker.png" alt="OOPS" className="w-36 mb-4" />
+              <img src="/images/oops-logo-sticker.png" alt="OOPS" className="w-40 mx-auto md:mx-0 mb-5" />
               <h1 className="font-anton text-[clamp(48px,11vw,140px)]">{t.film.b1Line1}<br />{t.film.b1Line2}</h1>
-              <p className="font-serif-italic text-xl mt-4 max-w-[16em]">{heroSubcopy || t.film.b1Sub}</p>
+              <p className="font-serif-italic text-xl mt-4 max-w-[16em] mx-auto md:mx-0">{heroSubcopy || t.film.b1Sub}</p>
             </div>
             <FloatingArt kind="perfume" className="w-56 sm:w-72 mx-auto" />
           </div>
         </div>
         <div className="bg-[#F5E6D3] text-[#C8296B] min-h-screen flex items-center p-[var(--pad)]">
-          <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8 w-full">
+          <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8 w-full text-center md:text-left">
             <div>
-              <h2 className="font-anton text-[clamp(44px,10vw,130px)]">{t.film.b2Line1}<br />{t.film.b2Line2}<br />{t.film.b2Line3}</h2>
-              <p className="font-serif-italic text-xl mt-5 max-w-[15em]">{t.film.b2Sub}</p>
+              <h2 className="font-anton text-[clamp(44px,10vw,130px)]">{t.film.b2Line1}<br />{t.film.b2Line2} {t.film.b2Line3}</h2>
+              <p className="font-serif-italic text-xl mt-5 max-w-[15em] mx-auto md:mx-0">{t.film.b2Sub}</p>
             </div>
             <div className="flex items-center justify-center gap-4">
               <FloatingArt kind="brush" className="w-32 sm:w-40" />
@@ -612,10 +661,10 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
           </div>
         </div>
         <div className="bg-[#A91E5A] text-[#F5E6D3] min-h-screen flex items-center p-[var(--pad)]">
-          <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8 w-full">
+          <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8 w-full text-center md:text-left">
             <div>
               <h2 className="font-anton text-[clamp(44px,10vw,130px)]">{t.film.b3Line1}<br />{t.film.b3Line2}</h2>
-              <p className="font-serif-italic text-xl mt-5 max-w-[16em]">{t.film.b3Sub}</p>
+              <p className="font-serif-italic text-xl mt-5 max-w-[16em] mx-auto md:mx-0">{t.film.b3Sub}</p>
               <a href="#products" className="oops-btn mt-7">{t.film.b3Cta}</a>
             </div>
             <FloatingArt kind="giftbox" className="w-60 sm:w-72 mx-auto" />
@@ -639,7 +688,7 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
       id="top"
       ref={trackRef}
       className="relative"
-      style={{ height: isMobile ? '360vh' : '520vh' }}
+      style={{ height: isMobile ? '320vh' : '520vh' }}
     >
       <div
         ref={stageRef}
@@ -659,173 +708,199 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
           style={{ zIndex: 11, height: 0 }}
         />
 
-        {/* LAYER 2 (z-15): BEAT 1 CURVED SILK BEIGE LOGO + BLENDED HEADLINE */}
-        <div
-          ref={band1ClipRef}
-          className="absolute inset-0 pointer-events-none"
-          style={{ zIndex: 15 }}
-        >
-          {isMobile ? (
-            /* DEDICATED CLEAN MOBILE BEAT 1 LAYOUT — ZERO OVERLAP, CRISP SWEEPING CURVE! */
-            <div
-              ref={beat1HeadRef}
-              className="absolute inset-0 pointer-events-none"
-            >
-              {/* A. Outside the curve: Warm Silk Beige FOLLOW THE SCENT. */}
+        {/* ============================================================
+            MOBILE: UNIFIED 3-SCREEN VERTICAL EDITORIAL WORLD
+            Sweeping Top Silk Beige Dome + Centered OOPS Logo + Perfectly Aligned Beats!
+           ============================================================ */}
+        {isMobile ? (
+          <div
+            ref={mobileWorldRef}
+            className="absolute inset-x-0 top-0 will-change-transform pointer-events-none"
+            style={{ zIndex: 15, height: '300svh' }}
+          >
+            {/* MOBILE SCENE 1 (0 -> 100svh) */}
+            <div className="relative w-full h-[100svh]">
+              {/* Lush Symmetrical Sweeping Silk Beige Curved Dome at Top */}
               <div
-                className="absolute right-4"
-                style={{ left: '41vw', top: '12.5svh' }}
+                className="absolute inset-x-0 top-0 h-[37svh] flex items-center justify-center pt-10 pb-4"
+                style={{
+                  clipPath: 'ellipse(84vw 37svh at 50% 0%)',
+                  background:
+                    'radial-gradient(ellipse 90% 95% at 50% 35%, #FBF3E8 0%, #F5E6D3 74%, #EBD3B9 100%)',
+                }}
+              >
+                <img
+                  src="/images/oops-logo-sticker.png"
+                  alt="OOPS — Every gift has a story"
+                  className="h-[20svh] max-h-[175px] w-auto object-contain drop-shadow-[0_14px_24px_rgba(200,41,107,0.22)]"
+                />
+              </div>
+
+              {/* Clean Centered Editorial Headline + Subtitle right beneath the dome */}
+              <div
+                className="absolute inset-x-0 px-6 text-center"
+                style={{ top: '39.5svh' }}
               >
                 <h1
                   className="font-anton leading-[0.94] text-[#F5E6D3]"
-                  style={{ fontSize: 'clamp(38px, 11.8vw, 56px)' }}
+                  style={{ fontSize: 'clamp(40px, 12.2vw, 56px)' }}
                 >
                   <span className="block">{t.film.b1Line1}</span>
                   <span className="block">{t.film.b1Line2}</span>
                 </h1>
+                <p className="font-serif-italic text-[15px] sm:text-[17px] leading-[1.32] text-[#F5E6D3]/95 mt-2.5 max-w-[270px] mx-auto">
+                  {heroSubcopy || t.film.b1Sub}
+                </p>
               </div>
+            </div>
 
-              {/* B. Soft curved Silk Beige top-left sweep holding the clear OOPS logo + Rose twin */}
+            {/* MOBILE SCENE 2 (100svh -> 200svh) */}
+            <div className="relative w-full h-[100svh]">
               <div
-                className="absolute inset-0"
-                style={{
-                  clipPath: 'ellipse(58vw 16.5svh at 0px 23.5svh)',
-                  background:
-                    'radial-gradient(ellipse 98% 96% at 0% 50%, #FBF3E8 0%, #F5E6D3 75%, #ECD4BA 100%)',
-                }}
+                className="absolute inset-x-0 px-6 text-center"
+                style={{ top: '10.5svh' }}
               >
-                <div
-                  className="absolute flex items-center"
-                  style={{
-                    left: '14px',
-                    top: '13.5svh',
-                    width: 'clamp(104px, 31vw, 138px)',
-                  }}
+                <h2
+                  className="font-anton leading-[0.94] text-[#C8296B]"
+                  style={{ fontSize: 'clamp(40px, 12vw, 56px)' }}
                 >
-                  <img
-                    src="/images/oops-logo-sticker.png"
-                    alt="OOPS — Every gift has a story"
-                    className="w-full h-auto object-contain drop-shadow-[0_12px_20px_rgba(200,41,107,0.2)]"
-                  />
-                </div>
-
-                <div
-                  className="absolute right-4"
-                  style={{ left: '41vw', top: '12.5svh' }}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="font-anton leading-[0.94] text-[#C8296B] block"
-                    style={{ fontSize: 'clamp(38px, 11.8vw, 56px)' }}
-                  >
-                    <span className="block">{t.film.b1Line1}</span>
-                    <span className="block">{t.film.b1Line2}</span>
+                  <span className="block">{t.film.b2Line1}</span>
+                  <span className="block">
+                    {t.film.b2Line2} {t.film.b2Line3}
                   </span>
+                </h2>
+                <p className="font-serif-italic text-[15px] sm:text-[17px] leading-[1.34] text-[#7D1442] mt-2.5 max-w-[280px] mx-auto">
+                  {t.film.b2Sub}
+                </p>
+              </div>
+            </div>
+
+            {/* MOBILE SCENE 3 (200svh -> 300svh) */}
+            <div className="relative w-full h-[100svh]">
+              <div
+                className="absolute inset-x-0 px-6 text-center pointer-events-auto"
+                style={{ top: '10.5svh' }}
+              >
+                <h2
+                  className="font-anton leading-[0.94] text-[#F5E6D3]"
+                  style={{ fontSize: 'clamp(42px, 12.5vw, 58px)' }}
+                >
+                  <span className="block">{t.film.b3Line1}</span>
+                  <span className="block">{t.film.b3Line2}</span>
+                </h2>
+                <p className="font-serif-italic text-[15px] sm:text-[17px] leading-[1.34] text-[#F5E6D3]/95 mt-2.5 max-w-[270px] mx-auto">
+                  {t.film.b3Sub}
+                </p>
+                <div className="mt-4">
+                  <a
+                    href="#products"
+                    className="oops-btn !min-h-[44px] !px-7 !text-[15px]"
+                  >
+                    {t.film.b3Cta}
+                  </a>
                 </div>
               </div>
             </div>
-          ) : (
-            /* DESKTOP FULL-BODIED TALL HALF-CIRCLE */
+          </div>
+        ) : (
+          /* ============================================================
+             DESKTOP: FULL-BODIED LEFT HALF-CIRCLE + DEPTH-LAYERED HEADLINES
+             ============================================================ */
+          <>
             <div
-              ref={beat1HeadRef}
-              className="absolute inset-x-0 pointer-events-none will-change-transform"
-              style={{ top: '-18svh', height: '136svh' }}
+              ref={band1ClipRef}
+              className="absolute inset-0 pointer-events-none"
+              style={{ zIndex: 15 }}
             >
               <div
-                className="absolute inset-0 flex items-center"
-                style={{ paddingLeft: '31vw' }}
+                ref={beat1HeadRef}
+                className="absolute inset-x-0 pointer-events-none will-change-transform"
+                style={{ top: '-18svh', height: '136svh' }}
               >
-                <h1
-                  className={`${giantTitleClass} text-[#F5E6D3]`}
-                  style={{ fontSize: 'min(14.2vw, 26.5vh)' }}
-                >
-                  <span className="block">{t.film.b1Line1}</span>
-                  <span className="block">{t.film.b1Line2}</span>
-                </h1>
-              </div>
-
-              <div
-                className="absolute inset-0"
-                style={{
-                  clipPath: 'ellipse(44vw 64svh at 0px 68svh)',
-                  background:
-                    'radial-gradient(ellipse 98% 96% at 0% 50%, #FBF3E8 0%, #F5E6D3 74%, #ECD4BA 100%)',
-                }}
-              >
-                <div
-                  className="absolute flex items-center justify-center"
-                  style={{
-                    left: 'clamp(14px, 2.8vw, 44px)',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    width: 'clamp(200px, 25.5vw, 370px)',
-                  }}
-                >
-                  <img
-                    src="/images/oops-logo-sticker.png"
-                    alt="OOPS — Every gift has a story"
-                    className="w-full h-auto object-contain drop-shadow-[0_18px_32px_rgba(200,41,107,0.2)]"
-                  />
-                </div>
-
                 <div
                   className="absolute inset-0 flex items-center"
                   style={{ paddingLeft: '31vw' }}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={`${giantTitleClass} text-[#C8296B] block`}
+                  <h1
+                    className={`${giantTitleClass} text-[#F5E6D3]`}
                     style={{ fontSize: 'min(14.2vw, 26.5vh)' }}
                   >
                     <span className="block">{t.film.b1Line1}</span>
                     <span className="block">{t.film.b1Line2}</span>
-                  </span>
+                  </h1>
+                </div>
+
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    clipPath: 'ellipse(44vw 64svh at 0px 68svh)',
+                    background:
+                      'radial-gradient(ellipse 98% 96% at 0% 50%, #FBF3E8 0%, #F5E6D3 74%, #ECD4BA 100%)',
+                  }}
+                >
+                  <div
+                    className="absolute flex items-center justify-center"
+                    style={{
+                      left: 'clamp(14px, 2.8vw, 44px)',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      width: 'clamp(200px, 25.5vw, 370px)',
+                    }}
+                  >
+                    <img
+                      src="/images/oops-logo-sticker.png"
+                      alt="OOPS — Every gift has a story"
+                      className="w-full h-auto object-contain drop-shadow-[0_18px_32px_rgba(200,41,107,0.2)]"
+                    />
+                  </div>
+
+                  <div
+                    className="absolute inset-0 flex items-center"
+                    style={{ paddingLeft: '31vw' }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`${giantTitleClass} text-[#C8296B] block`}
+                      style={{ fontSize: 'min(14.2vw, 26.5vh)' }}
+                    >
+                      <span className="block">{t.film.b1Line1}</span>
+                      <span className="block">{t.film.b1Line2}</span>
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
-          )}
-        </div>
 
-        {/* Beat 2 Giant Headline (Velvet Rose on Warm Silk Beige) */}
-        <div
-          ref={beat2HeadRef}
-          className={`absolute inset-0 flex pointer-events-none will-change-transform ${
-            isMobile ? 'items-start pt-[11svh]' : 'items-center'
-          }`}
-          style={{ zIndex: 15, paddingInline: 'var(--pad)' }}
-        >
-          <h2
-            className={`${giantTitleClass} text-[#C8296B] max-w-[96vw]`}
-            style={{
-              fontSize: isMobile ? 'clamp(44px, 13vw, 66px)' : 'min(13.8vw, 24vh)',
-            }}
-          >
-            <span className="block">{t.film.b2Line1}</span>
-            <span className="block">
-              {t.film.b2Line2} {isMobile ? t.film.b2Line3 : ''}
-            </span>
-            {!isMobile && <span className="block">{t.film.b2Line3}</span>}
-          </h2>
-        </div>
+            <div
+              ref={beat2HeadRef}
+              className="absolute inset-0 flex items-center pointer-events-none will-change-transform"
+              style={{ zIndex: 15, paddingInline: 'var(--pad)' }}
+            >
+              <h2
+                className={`${giantTitleClass} text-[#C8296B] max-w-[96vw]`}
+                style={{ fontSize: 'min(13.8vw, 24vh)' }}
+              >
+                <span className="block">{t.film.b2Line1}</span>
+                <span className="block">{t.film.b2Line2}</span>
+                <span className="block">{t.film.b2Line3}</span>
+              </h2>
+            </div>
 
-        {/* Beat 3 Giant Headline (Warm Silk Beige on Plum Rose) */}
-        <div
-          ref={beat3HeadRef}
-          className={`absolute inset-0 flex pointer-events-none will-change-transform ${
-            isMobile ? 'items-start pt-[11svh]' : 'items-center'
-          }`}
-          style={{ zIndex: 15, paddingInline: 'var(--pad)' }}
-        >
-          <h2
-            className={`${giantTitleClass} text-[#F5E6D3] max-w-[96vw]`}
-            style={{
-              fontSize: isMobile ? 'clamp(46px, 13.5vw, 68px)' : 'min(14.6vw, 26vh)',
-            }}
-          >
-            <span className="block">{t.film.b3Line1}</span>
-            <span className="block">{t.film.b3Line2}</span>
-          </h2>
-        </div>
+            <div
+              ref={beat3HeadRef}
+              className="absolute inset-0 flex items-center pointer-events-none will-change-transform"
+              style={{ zIndex: 15, paddingInline: 'var(--pad)' }}
+            >
+              <h2
+                className={`${giantTitleClass} text-[#F5E6D3] max-w-[96vw]`}
+                style={{ fontSize: 'min(14.6vw, 26vh)' }}
+              >
+                <span className="block">{t.film.b3Line1}</span>
+                <span className="block">{t.film.b3Line2}</span>
+              </h2>
+            </div>
+          </>
+        )}
 
         {/* LAYER 3 (z-22): CONTINUOUS SCULPTED LIQUID PERFUME POUR & PETALS CANVAS */}
         <canvas
@@ -840,7 +915,7 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
         <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 28 }}>
           <div
             ref={bottleWrapRef}
-            className="absolute top-0 left-0 w-[168px] sm:w-[290px] lg:w-[440px] will-change-transform"
+            className="absolute top-0 left-0 w-[148px] sm:w-[270px] lg:w-[440px] will-change-transform"
           >
             <FloatingArt kind="perfume" className="w-full h-auto" />
           </div>
@@ -868,125 +943,112 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
 
           <div
             ref={shampooWrapRef}
-            className="absolute top-0 left-0 w-[92px] sm:w-[155px] lg:w-[215px] will-change-transform"
+            className="absolute top-0 left-0 w-[94px] sm:w-[155px] lg:w-[215px] will-change-transform"
           >
             <FloatingArt kind="shampoo" className="w-full h-auto" />
           </div>
 
           <div
             ref={giftBoxWrapRef}
-            className="absolute top-0 left-0 w-[195px] sm:w-[290px] lg:w-[410px] will-change-transform"
+            className="absolute top-0 left-0 w-[205px] sm:w-[290px] lg:w-[410px] will-change-transform"
           >
             <FloatingArt kind="giftbox" className="w-full h-auto" />
           </div>
         </div>
 
-        {/* LAYER 5 (z-34): FOREGROUND ITALIC COPY, CTA & POINTER TAGS */}
-        <div
-          ref={beat1SubRef}
-          className="absolute inset-0 pointer-events-none will-change-transform"
-          style={{ zIndex: 34 }}
-        >
-          <div
-            className="absolute"
-            style={{
-              left: isMobile ? 'var(--pad)' : '43.5vw',
-              right: 'var(--pad)',
-              top: isMobile ? '40.5svh' : 'calc(50% + min(14.8vw, 27.5vh))',
-            }}
-          >
-            <p
-              className="font-serif-italic text-[#F5E6D3] leading-[1.28]"
-              style={{
-                fontSize: isMobile ? '17px' : 'clamp(17px, 1.55vw, 24px)',
-                maxWidth: isMobile ? '22em' : '17em',
-              }}
+        {/* LAYER 5 (z-34): DESKTOP FOREGROUND COPY, CTA & POINTER TAGS */}
+        {!isMobile && (
+          <>
+            <div
+              ref={beat1SubRef}
+              className="absolute inset-0 pointer-events-none will-change-transform"
+              style={{ zIndex: 34 }}
             >
-              {heroSubcopy || t.film.b1Sub}
-            </p>
-          </div>
-        </div>
-
-        <div
-          ref={beat2SubRef}
-          className="absolute inset-0 pointer-events-none will-change-transform"
-          style={{ zIndex: 34, paddingInline: 'var(--pad)' }}
-        >
-          <div
-            className="absolute left-[var(--pad)] right-[var(--pad)]"
-            style={{
-              top: isMobile ? '29.5svh' : 'calc(50% + min(20.2vw, 35.5vh))',
-            }}
-          >
-            <p
-              className="font-serif-italic text-[#7D1442] leading-[1.28]"
-              style={{
-                fontSize: isMobile ? '17px' : 'clamp(18px, 1.6vw, 25px)',
-                maxWidth: isMobile ? '20em' : '13.5em',
-              }}
-            >
-              {t.film.b2Sub}
-            </p>
-          </div>
-        </div>
-
-        <div
-          ref={beat3SubRef}
-          className="absolute inset-0 pointer-events-none will-change-transform"
-          style={{ zIndex: 34, paddingInline: 'var(--pad)' }}
-        >
-          <div
-            className="absolute left-[var(--pad)] right-[var(--pad)] pointer-events-auto"
-            style={{
-              top: isMobile ? '29.5svh' : 'calc(50% + min(14.5vw, 26vh))',
-            }}
-          >
-            <p
-              className="font-serif-italic text-[#F5E6D3] leading-[1.28]"
-              style={{
-                fontSize: isMobile ? '17px' : 'clamp(18px, 1.6vw, 25px)',
-                maxWidth: isMobile ? '20em' : '15.5em',
-              }}
-            >
-              {t.film.b3Sub}
-            </p>
-            <div className="mt-4 sm:mt-6">
-              <a
-                href="#products"
-                className="oops-btn !min-h-[44px] sm:!min-h-[52px] !px-6 sm:!px-8 !text-[15px] sm:!text-[17px]"
+              <div
+                className="absolute"
+                style={{
+                  left: '43.5vw',
+                  right: 'var(--pad)',
+                  top: 'calc(50% + min(14.8vw, 27.5vh))',
+                }}
               >
-                {t.film.b3Cta}
-              </a>
+                <p
+                  className="font-serif-italic text-[#F5E6D3] leading-[1.26]"
+                  style={{ fontSize: 'clamp(17px, 1.55vw, 24px)', maxWidth: '17em' }}
+                >
+                  {heroSubcopy || t.film.b1Sub}
+                </p>
+              </div>
             </div>
-          </div>
-        </div>
 
-        {/* Animated Pointer Tags in Band 2 (Desktop only) */}
-        <ul
-          ref={tagsRef}
-          aria-hidden="true"
-          className="hidden lg:block absolute inset-0 list-none m-0 p-0 pointer-events-none will-change-transform text-[#C8296B]"
-          style={{ zIndex: 36 }}
-        >
-          {pointerTags.map((tag, i) => (
-            <li
-              key={i}
-              className="absolute flex items-center gap-3"
-              style={{ left: tag.left, top: tag.top }}
+            <div
+              ref={beat2SubRef}
+              className="absolute inset-0 pointer-events-none will-change-transform"
+              style={{ zIndex: 34, paddingInline: 'var(--pad)' }}
             >
-              <span className="tag-line block" style={{ width: tag.lineW }} />
-              <span
-                className="tag-text font-anton leading-[1.02] block"
-                style={{ fontSize: 'clamp(15px, 1.25vw, 21px)' }}
+              <div
+                className="absolute left-[var(--pad)] right-[var(--pad)]"
+                style={{ top: 'calc(50% + min(20.2vw, 35.5vh))' }}
               >
-                <span className="block">{tag.label[0]}</span>
-                <span className="block">{tag.label[1]}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
+                <p
+                  className="font-serif-italic text-[#7D1442] leading-[1.26]"
+                  style={{ fontSize: 'clamp(18px, 1.6vw, 25px)', maxWidth: '13.5em' }}
+                >
+                  {t.film.b2Sub}
+                </p>
+              </div>
+            </div>
 
-        {/* LAYER 6 (z-45): CLEAN RESPONSIVE NAV PILL — ZERO COLLISION WITH FIXED MOBILE CART! */}
+            <div
+              ref={beat3SubRef}
+              className="absolute inset-0 pointer-events-none will-change-transform"
+              style={{ zIndex: 34, paddingInline: 'var(--pad)' }}
+            >
+              <div
+                className="absolute left-[var(--pad)] right-[var(--pad)] pointer-events-auto"
+                style={{ top: 'calc(50% + min(14.5vw, 26vh))' }}
+              >
+                <p
+                  className="font-serif-italic text-[#F5E6D3] leading-[1.26]"
+                  style={{ fontSize: 'clamp(18px, 1.6vw, 25px)', maxWidth: '15.5em' }}
+                >
+                  {t.film.b3Sub}
+                </p>
+                <div className="mt-6">
+                  <a href="#products" className="oops-btn">
+                    {t.film.b3Cta}
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <ul
+              ref={tagsRef}
+              aria-hidden="true"
+              className="hidden lg:block absolute inset-0 list-none m-0 p-0 pointer-events-none will-change-transform text-[#C8296B]"
+              style={{ zIndex: 36 }}
+            >
+              {pointerTags.map((tag, i) => (
+                <li
+                  key={i}
+                  className="absolute flex items-center gap-3"
+                  style={{ left: tag.left, top: tag.top }}
+                >
+                  <span className="tag-line block" style={{ width: tag.lineW }} />
+                  <span
+                    className="tag-text font-anton leading-[1.02] block"
+                    style={{ fontSize: 'clamp(15px, 1.25vw, 21px)' }}
+                  >
+                    <span className="block">{tag.label[0]}</span>
+                    <span className="block">{tag.label[1]}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {/* LAYER 6 (z-45): CLEAN RESPONSIVE NAV PILL */}
         <div
           className="absolute top-0 inset-x-0 flex items-center justify-between pointer-events-none"
           style={{
@@ -994,7 +1056,6 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
             padding: isMobile ? '12px 14px' : '20px var(--pad)',
           }}
         >
-          {/* Left mini-logo on desktop only */}
           <a
             ref={navMiniLogoRef}
             href="#top"
@@ -1009,7 +1070,6 @@ export const PourFilmStage: React.FC<PourFilmStageProps> = ({
             />
           </a>
 
-          {/* Nav Pill: neatly left-aligned on small phones so it NEVER touches top-right Cart, centered on md+ */}
           <nav
             aria-label="Primary navigation"
             className={`pointer-events-auto md:absolute md:left-1/2 md:-translate-x-1/2 inline-flex items-center gap-0.5 sm:gap-2 p-1 sm:p-1.5 rounded-full border-2 shadow-[0_10px_28px_rgba(125,20,66,0.22)] transition-colors duration-200 ${

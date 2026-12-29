@@ -26,7 +26,11 @@ export function App() {
   const [store, setStore] = useState<StoreData>(loadStoreData);
   const [cart, setCart] = useState<CartEntry[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
-  const [filmLightBg, setFilmLightBg] = useState(false);
+  const [filmLightBg, setFilmLightBg] = useState<boolean>(() =>
+    typeof window !== 'undefined'
+      ? window.innerWidth < 768 || window.innerWidth / Math.max(1, window.innerHeight) <= 0.95
+      : false
+  );
   const [pageLightBg, setPageLightBg] = useState<boolean | null>(null);
 
   // Sync browser back/forward navigation between / and /admin
