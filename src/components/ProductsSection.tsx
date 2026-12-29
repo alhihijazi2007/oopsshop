@@ -136,7 +136,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
               <span className="block">{t.headline2}</span>
             </h2>
 
-            <p className="font-serif-italic text-[20px] sm:text-[23px] text-[#7D1442] max-w-[22em] pb-2">
+            <p className="font-luxury-body text-[15px] sm:text-[17px] text-[#7D1442]/90 max-w-[30em] pb-2">
               Shop gold accessories, handcrafted homemade perfumes, signature OOPS gift boxes & curated beauty brands.
             </p>
           </div>
@@ -234,17 +234,17 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
           <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-baseline gap-3">
-                <h3 className="font-anton text-[34px] sm:text-[44px] text-[#7D1442] leading-none">
-                  {activeCategoryLabel.toUpperCase()}
+                <h3 className="font-luxury-title text-[30px] sm:text-[38px] font-semibold text-[#7D1442] leading-none">
+                  {activeCategoryLabel}
                 </h3>
-                <span className="font-serif-italic text-lg text-[#C8296B]">
+                <span className="font-luxury-kicker text-[11px] sm:text-[12px] text-[#C8296B]">
                   {categoryProducts.length}{' '}
-                  {activeCategory === 'gift-boxes' ? 'curated sets' : 'pieces'}
+                  {activeCategory === 'gift-boxes' ? 'Curated Sets' : 'Pieces'}
                 </span>
               </div>
               {activeCategory === 'gift-boxes' && (
-                <p className="font-serif-italic text-[16px] text-[#7D1442]/90 mt-1">
-                  Every box is hand-packed with our OOPS seal — and you can adjust any item inside via WhatsApp!
+                <p className="font-luxury-body text-[13.5px] sm:text-[15px] text-[#7D1442]/85 mt-1.5">
+                  Every box is hand-packed with our OOPS seal — and you can adjust any item inside via WhatsApp.
                 </p>
               )}
             </div>
@@ -257,7 +257,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                     key={sub.id}
                     type="button"
                     onClick={() => setActiveSubType(sub.id)}
-                    className={`font-anton-label text-[14px] px-4 py-2 rounded-full transition-colors cursor-pointer ${
+                    className={`font-luxury-kicker text-[11px] px-4 py-2.5 rounded-full transition-colors cursor-pointer ${
                       active
                         ? 'bg-[#7D1442] text-[#F5E6D3]'
                         : 'bg-[#EBD5BE] text-[#7D1442] hover:bg-[#DFC2A3]'
@@ -324,27 +324,27 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                         <Maximize2 className="w-4 h-4" />
                       </button>
 
-                      <span className="absolute bottom-2 left-2 sm:bottom-3.5 sm:left-3.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full bg-[#F5E6D3]/92 text-[#7D1442] font-anton-label text-[10px] sm:text-[12px] tracking-wider shadow-sm">
+                      <span className="absolute bottom-2.5 left-2.5 sm:bottom-3.5 sm:left-3.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#F5E6D3]/92 backdrop-blur-sm text-[#7D1442] font-luxury-kicker text-[9px] sm:text-[10px] shadow-sm">
                         {product.tag}
                       </span>
                     </div>
 
-                    <div className="mt-2.5 sm:mt-4 flex-1 flex flex-col">
-                      <div className="pb-1.5 sm:pb-2.5 border-b-2 border-[#C8296B] flex items-baseline justify-between gap-1.5">
+                    <div className="mt-3 sm:mt-4 flex-1 flex flex-col">
+                      <div className="pb-2 sm:pb-2.5 border-b border-[#C8296B]/30 flex items-baseline justify-between gap-2">
                         <h4
                           onClick={() => setLightboxProduct(product)}
-                          className="font-anton text-[16px] sm:text-[24px] text-[#C8296B] leading-[1.08] cursor-pointer hover:text-[#7D1442] transition-colors"
+                          className="font-luxury-title text-[19px] sm:text-[25px] font-semibold text-[#7D1442] leading-[1.15] cursor-pointer hover:text-[#C8296B] transition-colors"
                         >
                           {product.name}
                         </h4>
                         {product.price !== undefined && (
-                          <span className="font-anton text-[15px] sm:text-[22px] text-[#7D1442] shrink-0">
+                          <span className="font-luxury-title text-[17px] sm:text-[22px] font-semibold text-[#C8296B] shrink-0 tabular-nums">
                             ${product.price.toFixed(2)}
                           </span>
                         )}
                       </div>
 
-                      <p className="font-serif-italic text-[13px] sm:text-[16px] leading-[1.34] text-[#7D1442] mt-1.5 sm:mt-2.5 mb-3 sm:mb-5 line-clamp-2 sm:line-clamp-none flex-1">
+                      <p className="font-luxury-body text-[12px] sm:text-[13.5px] leading-[1.52] text-[#7D1442]/80 mt-2 sm:mt-2.5 mb-3.5 sm:mb-5 line-clamp-2 sm:line-clamp-none flex-1">
                         {product.description}
                       </p>
 
@@ -352,7 +352,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                         <button
                           type="button"
                           onClick={() => handleAdd(product)}
-                          className={`oops-btn rose w-full !min-h-[38px] sm:!min-h-[46px] !px-3 sm:!px-6 !text-[13px] sm:!text-[15px] transition-colors ${
+                          className={`oops-btn rose luxury-cta w-full !min-h-[38px] sm:!min-h-[44px] !px-3 sm:!px-6 !text-[10.5px] sm:!text-[11.5px] transition-colors ${
                             added ? '!bg-[#7D1442]' : ''
                           }`}
                         >
@@ -466,24 +466,24 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
 
               <div className="p-7 sm:p-9 flex flex-col justify-between gap-6">
                 <div className="space-y-4">
-                  <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#C8296B]/12 text-[#7D1442] font-anton-label text-[13px]">
+                  <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#C8296B]/10 text-[#7D1442] font-luxury-kicker text-[10.5px]">
                     {lightboxProduct.category === 'gift-boxes'
                       ? 'GIFT BOXES'
                       : 'ACCESSORIES'}{' '}
                     · {lightboxProduct.tag}
                   </span>
-                  <h3 className="font-anton text-[34px] sm:text-[42px] text-[#C8296B] leading-[1.02]">
+                  <h3 className="font-luxury-title text-[32px] sm:text-[40px] font-semibold text-[#7D1442] leading-[1.1]">
                     {lightboxProduct.name}
                   </h3>
                   {lightboxProduct.price !== undefined && (
-                    <p className="font-anton text-[28px] text-[#7D1442] leading-none">
+                    <p className="font-luxury-title text-[26px] font-semibold text-[#C8296B] leading-none tabular-nums">
                       ${lightboxProduct.price.toFixed(2)}
                     </p>
                   )}
-                  <p className="font-serif-italic text-[19px] leading-[1.38] text-[#7D1442]">
+                  <p className="font-luxury-body text-[15px] leading-[1.6] text-[#7D1442]/90">
                     {lightboxProduct.description}
                   </p>
-                  <p className="font-serif-italic text-[15px] text-[#7D1442]/85 pt-2 border-t border-[#C8296B]/25">
+                  <p className="font-luxury-body text-[13px] leading-[1.55] text-[#7D1442]/75 pt-3 border-t border-[#C8296B]/20">
                     {lightboxProduct.category === 'gift-boxes'
                       ? 'Every OOPS gift box can be adjusted to swap items or match your budget — delivery available all over Lebanon.'
                       : 'Available individually or gift-wrapped inside any custom OOPS box with delivery all over Lebanon.'}
@@ -496,7 +496,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                     handleAdd(lightboxProduct);
                     setLightboxProduct(null);
                   }}
-                  className="oops-btn rose w-full"
+                  className="oops-btn rose luxury-cta w-full !text-[12px]"
                 >
                   <ShoppingCart className="w-4 h-4" />
                   <span>{t.addToCart}</span>

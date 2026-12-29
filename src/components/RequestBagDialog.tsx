@@ -123,10 +123,10 @@ export const RequestBagDialog: React.FC<RequestBagDialogProps> = ({
                   />
 
                   <div className="flex-1 min-w-0">
-                    <p className="font-anton text-[18px] text-[#C8296B] leading-tight">
+                    <p className="font-luxury-title text-[20px] font-semibold text-[#7D1442] leading-tight">
                       {entry.product.name}
                     </p>
-                    <p className="font-serif-italic text-sm text-[#7D1442] mt-0.5">
+                    <p className="font-luxury-kicker text-[10px] text-[#C8296B] mt-1">
                       {entry.product.tag}
                     </p>
                   </div>
@@ -161,7 +161,7 @@ export const RequestBagDialog: React.FC<RequestBagDialogProps> = ({
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder={t.notePlaceholder}
-                  className="w-full rounded-2xl bg-[#FBF2E6] border-2 border-[#C8296B]/40 focus:border-[#C8296B] focus:outline-none p-3.5 text-sm font-serif-italic text-[#7D1442] placeholder:text-[#7D1442]/60 resize-none"
+                  className="w-full rounded-2xl bg-[#FBF2E6] border-2 border-[#C8296B]/40 focus:border-[#C8296B] focus:outline-none p-3.5 text-sm font-luxury-body text-[#7D1442] placeholder:text-[#7D1442]/55 resize-none"
                 />
               </div>
             </>
@@ -171,13 +171,13 @@ export const RequestBagDialog: React.FC<RequestBagDialogProps> = ({
         <div className="pt-5 border-t-2 border-[#C8296B] space-y-3">
           {pricedTotal > 0 && (
             <div className="flex items-baseline justify-between">
-              <span className="font-anton-label text-[#7D1442]">SUBTOTAL</span>
-              <span className="font-anton text-[26px] text-[#C8296B]">
+              <span className="font-luxury-kicker text-[11px] text-[#7D1442]">SUBTOTAL</span>
+              <span className="font-luxury-title text-[28px] font-semibold text-[#C8296B] tabular-nums">
                 ${pricedTotal.toFixed(2)}
               </span>
             </div>
           )}
-          <p className="font-serif-italic text-[15px] leading-snug text-[#7D1442]">
+          <p className="font-luxury-body text-[13px] leading-relaxed text-[#7D1442]/85">
             {t.hint}
           </p>
           <a

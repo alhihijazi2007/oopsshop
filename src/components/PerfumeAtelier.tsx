@@ -112,7 +112,7 @@ export const PerfumeAtelier: React.FC<PerfumeAtelierProps> = ({
             <span className="text-[#F3C97A]">WE CRAFT THE BOTTLE.</span>
           </h3>
 
-          <p className="font-serif-italic text-[15px] sm:text-[18px] leading-[1.4] text-[#F5E6D3]/90 max-w-md mx-auto">
+          <p className="font-luxury-body text-[14px] sm:text-[15.5px] leading-[1.6] text-[#F5E6D3]/90 max-w-md mx-auto">
             Give us the name of any perfume you love — designer, niche, oriental, or sweet — and we hand-blend it fresh for you in 30, 50, 100, or 125 ml.
           </p>
         </div>
@@ -128,10 +128,10 @@ export const PerfumeAtelier: React.FC<PerfumeAtelierProps> = ({
             <div className="absolute inset-0 bg-gradient-to-t from-[#5C0D31]/75 via-transparent to-transparent pointer-events-none" />
             <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
               <div>
-                <p className="font-anton-label text-[12px] tracking-[0.16em] text-[#F3C97A]">
+                <p className="font-luxury-kicker text-[10.5px] text-[#F3C97A]">
                   OUR SIGNATURE BOTTLE
                 </p>
-                <p className="font-serif-italic text-[15px] text-[#F5E6D3] mt-0.5">
+                <p className="font-luxury-body text-[13.5px] text-[#F5E6D3]/95 mt-1">
                   Polished gold cap · Hand-sealed to order
                 </p>
               </div>
@@ -172,7 +172,7 @@ export const PerfumeAtelier: React.FC<PerfumeAtelierProps> = ({
                 if (showError) setShowError(false);
               }}
               placeholder="Type any perfume name (e.g. Baccarat Rouge 540, Sauvage, Libre...)"
-              className={`w-full rounded-2xl bg-[#F5E6D3] border-2 px-5 py-4 text-[17px] font-serif-italic text-[#7D1442] placeholder:text-[#7D1442]/50 focus:outline-none transition-colors ${
+              className={`w-full rounded-2xl bg-[#F5E6D3] border-2 px-5 py-4 text-[15px] font-luxury-body text-[#7D1442] placeholder:text-[#7D1442]/45 focus:outline-none transition-colors ${
                 showError
                   ? 'border-[#C8296B] ring-2 ring-[#C8296B]/30'
                   : 'border-[#C8296B]/30 focus:border-[#C8296B]'
@@ -180,14 +180,14 @@ export const PerfumeAtelier: React.FC<PerfumeAtelierProps> = ({
             />
 
             {showError && (
-              <p className="text-sm font-serif-italic text-[#C8296B]">
+              <p className="text-xs font-luxury-body text-[#C8296B]">
                 Please type a perfume name above (or tap one of the favorites below) before adding to cart.
               </p>
             )}
 
             {/* Quick-Tap Popular Scent Inspirations */}
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="font-anton-label text-[12px] text-[#7D1442]/75 mr-1">
+              <span className="font-luxury-kicker text-[10.5px] text-[#7D1442]/75 mr-1">
                 POPULAR:
               </span>
               {POPULAR_SCENTS.map((scent) => {
@@ -200,7 +200,7 @@ export const PerfumeAtelier: React.FC<PerfumeAtelierProps> = ({
                       setPerfumeName(scent);
                       setShowError(false);
                     }}
-                    className={`px-3.5 py-1.5 rounded-full text-[13px] font-serif-italic border transition-all cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-luxury-body font-medium border transition-all cursor-pointer ${
                       active
                         ? 'bg-[#C8296B] text-[#F5E6D3] border-[#C8296B]'
                         : 'bg-[#F5E6D3] text-[#7D1442] border-[#C8296B]/25 hover:border-[#C8296B]'
@@ -260,10 +260,10 @@ export const PerfumeAtelier: React.FC<PerfumeAtelierProps> = ({
                     </div>
 
                     <div className="text-center">
-                      <p className="font-anton text-[22px] leading-none">{size.ml}</p>
+                      <p className="font-luxury-title text-[24px] font-semibold leading-none">{size.ml}</p>
                       <p
-                        className={`font-serif-italic text-[12px] mt-1 ${
-                          active ? 'text-[#F5E6D3]/90' : 'text-[#7D1442]/80'
+                        className={`font-luxury-kicker text-[10px] mt-1.5 ${
+                          active ? 'text-[#F5E6D3]/90' : 'text-[#7D1442]/75'
                         }`}
                       >
                         {size.price !== undefined ? `$${size.price.toFixed(2)}` : size.label}
@@ -344,10 +344,10 @@ export const PerfumeAtelier: React.FC<PerfumeAtelierProps> = ({
                 />
               </div>
               <div className="min-w-0">
-                <p className="font-anton text-[20px] sm:text-[22px] text-[#C8296B] leading-tight truncate">
+                <p className="font-luxury-title text-[22px] sm:text-[25px] font-semibold text-[#7D1442] leading-tight truncate">
                   {cleanName || 'Your Custom Perfume'}
                 </p>
-                <p className="font-serif-italic text-[14px] text-[#7D1442]">
+                <p className="font-luxury-body text-[12.5px] text-[#7D1442]/80 mt-0.5">
                   {buildTagSummary()}
                 </p>
               </div>
