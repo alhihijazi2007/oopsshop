@@ -16,6 +16,7 @@ import {
   saveStoreData,
   StoreData,
 } from './store/shopStore';
+import { trackStorefrontVisit } from './store/visitTracker';
 
 function isAdminRoute() {
   return window.location.pathname.replace(/\/+$/, '') === '/admin';
@@ -39,6 +40,12 @@ export function App() {
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
+
+  // Silently record storefront visits for the admin-only visitor counter (never visible to customers)
+  useEffect(() => {
+    if (onAdmin) return;
+    void trackStorefrontVisit();
+  }, [onAdmin]);
 
   // Silky Lenis scroll on the storefront only
   useEffect(() => {

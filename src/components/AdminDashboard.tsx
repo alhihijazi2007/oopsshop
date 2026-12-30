@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Lock,
   Eye,
@@ -17,6 +17,10 @@ import {
   Sparkles,
   Settings,
   X,
+  Users,
+  UserCheck,
+  CalendarDays,
+  RefreshCw,
 } from 'lucide-react';
 import {
   ACCESSORY_SUBTYPES,
@@ -34,6 +38,10 @@ import {
   StoreData,
   StoreSettings,
 } from '../store/shopStore';
+import {
+  fetchAdminVisitorStats,
+  VisitorStats,
+} from '../store/visitTracker';
 
 const OWNER_PASS = 'ghadir1809';
 const SESSION_AUTH_KEY = 'oops_owner_authenticated';
@@ -92,6 +100,28 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   // Perfume & Settings draft state
   const [newScentInput, setNewScentInput] = useState('');
   const [settingsDraft, setSettingsDraft] = useState<StoreSettings>(store.settings);
+
+  // Admin-only live visitor counter ("3adad") state
+  const [visitorStats, setVisitorStats] = useState<VisitorStats | null>(null);
+  const [loadingStats, setLoadingStats] = useState(false);
+
+  const loadVisitorStats = useCallback(async (showToast = false) => {
+    setLoadingStats(true);
+    try {
+      const stats = await fetchAdminVisitorStats();
+      setVisitorStats(stats);
+      if (showToast) {
+        flashToast('Visitor counter refreshed!');
+      }
+    } finally {
+      setLoadingStats(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!authed) return;
+    void loadVisitorStats(false);
+  }, [authed, loadVisitorStats]);
 
   const flashToast = (msg: string) => {
     setToast(msg);
@@ -455,6 +485,137 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       </header>
 
       <main className="max-w-7xl mx-auto px-5 sm:px-8 pt-8 space-y-8">
+        {/* ============================================================
+            ADMIN-ONLY LIVE VISITOR COUNTER (ONLY VISIBLE TO OWNER!)
+           ============================================================ */}
+        <section
+          aria-label="Website visitor counter"
+          className="rounded-[26px] bg-[#FBF3E8] border-2 border-[#C8296B]/25 p-5 sm:p-6 shadow-[0_14px_34px_rgba(125,20,66,0.08)] space-y-5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-[#C8296B] text-[#F5E6D3] flex items-center justify-center shrink-0">
+                <Users className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2.5">
+                  <h2 className="font-anton text-[22px] sm:text-[26px] text-[#C8296B] leading-none">
+                    SITE VISITOR COUNTER
+                  </h2>
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-luxury-kicker text-[9.5px] ${
+                      visitorStats?.isLiveCloud
+                        ? 'bg-emerald-700/12 text-emerald-800'
+                        : 'bg-[#C8296B]/12 text-[#7D1442]'
+                    }`}
+                  >
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        visitorStats?.isLiveCloud
+                          ? 'bg-emerald-600 animate-pulse'
+                          : 'bg-[#C8296B]'
+                      }`}
+                    />
+                    {visitorStats
+                      ? visitorStats.isLiveCloud
+                        ? 'Live Global'
+                        : 'Local Mode'
+                      : 'Syncing...'}
+                  </span>
+                </div>
+                <p className="font-luxury-body text-xs sm:text-[13px] text-[#7D1442]/75 mt-0.5">
+                  Private to Owner Panel only — customers cannot see this counter.
+                  {visitorStats?.lastUpdated
+                    ? ` Updated at ${visitorStats.lastUpdated}.`
+                    : ''}
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => void loadVisitorStats(true)}
+              disabled={loadingStats}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F5E6D3] border-2 border-[#C8296B]/30 hover:border-[#C8296B] text-[#7D1442] font-luxury-kicker text-[10.5px] transition-colors cursor-pointer disabled:opacity-60"
+            >
+              <RefreshCw
+                className={`w-3.5 h-3.5 text-[#C8296B] ${
+                  loadingStats ? 'animate-spin' : ''
+                }`}
+              />
+              <span>{loadingStats ? 'Refreshing...' : 'Refresh Count'}</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {/* Total Site Visits */}
+            <div className="rounded-[20px] bg-[#C8296B] text-[#F5E6D3] p-4 sm:p-5 flex flex-col justify-between gap-2 shadow-[0_12px_26px_rgba(200,41,107,0.22)]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-luxury-kicker text-[10px] text-[#F5E6D3]/85">
+                  Total Visits
+                </span>
+                <Users className="w-4 h-4 text-[#F5E6D3]/80" />
+              </div>
+              <p className="font-anton text-[38px] sm:text-[46px] leading-none tabular-nums">
+                {visitorStats ? visitorStats.totalVisits.toLocaleString() : '—'}
+              </p>
+              <p className="font-luxury-body text-[11.5px] text-[#F5E6D3]/80">
+                All storefront entries
+              </p>
+            </div>
+
+            {/* Unique Visitors */}
+            <div className="rounded-[20px] bg-[#F5E6D3] border border-[#C8296B]/20 p-4 sm:p-5 flex flex-col justify-between gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-luxury-kicker text-[10px] text-[#7D1442]/80">
+                  Unique People
+                </span>
+                <UserCheck className="w-4 h-4 text-[#C8296B]" />
+              </div>
+              <p className="font-anton text-[38px] sm:text-[46px] text-[#C8296B] leading-none tabular-nums">
+                {visitorStats
+                  ? visitorStats.uniqueVisitors.toLocaleString()
+                  : '—'}
+              </p>
+              <p className="font-luxury-body text-[11.5px] text-[#7D1442]/75">
+                Distinct devices / browsers
+              </p>
+            </div>
+
+            {/* Today's Visits */}
+            <div className="rounded-[20px] bg-[#F5E6D3] border border-[#C8296B]/20 p-4 sm:p-5 flex flex-col justify-between gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-luxury-kicker text-[10px] text-[#7D1442]/80">
+                  Today{visitorStats ? ` · ${visitorStats.todayLabel}` : ''}
+                </span>
+                <CalendarDays className="w-4 h-4 text-[#C8296B]" />
+              </div>
+              <p className="font-anton text-[38px] sm:text-[46px] text-[#7D1442] leading-none tabular-nums">
+                {visitorStats ? visitorStats.todayVisits.toLocaleString() : '—'}
+              </p>
+              <p className="font-luxury-body text-[11.5px] text-[#7D1442]/75">
+                Visits recorded today
+              </p>
+            </div>
+
+            {/* Live Catalog Snapshot */}
+            <div className="rounded-[20px] bg-[#F5E6D3] border border-[#C8296B]/20 p-4 sm:p-5 flex flex-col justify-between gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-luxury-kicker text-[10px] text-[#7D1442]/80">
+                  Live Products
+                </span>
+                <Package className="w-4 h-4 text-[#C8296B]" />
+              </div>
+              <p className="font-anton text-[38px] sm:text-[46px] text-[#7D1442] leading-none tabular-nums">
+                {store.products.length}
+              </p>
+              <p className="font-luxury-body text-[11.5px] text-[#7D1442]/75">
+                Active items in shop
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Dashboard Section Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#C8296B]/30 pb-4">
           <div className="flex flex-wrap items-center gap-2.5">
