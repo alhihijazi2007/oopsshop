@@ -19,7 +19,9 @@ import {
 import { trackStorefrontVisit } from './store/visitTracker';
 
 function isAdminRoute() {
-  return window.location.pathname.replace(/\/+$/, '') === '/admin';
+  const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  const hash = window.location.hash.replace(/^#\/?/, '').replace(/\/+$/, '').toLowerCase();
+  return path === '/admin' || hash === 'admin';
 }
 
 export function App() {
@@ -34,11 +36,15 @@ export function App() {
   );
   const [pageLightBg, setPageLightBg] = useState<boolean | null>(null);
 
-  // Sync browser back/forward navigation between / and /admin
+  // Sync browser back/forward & hash navigation between / and /admin
   useEffect(() => {
-    const onPop = () => setOnAdmin(isAdminRoute());
-    window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
+    const onRouteChange = () => setOnAdmin(isAdminRoute());
+    window.addEventListener('popstate', onRouteChange);
+    window.addEventListener('hashchange', onRouteChange);
+    return () => {
+      window.removeEventListener('popstate', onRouteChange);
+      window.removeEventListener('hashchange', onRouteChange);
+    };
   }, []);
 
   // Silently record storefront visits for the admin-only visitor counter (never visible to customers)
