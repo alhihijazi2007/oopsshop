@@ -24,6 +24,7 @@ import {
   COSMETICS_BRANDS,
   GIFTBOX_SUBTYPES,
   HAIR_CARE_BRANDS,
+  KHAN_AL_SABOUN_SUBTYPES,
   ProductCategoryId,
   ShopProduct,
 } from '../data/products';
@@ -154,6 +155,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           ? 'cuffs'
           : defaultCat === 'gift-boxes'
           ? 'pink-box'
+          : defaultCat === 'khan-al-saboun'
+          ? 'body-oils'
           : undefined,
     });
     setPriceStr('');
@@ -195,6 +198,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           ? 'cuffs'
           : cat === 'gift-boxes'
           ? 'pink-box'
+          : cat === 'khan-al-saboun'
+          ? 'body-oils'
           : undefined,
     }));
   };
@@ -996,7 +1001,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     ))}
                   </select>
                 </div>
-              ) : form.category === 'accessories' || form.category === 'gift-boxes' ? (
+              ) : form.category === 'accessories' ||
+                form.category === 'gift-boxes' ||
+                form.category === 'khan-al-saboun' ? (
                 <div>
                   <label className="font-anton-label text-[13px] block mb-1.5">
                     SUB-CATEGORY
@@ -1008,7 +1015,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   >
                     {(form.category === 'accessories'
                       ? ACCESSORY_SUBTYPES
-                      : GIFTBOX_SUBTYPES
+                      : form.category === 'gift-boxes'
+                      ? GIFTBOX_SUBTYPES
+                      : KHAN_AL_SABOUN_SUBTYPES
                     )
                       .filter((s) => s.id !== 'all')
                       .map((s) => (

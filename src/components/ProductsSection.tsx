@@ -17,6 +17,7 @@ import {
   COSMETICS_BRANDS,
   GIFTBOX_SUBTYPES,
   HAIR_CARE_BRANDS,
+  KHAN_AL_SABOUN_SUBTYPES,
   ProductCategoryId,
   ShopProduct,
 } from '../data/products';
@@ -113,9 +114,12 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
       ? ACCESSORY_SUBTYPES
       : activeCategory === 'gift-boxes'
       ? GIFTBOX_SUBTYPES
+      : activeCategory === 'khan-al-saboun'
+      ? KHAN_AL_SABOUN_SUBTYPES
       : null;
 
-  const isPortraitGrid = activeCategory === 'gift-boxes';
+  const isPortraitGrid =
+    activeCategory === 'gift-boxes' || activeCategory === 'khan-al-saboun';
 
   const getTabBadge = (catId: ProductCategoryId): string | null => {
     const count = countByCategory(catId);
@@ -152,7 +156,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
             </h2>
 
             <p className="font-luxury-body text-[15px] sm:text-[17px] text-[#7D1442]/90 max-w-[30em] pb-2">
-              Choose a department below to explore gold accessories, handcrafted homemade perfumes, signature OOPS gift boxes & curated beauty brands.
+              Choose a department below to explore gold accessories, handcrafted homemade perfumes, signature OOPS gift boxes, Khan Al Saboun organic care & curated beauty brands.
             </p>
           </div>
 
@@ -304,12 +308,21 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                 </h3>
                 <span className="font-luxury-kicker text-[11px] sm:text-[12px] text-[#C8296B]">
                   {categoryProducts.length}{' '}
-                  {activeCategory === 'gift-boxes' ? 'Curated Sets' : 'Pieces'}
+                  {activeCategory === 'gift-boxes'
+                    ? 'Curated Sets'
+                    : activeCategory === 'khan-al-saboun'
+                    ? 'Organic Essentials'
+                    : 'Pieces'}
                 </span>
               </div>
               {activeCategory === 'gift-boxes' && (
                 <p className="font-luxury-body text-[13.5px] sm:text-[15px] text-[#7D1442]/85 mt-1.5">
                   Every box is hand-packed with our OOPS seal — and you can adjust any item inside via WhatsApp.
+                </p>
+              )}
+              {activeCategory === 'khan-al-saboun' && (
+                <p className="font-luxury-body text-[13.5px] sm:text-[15px] text-[#7D1442]/85 mt-1.5">
+                  Authentic 100% organic Lebanese oils, aromatherapy body splashes, lotions & hair elixirs crafted by Bader Hassoun & Sons since 1480.
                 </p>
               )}
             </div>
@@ -518,7 +531,8 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
 
               <div
                 className={`bg-[#EFE3D5] ${
-                  lightboxProduct.category === 'gift-boxes'
+                  lightboxProduct.category === 'gift-boxes' ||
+                  lightboxProduct.category === 'khan-al-saboun'
                     ? 'aspect-[4/5] md:aspect-auto'
                     : 'aspect-square'
                 }`}
@@ -535,6 +549,8 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                   <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#C8296B]/10 text-[#7D1442] font-luxury-kicker text-[10.5px]">
                     {lightboxProduct.category === 'gift-boxes'
                       ? 'GIFT BOXES'
+                      : lightboxProduct.category === 'khan-al-saboun'
+                      ? 'KHAN AL SABOUN'
                       : 'ACCESSORIES'}{' '}
                     · {lightboxProduct.tag}
                   </span>
@@ -552,6 +568,8 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                   <p className="font-luxury-body text-[13px] leading-[1.55] text-[#7D1442]/75 pt-3 border-t border-[#C8296B]/20">
                     {lightboxProduct.category === 'gift-boxes'
                       ? 'Every OOPS gift box can be adjusted to swap items or match your budget — delivery available all over Lebanon.'
+                      : lightboxProduct.category === 'khan-al-saboun'
+                      ? 'Authentic organic Khan Al Saboun creation — available individually or packed inside any custom OOPS gift box with delivery all over Lebanon.'
                       : 'Available individually or gift-wrapped inside any custom OOPS box with delivery all over Lebanon.'}
                   </p>
                 </div>

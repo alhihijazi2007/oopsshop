@@ -1,4 +1,8 @@
-import { ALL_PRODUCTS, ShopProduct } from '../data/products';
+import {
+  ALL_PRODUCTS,
+  KHAN_AL_SABOUN_PRODUCTS,
+  ShopProduct,
+} from '../data/products';
 import { SHOP_META } from '../data/oopsExperience';
 
 export interface PerfumeSizeOption {
@@ -25,6 +29,7 @@ export interface StoreData {
 }
 
 const STORAGE_KEY = 'oops_shop_store_v1';
+const KAS_MIGRATION_KEY = 'oops_shop_kas_migrated_v1';
 
 export const DEFAULT_STORE_DATA: StoreData = {
   products: ALL_PRODUCTS,
@@ -59,10 +64,35 @@ export function loadStoreData(): StoreData {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_STORE_DATA;
     const parsed = JSON.parse(raw) as Partial<StoreData>;
+    let products: ShopProduct[] = Array.isArray(parsed.products)
+      ? parsed.products.filter(
+          (p) => (p.category as string) !== 'books-colors'
+        )
+      : DEFAULT_STORE_DATA.products;
+
+    // One-time seamless migration: ensure returning browsers automatically get
+    // the 15 new Khan Al Saboun catalog items without losing any owner edits!
+    const alreadyMigrated = localStorage.getItem(KAS_MIGRATION_KEY) === 'true';
+    if (
+      !alreadyMigrated &&
+      !products.some((p) => p.category === 'khan-al-saboun')
+    ) {
+      products = [...products, ...KHAN_AL_SABOUN_PRODUCTS];
+      localStorage.setItem(KAS_MIGRATION_KEY, 'true');
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          products,
+          settings: {
+            ...DEFAULT_STORE_DATA.settings,
+            ...(parsed.settings ?? {}),
+          },
+        })
+      );
+    }
+
     return {
-      products: Array.isArray(parsed.products)
-        ? parsed.products
-        : DEFAULT_STORE_DATA.products,
+      products,
       settings: {
         ...DEFAULT_STORE_DATA.settings,
         ...(parsed.settings ?? {}),

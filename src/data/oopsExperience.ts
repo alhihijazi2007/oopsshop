@@ -21,14 +21,14 @@ export const PRODUCT_CATEGORIES: ProductCategoryTab[] = [
   { id: 'gift-boxes', label: 'Gift Boxes', image: '/images/categories/gift-boxes.jpg', live: true },
   { id: 'cosmetics', label: 'Cosmetics', image: '/images/categories/cosmetics.jpg', live: true },
   { id: 'care', label: 'Hair & Care', image: '/images/categories/care.jpg', live: true },
-  { id: 'books-colors', label: 'Books & Colors', image: '/images/categories/books-colors.jpg' },
+  { id: 'khan-al-saboun', label: 'Khan Al Saboun', image: '/images/categories/khan-al-saboun.jpg', live: true },
 ];
 
 export const TIMELINE_STEPS = [
   {
     code: '01',
     title: 'PICK YOUR ITEMS',
-    line: 'Accessories, perfumes, cosmetics, hair care, coloring books, or playful finds — for Her, for Him, or for Kids.',
+    line: 'Accessories, perfumes, cosmetics, hair care, Khan Al Saboun organic essentials, or gift boxes — for Her, for Him, or for Kids.',
   },
   {
     code: '02',

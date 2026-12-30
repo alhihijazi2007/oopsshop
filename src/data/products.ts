@@ -3,11 +3,18 @@ export type ProductCategoryId =
   | 'perfumes'
   | 'cosmetics'
   | 'care'
-  | 'books-colors'
+  | 'khan-al-saboun'
   | 'gift-boxes';
 
 export type AccessorySubType = 'all' | 'cuffs' | 'hoops' | 'sets';
 export type GiftBoxSubType = 'all' | 'pink-box' | 'kraft-box' | 'basket';
+export type KhanAlSabounSubType =
+  | 'all'
+  | 'body-oils'
+  | 'body-splash'
+  | 'roll-on'
+  | 'body-care'
+  | 'hair-care';
 
 export type HairCareBrandId = 'cosmaline' | 'beesline' | 'balea' | 'cien';
 export type CosmeticsBrandId = 'ruby-rose' | 'essence';
@@ -86,6 +93,18 @@ export const GIFTBOX_SUBTYPES: { id: GiftBoxSubType; label: string }[] = [
   { id: 'pink-box', label: 'Blush Boxes' },
   { id: 'kraft-box', label: 'Kraft Boxes' },
   { id: 'basket', label: 'Woven Baskets' },
+];
+
+export const KHAN_AL_SABOUN_SUBTYPES: {
+  id: KhanAlSabounSubType;
+  label: string;
+}[] = [
+  { id: 'all', label: 'All Essentials' },
+  { id: 'body-oils', label: 'Body Oils' },
+  { id: 'body-splash', label: 'Body Splash' },
+  { id: 'roll-on', label: 'Roll-On Oils' },
+  { id: 'body-care', label: 'Body Care & Scrub' },
+  { id: 'hair-care', label: 'Hair Care' },
 ];
 
 export const ACCESSORIES_PRODUCTS: ShopProduct[] = [
@@ -335,7 +354,161 @@ export const GIFTBOX_PRODUCTS: ShopProduct[] = [
   },
 ];
 
+export const KHAN_AL_SABOUN_PRODUCTS: ShopProduct[] = [
+  {
+    id: 'kas-01',
+    name: 'Green Tea Body Lotion',
+    category: 'khan-al-saboun',
+    subType: 'body-care',
+    tag: 'Body Lotion · 30 ml',
+    description:
+      '100% organic velvety green tea body lotion by Bader Hassoun & Sons that deeply hydrates and leaves skin fresh.',
+    image: '/images/khan-al-saboun/kas-01.jpg',
+  },
+  {
+    id: 'kas-02',
+    name: 'Tripoli Mist Perfume Oil',
+    category: 'khan-al-saboun',
+    subType: 'roll-on',
+    tag: 'Roll-On Oil',
+    description:
+      'Signature heritage roll-on essence inspired by the fragrant blossoms and citrus groves of Tripoli.',
+    image: '/images/khan-al-saboun/kas-02.jpg',
+  },
+  {
+    id: 'kas-03',
+    name: 'Chamomile Tree Perfume Oil',
+    category: 'khan-al-saboun',
+    subType: 'roll-on',
+    tag: 'Roll-On Oil',
+    description:
+      'Soothing botanical chamomile roll-on oil with a gentle, calming herbal trail crafted for daily wear.',
+    image: '/images/khan-al-saboun/kas-03.jpg',
+  },
+  {
+    id: 'kas-04',
+    name: 'Green Tea Shower Gel',
+    category: 'khan-al-saboun',
+    subType: 'body-care',
+    tag: 'Shower Gel · 30 ml',
+    description:
+      '100% organic revitalizing green tea shower gel that cleanses gently while softening your skin.',
+    image: '/images/khan-al-saboun/kas-04.jpg',
+  },
+  {
+    id: 'kas-05',
+    name: 'Night Secret Perfume Oil',
+    category: 'khan-al-saboun',
+    subType: 'roll-on',
+    tag: 'Roll-On Oil',
+    description:
+      'Alluring pure evening roll-on perfume oil crafted to linger softly on pulse points all night.',
+    image: '/images/khan-al-saboun/kas-05.jpg',
+  },
+  {
+    id: 'kas-06',
+    name: 'Damascus Rose Body Splash',
+    category: 'khan-al-saboun',
+    subType: 'body-splash',
+    tag: 'Body Splash · 100 ml',
+    description:
+      'Organic aromatherapy body mist infused with lush Damascus rose petals for a romantic, uplifting scent.',
+    image: '/images/khan-al-saboun/kas-06.jpg',
+  },
+  {
+    id: 'kas-07',
+    name: 'Imperial Jasmine Body Splash',
+    category: 'khan-al-saboun',
+    subType: 'body-splash',
+    tag: 'Body Splash · 100 ml',
+    description:
+      'Natural aromatherapy body splash brimming with fresh white jasmine blooms for an elegant floral glow.',
+    image: '/images/khan-al-saboun/kas-07.jpg',
+  },
+  {
+    id: 'kas-08',
+    name: 'Vanilla Cream Body Splash',
+    category: 'khan-al-saboun',
+    subType: 'body-splash',
+    tag: 'Body Splash · 100 ml',
+    description:
+      'Warm, creamy organic vanilla aromatherapy body mist that wraps your skin in cozy sweetness.',
+    image: '/images/khan-al-saboun/kas-08.jpg',
+  },
+  {
+    id: 'kas-09',
+    name: 'Green Tea & Lemon Grass Scrub',
+    category: 'khan-al-saboun',
+    subType: 'body-care',
+    tag: 'Face & Body Scrub · 200 g',
+    description:
+      'Exfoliating botanical scrub that removes dead skin cells, balances oily skin, and leaves skin firm and radiant.',
+    image: '/images/khan-al-saboun/kas-09.jpg',
+  },
+  {
+    id: 'kas-10',
+    name: 'Green Tea, Olive & Almond Hair Serum',
+    category: 'khan-al-saboun',
+    subType: 'hair-care',
+    tag: 'Hair Serum',
+    description:
+      'Silky botanical hair serum enriched with green tea, olive, and almond oils to protect, moisturize, and add luminous shine.',
+    image: '/images/khan-al-saboun/kas-10.jpg',
+  },
+  {
+    id: 'kas-11',
+    name: 'Lebanese Mist Body Oil',
+    category: 'khan-al-saboun',
+    subType: 'body-oils',
+    tag: 'Body Oil · 40 ml',
+    description:
+      'Golden natural Lebanese cedar and citrus body oil that nourishes deeply with a luminous dry-silk finish.',
+    image: '/images/khan-al-saboun/kas-11.jpg',
+  },
+  {
+    id: 'kas-12',
+    name: 'Green Tea & Lemon Grass Body Oil',
+    category: 'khan-al-saboun',
+    subType: 'body-oils',
+    tag: 'Body Oil · 40 ml',
+    description:
+      'Crisp, energizing green tea and lemongrass botanical body oil crafted to revitalize and soften skin.',
+    image: '/images/khan-al-saboun/kas-12.jpg',
+  },
+  {
+    id: 'kas-13',
+    name: 'Green Tea, Olive & Almond Hair Oil',
+    category: 'khan-al-saboun',
+    subType: 'hair-care',
+    tag: 'Hair Nourishing Oil',
+    description:
+      'Organic nourishing scalp and hair elixir formulated to strengthen roots, reduce hair fall, and boost natural volume.',
+    image: '/images/khan-al-saboun/kas-13.jpg',
+  },
+  {
+    id: 'kas-14',
+    name: 'Wild Mint Body Oil',
+    category: 'khan-al-saboun',
+    subType: 'body-oils',
+    tag: 'Body Oil · 40 ml',
+    description:
+      'Cooling wild mint natural body oil that refreshes tired skin and awakens the senses after every bath.',
+    image: '/images/khan-al-saboun/kas-14.jpg',
+  },
+  {
+    id: 'kas-15',
+    name: 'Incense Body Oil',
+    category: 'khan-al-saboun',
+    subType: 'body-oils',
+    tag: 'Body Oil · 40 ml',
+    description:
+      'Rich oriental incense and floral botanical body oil offering a warm, velvety heritage aroma.',
+    image: '/images/khan-al-saboun/kas-15.jpg',
+  },
+];
+
 export const ALL_PRODUCTS: ShopProduct[] = [
   ...ACCESSORIES_PRODUCTS,
   ...GIFTBOX_PRODUCTS,
+  ...KHAN_AL_SABOUN_PRODUCTS,
 ];
